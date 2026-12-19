@@ -1,3 +1,4 @@
+*llvm-runtimes/libgcc
 *sys-apps/ethtool
 *sys-apps/StormByte-DataCenter
 *sys-fs/cryptsetup
