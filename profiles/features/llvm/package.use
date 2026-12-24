@@ -1,5 +1,5 @@
 llvm-core/llvm zstd binutils-plugin
 llvm-core/lld zstd
 llvm-runtimes/clang-runtime -offload
-llvm-runtimes/openmp hwloc ompt
+llvm-runtimes/openmp ompt -hwloc # hwloc is disabled as it pulls kernel in
 sys-devel/gcc -lto -pgo # Gcc is rarely used so we don't spend time into optimizing it
