@@ -48,7 +48,7 @@ src_prepare() {
 
 src_configure() {
 	tc-export CC CXX
-	tc-is-clang || die "This runtime must be built with Clang"
+	tc-is-clang || die "The GCC compiler bootstrap must use Clang"
 
 	econf \
 		--disable-bootstrap \
@@ -61,15 +61,15 @@ src_configure() {
 
 src_compile() {
 	local target_build="${S}/${CHOST}/libstdc++-v3"
+	local target_compiler="${S}/gcc"
 
-	# Build the host compiler, then configure and build only the C++ library
-	# with the selected target compiler instead of GCC's aggregate target.
+	# Build only the configured C++ compiler, then use it for libstdc++.
 	emake all-gcc
 
 	emake \
-		CC_FOR_TARGET="${CC}" \
-		CXX_FOR_TARGET="${CXX}" \
-		RAW_CXX_FOR_TARGET="${CXX}" \
+		CC_FOR_TARGET="${target_compiler}/xgcc -B${target_compiler}/" \
+		CXX_FOR_TARGET="${target_compiler}/xg++ -B${target_compiler}/" \
+		RAW_CXX_FOR_TARGET="${target_compiler}/xg++ -B${target_compiler}/" \
 		configure-target-libstdc++-v3
 
 	emake -C "${target_build}"
