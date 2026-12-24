@@ -61,7 +61,7 @@ src_configure() {
 
 src_compile() {
 	local target_build="${S}/${CHOST}/libstdc++-v3"
-	local target_compiler="${S}/gcc"
+	local target_compiler="${S}/host-${CHOST}/gcc"
 
 	# Build only the configured C++ compiler, then use it for libstdc++.
 	emake all-gcc
