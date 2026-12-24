@@ -1,4 +1,5 @@
 >=media-video/ffmpeg-7.0
 ~x11-drivers/nvidia-drivers-580.76.05
+~x11-drivers/nvidia-drivers-621.73.07
 =dev-util/mdds-3.0.0
 =dev-libs/libixion-0.20.0
