@@ -1377,7 +1377,14 @@ src_configure() {
 # src_compile
 
 do_src_compile() {
-	emake -C "$(builddir nptl)"
+	local -a make_args=()
+	if use clang ; then
+		# glibc's C++ dependency helper assumes libstdc++ and conflicts with
+		# Clang's libc++ headers in the in-tree glibc build.
+		make_args+=( CXX= )
+	fi
+
+	emake "${make_args[@]}" -C "$(builddir nptl)"
 }
 
 src_compile() {
@@ -1392,6 +1399,11 @@ src_compile() {
 
 glibc_src_test() {
 	cd "$(builddir nptl)"
+
+	local -a make_args=()
+	if use clang ; then
+		make_args+=( CXX= )
+	fi
 
 	local myxfailparams=""
 	if [[ "${GENTOO_GLIBC_XFAIL_TESTS}" == "yes" ]] ; then
@@ -1420,7 +1432,7 @@ glibc_src_test() {
 	# we give the tests a bit more time to avoid spurious
 	# bug reports on slow arches
 
-	SANDBOX_ON=0 LD_PRELOAD= TIMEOUTFACTOR=16 nonfatal emake ${myxfailparams} check
+	SANDBOX_ON=0 LD_PRELOAD= TIMEOUTFACTOR=16 nonfatal emake "${make_args[@]}" ${myxfailparams} check
 }
 
 src_test() {
