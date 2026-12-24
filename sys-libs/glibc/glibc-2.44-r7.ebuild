@@ -1069,6 +1069,7 @@ src_prepare() {
 
 	if use clang ; then
 		eapply "${FILESDIR}"/glibc-clang-builtins-path.patch
+		eapply "${FILESDIR}"/glibc-clang-fortify-rtld.patch
 	fi
 
 	case ${CTARGET} in

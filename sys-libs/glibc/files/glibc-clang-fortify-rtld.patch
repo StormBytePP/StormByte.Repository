@@ -1,0 +1,14 @@
+--- a/configure.ac
++++ b/configure.ac
+@@ -1759,2 +1759,2 @@
+-no_fortify_source="-U_FORTIFY_SOURCE"
+-fortify_source="${no_fortify_source}"
++no_fortify_source="-U_FORTIFY_SOURCE -D_GENTOO_NO_FORTIFY_SOURCE"
++fortify_source="-U_FORTIFY_SOURCE"
+--- a/configure
++++ b/configure
+@@ -8584,2 +8584,2 @@
+-no_fortify_source="-U_FORTIFY_SOURCE"
+-fortify_source="${no_fortify_source}"
++no_fortify_source="-U_FORTIFY_SOURCE -D_GENTOO_NO_FORTIFY_SOURCE"
++fortify_source="-U_FORTIFY_SOURCE"
