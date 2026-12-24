@@ -64,11 +64,12 @@ src_compile() {
 	local target_compiler="${S}/host-${CHOST}/gcc"
 
 	# Build only the configured C++ compiler, then use it for libstdc++.
-	# The system provides libgcc; skip GCC's implicit all-target-libgcc prerequisite.
+	# Use system runtimes instead of building GCC's implicit target-library prerequisites.
 	emake all-gcc
 
 	emake \
 		-o all-target-libgcc \
+		-o all-target-libatomic \
 		CC_FOR_TARGET="${target_compiler}/xgcc -B${target_compiler}/" \
 		CXX_FOR_TARGET="${target_compiler}/xg++ -B${target_compiler}/" \
 		RAW_CXX_FOR_TARGET="${target_compiler}/xg++ -B${target_compiler}/" \
