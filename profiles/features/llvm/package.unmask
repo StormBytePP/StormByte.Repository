@@ -1,0 +1,2 @@
+# Unmask LLVM 23 from parent profiles.
+=llvm-runtimes/libgcc-23*
