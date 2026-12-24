@@ -40,17 +40,5 @@ if [[ -z "$DISABLE_BUGFIXES" ]]; then
 		LDFLAGS="${LINKER_BASE}"
 	fi
 
-	# The libstdc++ build also bootstraps GCC's target libgcc, which fails with CET flags.
-	if [ "${CATEGORY}/${PN}" == "llvm-runtimes/libstdc++" ]; then
-		local var FLAGS_BOOTSTRAP
-		for var in CFLAGS CXXFLAGS; do
-			FLAGS_BOOTSTRAP="${!var}"
-			FLAGS_BOOTSTRAP="${FLAGS_BOOTSTRAP//-mshstk/}"
-			FLAGS_BOOTSTRAP="${FLAGS_BOOTSTRAP//-fcf-protection=full/}"
-			FLAGS_BOOTSTRAP="${FLAGS_BOOTSTRAP//-fcf-protection=return/}"
-			FLAGS_BOOTSTRAP="${FLAGS_BOOTSTRAP//-fcf-protection=branch/}"
-			printf -v "${var}" '%s' "$(echo "${FLAGS_BOOTSTRAP}" | tr -s ' ')"
-		done
-	fi
 fi
 

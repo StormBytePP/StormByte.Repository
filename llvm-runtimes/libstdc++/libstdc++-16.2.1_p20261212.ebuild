@@ -28,6 +28,7 @@ DEPEND="
 	dev-libs/gmp:0=
 	dev-libs/mpc:0=
 	dev-libs/mpfr:0=
+	llvm-runtimes/libgcc
 	virtual/libiconv
 	virtual/zlib:=
 "
@@ -59,12 +60,25 @@ src_configure() {
 }
 
 src_compile() {
-	emake all-target-libstdc++-v3
+	local target_build="${S}/${CHOST}/libstdc++-v3"
+
+	# Build the host compiler, then configure and build only the C++ library
+	# with the selected target compiler instead of GCC's aggregate target.
+	emake all-gcc
+
+	emake \
+		CC_FOR_TARGET="${CC}" \
+		CXX_FOR_TARGET="${CXX}" \
+		RAW_CXX_FOR_TARGET="${CXX}" \
+		configure-target-libstdc++-v3
+
+	emake -C "${target_build}"
 }
 
 src_install() {
 	local staging="${T}/libstdc++-stage"
-	emake DESTDIR="${staging}" install-target-libstdc++-v3
+	local target_build="${S}/${CHOST}/libstdc++-v3"
+	emake -C "${target_build}" DESTDIR="${staging}" install
 
 	local library
 	library=$(find "${staging}" -type f -name 'libstdc++.so.6.[0-9]*' -print -quit) ||
