@@ -1,0 +1,39 @@
+--- a/configure.ac
++++ b/configure.ac
+@@ -2103,7 +2103,8 @@
+ # Check which runtime library compiler uses
+ AC_CACHE_CHECK([for the usable compiler runtime library], [libc_cv_runtime_library], [dnl
+   libc_cv_libgcc_usable=no
+-  libgcc_name=`${CC-cc} $CFLAGS $CPPFLAGS -print-libgcc-file-name | sed 's:.*/::'`
++  compiler_runtime_path=`${CC-cc} $CFLAGS $CPPFLAGS -print-libgcc-file-name`
++  libgcc_name=`echo "$compiler_runtime_path" | sed 's:.*/::'`
+   case "$libgcc_name" in
+     libgcc*)
+       libc_cv_libgcc=-lgcc
+@@ -2112,6 +2113,6 @@
+       ;;
+     libclang_rt*)
+-      libc_cv_libgcc=-lclang_rt.builtins
++      libc_cv_libgcc="$compiler_runtime_path"
+       libc_cv_libgcc_eh=
+       libc_cv_runtime_library=compiler-rt
+       ;;
+--- a/configure
++++ b/configure
+@@ -9327,6 +9327,7 @@
+ else case e in #(
+   e)   libc_cv_libgcc_usable=no
+-  libgcc_name=`${CC-cc} $CFLAGS $CPPFLAGS -print-libgcc-file-name | sed 's:.*/::'`
++  compiler_runtime_path=`${CC-cc} $CFLAGS $CPPFLAGS -print-libgcc-file-name`
++  libgcc_name=`echo "$compiler_runtime_path" | sed 's:.*/::'`
+   case "$libgcc_name" in
+     libgcc*)
+       libc_cv_libgcc=-lgcc
+@@ -9336,6 +9337,6 @@
+       ;;
+     libclang_rt*)
+-      libc_cv_libgcc=-lclang_rt.builtins
++      libc_cv_libgcc="$compiler_runtime_path"
+       libc_cv_libgcc_eh=
+       libc_cv_runtime_library=compiler-rt
+       ;;
