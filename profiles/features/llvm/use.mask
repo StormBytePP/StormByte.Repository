@@ -1,4 +1,5 @@
 # Those requires "normal" libunwind
+-clang
 stacktrace
 sysprof
 unwind
