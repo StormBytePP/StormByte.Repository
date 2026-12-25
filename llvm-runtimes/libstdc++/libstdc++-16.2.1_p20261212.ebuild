@@ -24,7 +24,7 @@ RESTRICT="test"
 # binutils is required for ld.bfd: the GLIBCXX_* version map is only validated
 # against GNU ld, and lld's version string makes configure disable it.
 BDEPEND="
-	app-alternatives/yon"
+	app-alternatives/yacc
 	sys-devel/binutils:*
 	>=sys-devel/flex-2.5.4
 "
