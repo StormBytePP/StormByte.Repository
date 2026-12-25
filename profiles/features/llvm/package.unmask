@@ -1,2 +1,6 @@
 # Unmask LLVM 23 from parent profiles.
 =llvm-runtimes/libgcc-23*
+
+# Gentoo masks this in default/linux/package.mask because it blocks
+# sys-devel/gcc. This profile has no GCC. nodejs depends on gcc or this stub.
+llvm-runtimes/libatomic-stub
