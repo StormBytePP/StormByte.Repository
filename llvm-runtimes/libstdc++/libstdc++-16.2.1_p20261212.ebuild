@@ -24,7 +24,7 @@ RESTRICT="test"
 # binutils is required for ld.bfd: the GLIBCXX_* version map is only validated
 # against GNU ld, and lld's version string makes configure disable it.
 BDEPEND="
-	app-alternatives/yacc
+	app-alternatives/yon"
 	sys-devel/binutils:*
 	>=sys-devel/flex-2.5.4
 "
@@ -55,6 +55,9 @@ src_prepare() {
 # -L must precede -lgcc_s. The symvers probe puts -lgcc_s in CFLAGS, which
 # is expanded before LDFLAGS, so an -L appended to LDFLAGS arrives too late
 # and the linker opens the system linker script instead of this ELF.
+# -fuse-ld=bfd is last so it wins over an earlier -fuse-ld=lld. lld refuses
+# to link libgcc_s.so.1.0 (undefined fmaxl/logbl, --no-allow-shlib-undefined);
+# bfd accepts those undefined references in a shared library.
 # link_extra is applied only when the driver is actually linking.
 sb_wrap_driver() {
 	local real=$1
@@ -92,7 +95,7 @@ sb_wrap_driver() {
 		if [ "\${compile_only}" = yes ]; then
 			exec ${real} ${extra} "\$@"
 		fi
-		exec ${real} -L${libdir} ${extra} ${link_extra} "\$@"
+		exec ${real} -L${libdir} ${extra} ${link_extra} "\$@" -fuse-ld=bfd
 	EOF
 	chmod +x "${wrapper}" || die
 	echo "${wrapper}"
@@ -127,7 +130,10 @@ src_configure() {
 	tc-ld-is-bfd || die "ld.bfd is required to version libstdc++ (sys-devel/binutils)"
 	# tc-ld-force-bfd also appends -fuse-ld=bfd to CFLAGS. The visibility
 	# probe compiles with -Werror, and Clang rejects that unused driver flag.
-	filter-flags '-fuse-ld=bfd'
+	# filter-flags() also rewrites LDFLAGS, which would drop -fuse-ld=bfd
+	# and send the libgcc_s probe back to lld.
+	_filter-var CFLAGS '-fuse-ld=bfd'
+	_filter-var CXXFLAGS '-fuse-ld=bfd'
 
 	local real_cc real_cxx gcc_ver libgcc_dir cxx_extra=
 	libgcc_dir=$(sb_stage_libgcc_s) || die
