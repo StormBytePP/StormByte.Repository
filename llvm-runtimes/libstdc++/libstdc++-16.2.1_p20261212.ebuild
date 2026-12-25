@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit flag-o-matic gnuconfig libtool multilib toolchain-funcs
+inherit gnuconfig libtool multilib toolchain-funcs
 
 DESCRIPTION="GNU C++ standard library (libstdc++.so.6)"
 HOMEPAGE="https://gcc.gnu.org/libstdc++/"
@@ -123,17 +123,16 @@ sb_stage_libgcc_s() {
 
 src_configure() {
 	tc-export CC AR NM RANLIB
-	filter-flags '-stdlib=libc++' '-stdlib=libstdc++'
 	# GNU symbol versioning is only validated against ld.bfd. lld's version
-	# string makes configure disable it.
+	# string makes configure disable it. tc-ld-force-bfd also appends
+	# -fuse-ld=bfd to CFLAGS and CXXFLAGS; leave those alone. The wrapper
+	# passes -fuse-ld=bfd only when actually linking.
+	local saved_cflags=${CFLAGS-} saved_cxxflags=${CXXFLAGS-}
 	tc-ld-force-bfd
+	CFLAGS=${saved_cflags}
+	CXXFLAGS=${saved_cxxflags}
+	export CFLAGS CXXFLAGS
 	tc-ld-is-bfd || die "ld.bfd is required to version libstdc++ (sys-devel/binutils)"
-	# tc-ld-force-bfd also appends -fuse-ld=bfd to CFLAGS. The visibility
-	# probe compiles with -Werror, and Clang rejects that unused driver flag.
-	# filter-flags() also rewrites LDFLAGS, which would drop -fuse-ld=bfd
-	# and send the libgcc_s probe back to lld.
-	_filter-var CFLAGS '-fuse-ld=bfd'
-	_filter-var CXXFLAGS '-fuse-ld=bfd'
 
 	local real_cc real_cxx gcc_ver libgcc_dir cxx_extra=
 	libgcc_dir=$(sb_stage_libgcc_s) || die
