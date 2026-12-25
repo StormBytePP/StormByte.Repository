@@ -56,6 +56,13 @@ src_prepare() {
 	sed -i 's/\[\[__noreturn__\]\]/__attribute__((__noreturn__))/' \
 		libstdc++-v3/src/c++11/assert_fail.cc || die
 
+	# GCC's name for the rdseed intrinsic. Clang spells the same instruction
+	# __builtin_ia32_rdseed32_step.
+	sed -i '/^#if USE_RDSEED$/a#ifdef __clang__\n#define __builtin_ia32_rdseed_si_step __builtin_ia32_rdseed32_step\n#endif' \
+		libstdc++-v3/src/c++11/random.cc || die
+	grep -q '__builtin_ia32_rdseed32_step' libstdc++-v3/src/c++11/random.cc \
+		|| die "failed to alias the rdseed builtin"
+
 	# Clang cannot constant-evaluate the libm builtins wrapped here, and
 	# -Winvalid-constexpr is an error by default. The pop keeps this from
 	# applying to code that includes the header.
