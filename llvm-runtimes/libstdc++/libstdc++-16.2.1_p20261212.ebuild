@@ -63,6 +63,16 @@ src_prepare() {
 	grep -q '__builtin_ia32_rdseed32_step' libstdc++-v3/src/c++11/random.cc \
 		|| die "failed to alias the rdseed builtin"
 
+	# SSO basic_string::data() is noexcept. The COW one is noexcept(false)
+	# because unsharing can throw. string-inst.cc is compiled both ways and
+	# Clang requires the explicit instantiation to match.
+	sed -i \
+		-e 's|template char\* basic_string<char>::data() noexcept;|#if _GLIBCXX_USE_CXX11_ABI\n&\n#else\ntemplate char* basic_string<char>::data() noexcept(false);\n#endif|' \
+		-e 's|template wchar_t\* basic_string<wchar_t>::data() noexcept;|#if _GLIBCXX_USE_CXX11_ABI\n&\n#else\ntemplate wchar_t* basic_string<wchar_t>::data() noexcept(false);\n#endif|' \
+		libstdc++-v3/src/c++17/string-inst.cc || die
+	grep -q 'data() noexcept(false)' libstdc++-v3/src/c++17/string-inst.cc \
+		|| die "failed to adjust COW string::data() exception spec"
+
 	# Clang cannot constant-evaluate the libm builtins wrapped here, and
 	# -Winvalid-constexpr is an error by default. The pop keeps this from
 	# applying to code that includes the header.
