@@ -50,6 +50,24 @@ src_prepare() {
 	if [[ ! -e ${S}/libgcc/gthr-default.h ]]; then
 		ln -s gthr-posix.h "${S}/libgcc/gthr-default.h" || die
 	fi
+
+	# The declaration in c++config uses the GNU attribute. Clang rejects
+	# a later [[noreturn]] that was not on that first declaration.
+	sed -i 's/\[\[__noreturn__\]\]/__attribute__((__noreturn__))/' \
+		libstdc++-v3/src/c++11/assert_fail.cc || die
+
+	# Clang cannot constant-evaluate the libm builtins wrapped here, and
+	# -Winvalid-constexpr is an error by default. The pop keeps this from
+	# applying to code that includes the header.
+	local cmath=libstdc++-v3/include/c_global/cmath
+	grep -q '^#define _GLIBCXX_CMATH 1$' "${cmath}" \
+		|| die "unexpected <cmath> header"
+	grep -q '^} // extern "C++"$' "${cmath}" \
+		|| die "unexpected <cmath> trailer"
+	sed -i \
+		-e '/^#define _GLIBCXX_CMATH 1$/a#ifdef __clang__\n# pragma clang diagnostic push\n# pragma clang diagnostic ignored "-Winvalid-constexpr"\n#endif' \
+		-e '/^} \/\/ extern "C++"$/a#ifdef __clang__\n# pragma clang diagnostic pop\n#endif' \
+		"${cmath}" || die
 }
 
 # -L must precede -lgcc_s. The symvers probe puts -lgcc_s in CFLAGS, which
@@ -58,6 +76,8 @@ src_prepare() {
 # binutils 2.47 defaults to --no-allow-shlib-undefined. llvm-runtimes/libgcc
 # ships libgcc_s.so.1.0 with undefined fmaxl/logbl, so both lld and ld.bfd
 # reject the probe unless that check is relaxed. Link only.
+# -gno-as-loc-support is added by the libstdc++ Makefile for one assembly
+# rewrite. It is a gcc option; clang treats it as an unknown argument.
 sb_wrap_driver() {
 	local real=$1
 	local name=$2
@@ -68,11 +88,15 @@ sb_wrap_driver() {
 
 	mkdir -p "${T}/cxx-wrappers" || die
 	cat > "${wrapper}" <<-EOF || die
-		#!/bin/sh
+		#!/bin/bash
 		multi_os=
 		compile_only=no
+		args=()
 		for arg in "\$@"; do
 			case "\${arg}" in
+				-gno-as-loc-support)
+					continue
+					;;
 				-print-multi-os-directory|-print-multi-directory)
 					multi_os=yes
 					;;
@@ -86,15 +110,16 @@ sb_wrap_driver() {
 					compile_only=yes
 					;;
 			esac
+			args+=("\${arg}")
 		done
 		if [ "\${multi_os}" = yes ]; then
 			printf '%s\n' "\${multi_os_value:-.}"
 			exit 0
 		fi
 		if [ "\${compile_only}" = yes ]; then
-			exec ${real} ${extra} "\$@"
+			exec ${real} ${extra} "\${args[@]}"
 		fi
-		exec ${real} -L${libdir} ${extra} ${link_extra} "\$@" -Wl,--allow-shlib-undefined
+		exec ${real} -L${libdir} ${extra} ${link_extra} "\${args[@]}" -Wl,--allow-shlib-undefined
 	EOF
 	chmod +x "${wrapper}" || die
 	echo "${wrapper}"
@@ -138,7 +163,7 @@ src_configure() {
 	real_cc=$(type -P "$(tc-getCC)") || die "C compiler not found"
 	real_cxx=$(type -P "$(tc-getCXX)") || die "C++ compiler not found"
 	if tc-is-clang; then
-		cxx_extra="-nostdinc++ -Wno-init-priority-reserved"
+		cxx_extra="-nostdinc++ -Wno-init-priority-reserved -Wno-invalid-constexpr"
 	else
 		cxx_extra="-nostdinc++"
 	fi
