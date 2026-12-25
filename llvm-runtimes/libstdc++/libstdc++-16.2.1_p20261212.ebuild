@@ -110,9 +110,11 @@ src_prepare() {
 # reject the probe unless that check is relaxed. Link only.
 # -gno-as-loc-support is added by the libstdc++ Makefile for one assembly
 # rewrite. It is a gcc option; clang treats it as an unknown argument.
-# Every link gets -lgcc_s. Clang's -rtlib=compiler-rt does not put those
-# builtins into a shared library, and the static ones are hidden, so lld
-# will not use them to satisfy __udivti3 in libstdc++.so. libgcc_s exports it.
+# Shared libraries get -lgcc_s. Clang's -rtlib=compiler-rt does not put those
+# builtins into a DSO, and the static ones are hidden, so lld will not use
+# them to satisfy __udivti3 in libstdc++.so. Executables must not get it:
+# libgcc_s.so.1.0 leaves fmaxl/logbl undefined, and a test program that
+# NEEDs it then refuses to start.
 sb_wrap_driver() {
 	local real=$1
 	local name=$2
@@ -126,11 +128,15 @@ sb_wrap_driver() {
 		#!/bin/bash
 		multi_os=
 		compile_only=no
+		shared=no
 		args=()
 		for arg in "\$@"; do
 			case "\${arg}" in
 				-gno-as-loc-support)
 					continue
+					;;
+				-shared|-Wl,-shared)
+					shared=yes
 					;;
 				-print-multi-os-directory|-print-multi-directory)
 					multi_os=yes
@@ -154,7 +160,11 @@ sb_wrap_driver() {
 		if [ "\${compile_only}" = yes ]; then
 			exec ${real} ${extra} "\${args[@]}"
 		fi
-		exec ${real} -L${libdir} ${extra} ${link_extra} "\${args[@]}" -Wl,--no-as-needed -lgcc_s -Wl,--as-needed -Wl,--allow-shlib-undefined
+		gcc_s=
+		if [ "\${shared}" = yes ]; then
+			gcc_s="-Wl,--no-as-needed -lgcc_s -Wl,--as-needed"
+		fi
+		exec ${real} -L${libdir} ${extra} ${link_extra} "\${args[@]}" \${gcc_s} -Wl,--allow-shlib-undefined
 	EOF
 	chmod +x "${wrapper}" || die
 	echo "${wrapper}"
