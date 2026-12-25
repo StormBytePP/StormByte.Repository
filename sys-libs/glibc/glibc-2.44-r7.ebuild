@@ -662,7 +662,7 @@ setup_env() {
 	# glibc does not work with non-bfd (for various reasons):
 	# * gold (bug #269274)
 	# * mold (bug #860900)
-	use clang || tc-ld-force-bfd
+	tc-ld-force-bfd
 
 	if use doc ; then
 		export MAKEINFO=makeinfo

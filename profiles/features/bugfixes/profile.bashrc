@@ -40,5 +40,11 @@ if [[ -z "$DISABLE_BUGFIXES" ]]; then
 		LDFLAGS="${LINKER_BASE}"
 	fi
 
+	# GlibC requires bfd forced
+	if [ "${CATEGORY}/${PN}" == "sys-libs/glibc" ]; then
+		CFLAGS="${FLAGS_BASE} ${FLAGS_DEBUG} ${FLAGS_MARCH}"
+		CXXFLAGS="${CFLAGS}"
+		LDFLAGS="${LINKER_BASE}"
+	fi
 fi
 
