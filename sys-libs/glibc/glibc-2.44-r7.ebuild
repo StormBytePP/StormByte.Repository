@@ -165,9 +165,12 @@ if [[ ${CATEGORY} == cross-* ]] ; then
 else
 	BDEPEND+="
 		>=sys-devel/binutils-2.27
-		clang? ( || ( ( >=sys-devel/gcc-6.2 )
-			( >=sys-devel/gcc-6.2 >=llvm-core/clang-18 )
-			( >=llvm-core/clang-18 >=llvm-runtimes/libgcc-18 ) ) )
+		# gcc is the first branch of the upstream || (). Portage will
+		# install it even when clang and libgcc are already installed.
+		clang? (
+			>=llvm-core/clang-18
+			>=llvm-runtimes/libgcc-18
+		)
 		!clang? ( >=sys-devel/gcc-6.2 )
 	"
 	DEPEND+=" virtual/os-headers "
