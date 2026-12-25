@@ -1,4 +1,5 @@
 *llvm-runtimes/libunwind
+*llvm-runtimes/libatomic-stub
 
 # profiles/base/packages of Gentoo lists *sys-devel/gcc. Nothing else in
 # the world update was asking for it; gcc-config is only its dependency.
