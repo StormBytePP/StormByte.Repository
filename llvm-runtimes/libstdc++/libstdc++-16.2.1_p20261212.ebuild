@@ -279,4 +279,77 @@ src_install() {
 	fi
 	[[ -d ${ED}/usr/include/c++/${gcc_ver} ]] \
 		|| die "C++ headers were not installed under /usr/include/c++/${gcc_ver}"
+
+	# Clang looks up /usr/include/c++/<version> from a GCC install directory,
+	# and it ignores --gcc-install-dir unless crtbegin.o exists there. The
+	# object is only a marker: gentoo-runtimes.cfg selects compiler-rt.
+	[[ -f ${ED}/usr/include/c++/${gcc_ver}/${CHOST}/bits/c++config.h ]] \
+		|| die "missing ${CHOST} c++config.h"
+	local gcc_rel=/usr/lib/gcc/${CHOST}/${gcc_ver} abi
+	dodir "${gcc_rel}"
+	touch "${ED}${gcc_rel}/crtbegin.o" || die
+	for abi in 32 x32; do
+		if [[ -f ${ED}/usr/include/c++/${gcc_ver}/${CHOST}/${abi}/bits/c++config.h ]]; then
+			dodir "${gcc_rel}/${abi}"
+			touch "${ED}${gcc_rel}/${abi}/crtbegin.o" || die
+		fi
+	done
+
+	insinto /etc/clang
+	newins - gentoo-libstdcxx-install.cfg <<-EOF
+		# Maintained by llvm-runtimes/libstdc++.
+		# Included from gentoo-gcc-install.cfg only when no GCC is selected.
+		--gcc-install-dir=${EPREFIX}${gcc_rel}
+	EOF
+}
+
+# gentoo-common.cfg includes gentoo-gcc-install.cfg. clang-common leaves that
+# file without --gcc-install-dir when it finds no GCC. A real gcc-config
+# selection writes the flag and must win, so the include is not added then.
+sb_clang_gcc_cfg() {
+	echo "${EROOT}/etc/clang/gentoo-gcc-install.cfg"
+}
+
+sb_clang_libstdcxx_line() {
+	echo "@gentoo-libstdcxx-install.cfg"
+}
+
+sb_clang_cfg_without_line() {
+	local cfg=$1 line=$2 tmp
+	tmp=$(mktemp) || die
+	grep -v -x -F "${line}" "${cfg}" > "${tmp}" || die
+	mv "${tmp}" "${cfg}" || die
+}
+
+pkg_postinst() {
+	local cfg line
+	cfg=$(sb_clang_gcc_cfg)
+	line=$(sb_clang_libstdcxx_line)
+	if [[ ! -f ${cfg} ]]; then
+		ewarn "${cfg} is missing. Install llvm-core/clang-common and re-emerge ${CATEGORY}/${PN} so Clang finds the libstdc++ headers."
+		return
+	fi
+	if grep -q -- '--gcc-install-dir=' "${cfg}"; then
+		if grep -q -x -F "${line}" "${cfg}"; then
+			sb_clang_cfg_without_line "${cfg}" "${line}"
+		fi
+		return
+	fi
+	if grep -q -x -F "${line}" "${cfg}"; then
+		return
+	fi
+	printf '%s\n' "${line}" >> "${cfg}" || die
+	einfo "Clang will use the libstdc++ headers via ${line}"
+}
+
+pkg_postrm() {
+	# On an upgrade the old postrm runs after the new postinst.
+	[[ -n ${REPLACED_BY_VERSION} ]] && return 0
+	local cfg line
+	cfg=$(sb_clang_gcc_cfg)
+	line=$(sb_clang_libstdcxx_line)
+	[[ -f ${cfg} ]] || return 0
+	if grep -q -x -F "${line}" "${cfg}"; then
+		sb_clang_cfg_without_line "${cfg}" "${line}"
+	fi
 }
