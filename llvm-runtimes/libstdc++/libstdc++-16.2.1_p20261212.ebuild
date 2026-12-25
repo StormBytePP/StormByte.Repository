@@ -110,6 +110,9 @@ src_prepare() {
 # reject the probe unless that check is relaxed. Link only.
 # -gno-as-loc-support is added by the libstdc++ Makefile for one assembly
 # rewrite. It is a gcc option; clang treats it as an unknown argument.
+# Every link gets -lgcc_s. Clang's -rtlib=compiler-rt does not put those
+# builtins into a shared library, and the static ones are hidden, so lld
+# will not use them to satisfy __udivti3 in libstdc++.so. libgcc_s exports it.
 sb_wrap_driver() {
 	local real=$1
 	local name=$2
@@ -151,7 +154,7 @@ sb_wrap_driver() {
 		if [ "\${compile_only}" = yes ]; then
 			exec ${real} ${extra} "\${args[@]}"
 		fi
-		exec ${real} -L${libdir} ${extra} ${link_extra} "\${args[@]}" -Wl,--allow-shlib-undefined
+		exec ${real} -L${libdir} ${extra} ${link_extra} "\${args[@]}" -Wl,--no-as-needed -lgcc_s -Wl,--as-needed -Wl,--allow-shlib-undefined
 	EOF
 	chmod +x "${wrapper}" || die
 	echo "${wrapper}"
@@ -249,6 +252,12 @@ src_install() {
 		# also pulls libstdc++_nonshared.a; only invent a symlink if absent.
 		if [[ ! -e ${libdir}/libstdc++.so ]]; then
 			dosym libstdc++.so.6 "${libdir#${ED}}/libstdc++.so"
+		fi
+		# Hidden compiler-rt builtins cannot satisfy this at consumer link time.
+		if readelf -W --dyn-syms "${sofile}" \
+			| awk '$7 == "UND" && $8 == "__udivti3" { found=1 } END { exit !found }'
+		then
+			die "${sofile} references __udivti3 but is not linked against libgcc_s"
 		fi
 	done
 
