@@ -1,1 +1,7 @@
 *llvm-runtimes/libunwind
+
+# profiles/base/packages of Gentoo lists *sys-devel/gcc. Nothing else in
+# the world update was asking for it; gcc-config is only its dependency.
+# binutils stays. glibc and libstdc++ still link with ld.bfd.
+-*sys-devel/gcc
+-*sys-devel/gcc-config
