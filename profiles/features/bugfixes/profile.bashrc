@@ -53,5 +53,14 @@ if [[ -z "$DISABLE_BUGFIXES" ]]; then
 		CXXFLAGS="${CFLAGS}"
 		LDFLAGS="${LINKER_BASE}"
 	fi
-fi
 
+	# bug 977148: scudo dies with "No suitable unwinder library" unless
+	# libgcc_s exports __gcc_personality_v0. llvm-libgcc leaves that symbol
+	# in libunwind. cmake.eclass appends MYCMAKEARGS after the ebuild args.
+	# The bashrc runs on every phase, so do not append the flag twice.
+	if [ "${CATEGORY}/${PN}" == "llvm-runtimes/compiler-rt-sanitizers" ] \
+		&& [[ ${MYCMAKEARGS} != *COMPILER_RT_USE_BUILTINS_LIBRARY* ]]
+	then
+		MYCMAKEARGS+=" -DCOMPILER_RT_USE_BUILTINS_LIBRARY=ON"
+	fi
+fi
