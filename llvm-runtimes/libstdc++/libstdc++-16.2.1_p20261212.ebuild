@@ -44,32 +44,43 @@ src_prepare() {
 	./contrib/gcc_update --touch >/dev/null || die
 }
 
-# Link tests and the final DSO must not pull an existing libstdc++ or libc++.
-# libgcc_s is the only C++ runtime assumed to already be installed.
+# The driver must not see the installed libc++ (or a previous libstdc++).
+# -rtlib=libgcc is intentionally not passed: Clang only accepts it when it
+# has found a GCC installation, and this package is built without one.
+# libgcc_s is linked by name when the configure tests ask for -lgcc_s.
 sb_wrap_cxx() {
 	local real_cxx=$1
 	local wrapper="${T}/cxx-wrappers/sb-cxx"
-	local link_flags="-nostdlib++"
-
-	if tc-is-clang; then
-		link_flags+=" -rtlib=libgcc --unwindlib=libgcc"
-	fi
 
 	mkdir -p "${T}/cxx-wrappers" || die
 	cat > "${wrapper}" <<-EOF || die
 		#!/bin/sh
+		multi_os=
 		compile_only=no
 		for arg in "\$@"; do
 			case "\${arg}" in
+				-print-multi-os-directory|-print-multi-directory)
+					multi_os=yes
+					;;
+				-m32)
+					multi_os_value=../lib32
+					;;
+				-mx32)
+					multi_os_value=../libx32
+					;;
 				-c|-E|-S|-M|-MM|-fsyntax-only)
 					compile_only=yes
 					;;
 			esac
 		done
-		if [ "\${compile_only}" = yes ]; then
-			exec ${real_cxx} "\$@"
+		if [ "\${multi_os}" = yes ]; then
+			printf '%s\n' "\${multi_os_value:-.}"
+			exit 0
 		fi
-		exec ${real_cxx} ${link_flags} "\$@"
+		if [ "\${compile_only}" = yes ]; then
+			exec ${real_cxx} -nostdinc++ "\$@"
+		fi
+		exec ${real_cxx} -nostdinc++ -nostdlib++ "\$@"
 	EOF
 	chmod +x "${wrapper}" || die
 	echo "${wrapper}"
@@ -92,12 +103,13 @@ src_configure() {
 	# Dual ABI (default since GCC 5) keeps the SONAME at libstdc++.so.6.
 	# --with-gxx-include-dir is required for a standalone libstdc++-v3
 	# configure; the top-level GCC build normally passes it down.
+	# --enable-threads is a top-level GCC switch and is not valid here;
+	# libstdc++ takes the thread model from the compiler.
 	ECONF_SOURCE="${S}/libstdc++-v3" econf \
 		--disable-libstdcxx-pch \
 		--disable-nls \
 		--enable-shared \
 		--enable-static \
-		--enable-threads=posix \
 		--enable-libstdcxx-time=yes \
 		--with-default-libstdcxx-abi=new \
 		--with-gxx-include-dir="${EPREFIX}/usr/include/c++/${gcc_ver}" \
