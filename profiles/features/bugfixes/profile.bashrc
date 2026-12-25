@@ -46,5 +46,12 @@ if [[ -z "$DISABLE_BUGFIXES" ]]; then
 		CXXFLAGS="${CFLAGS}"
 		LDFLAGS="${LINKER_BASE}"
 	fi
+
+	# libstdc++ requires bfd forced
+	if [ "${CATEGORY}/${PN}" == "llvm-runtimes/libstdc++" ]; then
+		CFLAGS="${FLAGS_BASE} ${FLAGS_DEBUG} ${FLAGS_MARCH}"
+		CXXFLAGS="${CFLAGS}"
+		LDFLAGS="${LINKER_BASE}"
+	fi
 fi
 
