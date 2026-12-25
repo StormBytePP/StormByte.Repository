@@ -21,6 +21,8 @@ RESTRICT="test"
 
 # libstdc++ does not need gmp/mpfr/mpc or a private GCC. libgcc_s provides
 # the unwind and helper routines. The system compiler (gcc or clang) is used.
+# binutils is required for ld.bfd: the GLIBCXX_* version map is only validated
+# against GNU ld, and lld's version string makes configure disable it.
 BDEPEND="
 	app-alternatives/yacc
 	sys-devel/binutils:*
@@ -98,37 +100,6 @@ sb_wrap_cxx() {
 	echo "${wrapper}"
 }
 
-# libstdc++ parses "ld --version" as a GNU ld version and refuses symbol
-# versioning when that number is below 2.14. lld prints a version that
-# awk reduces to 0, and its --help text does not contain "z relro".
-# The real links still go through the compiler driver.
-sb_wrap_ld() {
-	local real_ld=$1
-	local wrapper="${T}/cxx-wrappers/sb-ld"
-
-	cat > "${wrapper}" <<-EOF || die
-		#!/bin/sh
-		for arg in "\$@"; do
-			case "\${arg}" in
-				--version)
-					echo "GNU ld (Gentoo) 2.43.0"
-					exit 0
-					;;
-			esac
-		done
-		if [ "\$1" = -v ]; then
-			echo "GNU ld (Gentoo) 2.43.0"
-			echo "  -z relro"
-			for arg in "\$@"; do
-				[ "\${arg}" = --help ] && exit 0
-			done
-		fi
-		exec ${real_ld} "\$@"
-	EOF
-	chmod +x "${wrapper}" || die
-	echo "${wrapper}"
-}
-
 # -lgcc_s needs a linker script or libgcc_s.so, not only libgcc_s.so.1.
 sb_ensure_libgcc_s() {
 	local cc dir f linkdir="${T}/libgcc-link"
@@ -154,14 +125,22 @@ sb_ensure_libgcc_s() {
 
 src_configure() {
 	tc-export CC AR NM RANLIB
-	filter-flags '-stdlib=libc++' '-stdlib=libstdc++'
+	filter-flags '-stdlib=libc++' '-stdlib=libstdc++' '-fuse-ld=*' '-Wl,-fuse-ld=*'
+	# bfd rejects lld-only options. -fuse-ld is re-added by tc-ld-force-bfd.
+	filter-ldflags \
+		'-fuse-ld=*' \
+		'-Wl,-fuse-ld=*' \
+		'-Wl,--thinlto-*' \
+		'-Wl,--threads=*' \
+		'-Wl,-plugin-opt=*'
+	tc-ld-force-bfd
+	tc-ld-is-bfd || die "ld.bfd is required to version libstdc++ (sys-devel/binutils)"
+
 	sb_ensure_libgcc_s
 
-	local real_cxx real_ld gcc_ver
+	local real_cxx gcc_ver
 	real_cxx=$(type -P "$(tc-getCXX)") || die "C++ compiler not found"
 	export CXX=$(sb_wrap_cxx "${real_cxx}")
-	real_ld=$(type -P "${LD:-ld.lld}") || real_ld=$(type -P ld) || die "linker not found"
-	export LD=$(sb_wrap_ld "${real_ld}")
 
 	gcc_ver=$(<"${S}/gcc/BASE-VER") || die "cannot read gcc/BASE-VER"
 	[[ -n ${gcc_ver} ]] || die "empty gcc/BASE-VER"
