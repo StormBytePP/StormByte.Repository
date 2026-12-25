@@ -1,0 +1,31 @@
+--- a/Makeconfig
++++ b/Makeconfig
+@@ -737,6 +737,20 @@
+ endif
+ +preinit = $(addprefix $(csu-objpfx),crti.o)
+ +postinit = $(addprefix $(csu-objpfx),crtn.o)
++# compiler-rt ships one crtbegin and one crtend for every link mode.
++# clang_rt.crtbegin.o is the current layout; clang_rt.crtbegin-<cpu>.o is the old one.
++ifneq (,$(findstring clang_rt,$(libgcc-name)))
++crt-rt-cpu := $(patsubst i686,i386,$(config-machine))
++crt-rt-cpu := $(patsubst i586,i386,$(crt-rt-cpu))
++crt-rt-cpu := $(patsubst i486,i386,$(crt-rt-cpu))
++crt-rt-resolve = `f=$$($(CC) $(sysdep-LDFLAGS) --print-file-name=clang_rt.$(1).o); if test -f "$$f"; then printf '%s\n' "$$f"; else $(CC) $(sysdep-LDFLAGS) --print-file-name=clang_rt.$(1)-$(crt-rt-cpu).o; fi`
+++prector = $(call crt-rt-resolve,crtbegin)
+++postctor = $(call crt-rt-resolve,crtend)
+++prectorS = $(+prector)
+++postctorS = $(+postctor)
++static-prector = $(+prector)
++static-postctor = $(+postctor)
++else
+ +prector = `$(CC) $(sysdep-LDFLAGS) --print-file-name=crtbegin.o`
+ +postctor = `$(CC) $(sysdep-LDFLAGS) --print-file-name=crtend.o`
+ # Variants of the two previous definitions for linking PIE programs.
+@@ -745,6 +759,7 @@
+ # Variants of the two previous definitions for statically linking programs.
+ static-prector = `$(CC) $(sysdep-LDFLAGS) --print-file-name=crtbeginT.o`
+ static-postctor = `$(CC) $(sysdep-LDFLAGS) --print-file-name=crtend.o`
++endif
+ ifeq (yes,$(enable-static-pie))
+ # Static PIE must use PIE variants.
+ +prectorT = $(if $($(@F)-no-pie),$(static-prector),$(+prectorS))
