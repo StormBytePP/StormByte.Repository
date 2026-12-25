@@ -52,19 +52,15 @@ src_prepare() {
 	fi
 }
 
-# The driver must not see the installed libc++ (or a previous libstdc++).
-# -rtlib=libgcc is intentionally not passed: Clang only accepts it when it
-# has found a GCC installation, and this package is built without one.
-sb_wrap_cxx() {
-	local real_cxx=$1
-	local wrapper="${T}/cxx-wrappers/sb-cxx"
-	local extra=
-
-	# Priorities <= 100 are reserved. libstdc++ uses 90 for ios_base::Init
-	# and Clang 23 turns that into a hard error.
-	if tc-is-clang; then
-		extra="-Wno-init-priority-reserved"
-	fi
+# -L must precede -lgcc_s. The symvers probe puts -lgcc_s in CFLAGS, which
+# is expanded before LDFLAGS, so an -L appended to LDFLAGS arrives too late
+# and the linker opens the system linker script instead of this ELF.
+sb_wrap_driver() {
+	local real=$1
+	local name=$2
+	local libdir=$3
+	local extra=$4
+	local wrapper="${T}/cxx-wrappers/${name}"
 
 	mkdir -p "${T}/cxx-wrappers" || die
 	cat > "${wrapper}" <<-EOF || die
@@ -92,51 +88,56 @@ sb_wrap_cxx() {
 			exit 0
 		fi
 		if [ "\${compile_only}" = yes ]; then
-			exec ${real_cxx} -nostdinc++ ${extra} "\$@"
+			exec ${real} ${extra} "\$@"
 		fi
-		exec ${real_cxx} -nostdinc++ -nostdlib++ ${extra} "\$@"
+		exec ${real} -L${libdir} ${extra} "\$@"
 	EOF
 	chmod +x "${wrapper}" || die
 	echo "${wrapper}"
 }
 
-# -lgcc_s needs a linker script or libgcc_s.so, not only libgcc_s.so.1.
-sb_ensure_libgcc_s() {
-	local cc dir f linkdir="${T}/libgcc-link"
-	cc=$(type -P "$(tc-getCC)") || die "C compiler not found"
-	if echo 'int main(void){return 0;}' | "${cc}" -x c -o "${T}/libgcc-check" - -lgcc_s >/dev/null 2>&1; then
-		rm -f "${T}/libgcc-check"
-		return 0
-	fi
-
+# llvm-runtimes/libgcc installs libgcc_s.so as a GNU ld script
+# (GROUP of libgcc_s.so.1.0 and libunwind). Link the real ELF instead.
+sb_stage_libgcc_s() {
+	local dir f elf= linkdir="${T}/libgcc-link"
 	mkdir -p "${linkdir}" || die
 	for dir in "${EPREFIX}/usr/$(get_libdir)" "${EPREFIX}/$(get_libdir)" \
 		"${EPREFIX}/usr/lib" "${EPREFIX}/lib"; do
-		for f in "${dir}"/libgcc_s.so*; do
-			[[ -e ${f} ]] || continue
-			ln -sfn "${f}" "${linkdir}/libgcc_s.so" || die
-			append-ldflags -L"${linkdir}"
-			einfo "linking -lgcc_s via ${f}"
-			return 0
+		for f in "${dir}"/libgcc_s.so.1.[0-9]* "${dir}"/libgcc_s.so.1; do
+			[[ -f ${f} ]] || continue
+			elf=${f}
+			break
 		done
+		[[ -n ${elf} ]] && break
 	done
-	die "libgcc_s not found; llvm-runtimes/libgcc must install libgcc_s.so.1"
+	[[ -n ${elf} ]] || die "libgcc_s ELF not found (expected libgcc_s.so.1.0 from llvm-runtimes/libgcc)"
+	ln -sfn "${elf}" "${linkdir}/libgcc_s.so" || die
+	einfo "-lgcc_s -> ${elf}"
+	echo "${linkdir}"
 }
 
 src_configure() {
 	tc-export CC AR NM RANLIB
 	filter-flags '-stdlib=libc++' '-stdlib=libstdc++'
 	# GNU symbol versioning is only validated against ld.bfd. lld's version
-	# string makes configure disable it. Linker flags themselves are left
-	# alone; the profile is expected not to pass lld-only options here.
+	# string makes configure disable it.
 	tc-ld-force-bfd
 	tc-ld-is-bfd || die "ld.bfd is required to version libstdc++ (sys-devel/binutils)"
+	# tc-ld-force-bfd also appends -fuse-ld=bfd to CFLAGS. The visibility
+	# probe compiles with -Werror, and Clang rejects that unused driver flag.
+	filter-flags '-fuse-ld=bfd'
 
-	sb_ensure_libgcc_s
-
-	local real_cxx gcc_ver
+	local real_cc real_cxx gcc_ver libgcc_dir cxx_extra=
+	libgcc_dir=$(sb_stage_libgcc_s) || die
+	real_cc=$(type -P "$(tc-getCC)") || die "C compiler not found"
 	real_cxx=$(type -P "$(tc-getCXX)") || die "C++ compiler not found"
-	export CXX=$(sb_wrap_cxx "${real_cxx}")
+	if tc-is-clang; then
+		cxx_extra="-nostdinc++ -Wno-init-priority-reserved"
+	else
+		cxx_extra="-nostdinc++"
+	fi
+	export CC=$(sb_wrap_driver "${real_cc}" sb-cc "${libgcc_dir}")
+	export CXX=$(sb_wrap_driver "${real_cxx}" sb-cxx "${libgcc_dir}" "${cxx_extra} -nostdlib++")
 
 	gcc_ver=$(<"${S}/gcc/BASE-VER") || die "cannot read gcc/BASE-VER"
 	[[ -n ${gcc_ver} ]] || die "empty gcc/BASE-VER"
