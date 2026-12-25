@@ -125,14 +125,10 @@ sb_ensure_libgcc_s() {
 
 src_configure() {
 	tc-export CC AR NM RANLIB
-	filter-flags '-stdlib=libc++' '-stdlib=libstdc++' '-fuse-ld=*' '-Wl,-fuse-ld=*'
-	# bfd rejects lld-only options. -fuse-ld is re-added by tc-ld-force-bfd.
-	filter-ldflags \
-		'-fuse-ld=*' \
-		'-Wl,-fuse-ld=*' \
-		'-Wl,--thinlto-*' \
-		'-Wl,--threads=*' \
-		'-Wl,-plugin-opt=*'
+	filter-flags '-stdlib=libc++' '-stdlib=libstdc++'
+	# GNU symbol versioning is only validated against ld.bfd. lld's version
+	# string makes configure disable it. Linker flags themselves are left
+	# alone; the profile is expected not to pass lld-only options here.
 	tc-ld-force-bfd
 	tc-ld-is-bfd || die "ld.bfd is required to version libstdc++ (sys-devel/binutils)"
 
