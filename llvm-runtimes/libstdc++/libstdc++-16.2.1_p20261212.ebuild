@@ -85,6 +85,21 @@ src_prepare() {
 		-e '/^#define _GLIBCXX_CMATH 1$/a#ifdef __clang__\n# pragma clang diagnostic push\n# pragma clang diagnostic ignored "-Winvalid-constexpr"\n#endif' \
 		-e '/^} \/\/ extern "C++"$/a#ifdef __clang__\n# pragma clang diagnostic pop\n#endif' \
 		"${cmath}" || die
+
+	# contract26.cc is the GCC C++26 contracts runtime. It is compiled with
+	# -fcontracts, which Clang does not implement, and the source itself
+	# errors out unless that mode defined __cpp_lib_contracts. The object is
+	# only linked into libstdc++exp, not libstdc++.so.6.
+	if tc-is-clang; then
+		cat > libstdc++-v3/src/experimental/contract26.cc <<-EOF || die
+			// Clang has no -fcontracts. The violation handler is not built.
+		EOF
+		sed -i 's/ -fcontracts//' \
+			libstdc++-v3/src/experimental/Makefile.in \
+			libstdc++-v3/src/experimental/Makefile.am || die
+		grep -q fcontracts libstdc++-v3/src/experimental/Makefile.in \
+			&& die "failed to drop -fcontracts"
+	fi
 }
 
 # -L must precede -lgcc_s. The symvers probe puts -lgcc_s in CFLAGS, which
