@@ -165,8 +165,6 @@ if [[ ${CATEGORY} == cross-* ]] ; then
 else
 	BDEPEND+="
 		>=sys-devel/binutils-2.27
-		# gcc is the first branch of the upstream || (). Portage will
-		# install it even when clang and libgcc are already installed.
 		clang? (
 			>=llvm-core/clang-18
 			>=llvm-runtimes/libgcc-18
