@@ -55,10 +55,9 @@ src_prepare() {
 # -L must precede -lgcc_s. The symvers probe puts -lgcc_s in CFLAGS, which
 # is expanded before LDFLAGS, so an -L appended to LDFLAGS arrives too late
 # and the linker opens the system linker script instead of this ELF.
-# -fuse-ld=bfd is last so it wins over an earlier -fuse-ld=lld. lld refuses
-# to link libgcc_s.so.1.0 (undefined fmaxl/logbl, --no-allow-shlib-undefined);
-# bfd accepts those undefined references in a shared library.
-# link_extra is applied only when the driver is actually linking.
+# binutils 2.47 defaults to --no-allow-shlib-undefined. llvm-runtimes/libgcc
+# ships libgcc_s.so.1.0 with undefined fmaxl/logbl, so both lld and ld.bfd
+# reject the probe unless that check is relaxed. Link only.
 sb_wrap_driver() {
 	local real=$1
 	local name=$2
@@ -95,7 +94,7 @@ sb_wrap_driver() {
 		if [ "\${compile_only}" = yes ]; then
 			exec ${real} ${extra} "\$@"
 		fi
-		exec ${real} -L${libdir} ${extra} ${link_extra} "\$@" -fuse-ld=bfd
+		exec ${real} -L${libdir} ${extra} ${link_extra} "\$@" -Wl,--allow-shlib-undefined
 	EOF
 	chmod +x "${wrapper}" || die
 	echo "${wrapper}"
@@ -125,8 +124,8 @@ src_configure() {
 	tc-export CC AR NM RANLIB
 	# GNU symbol versioning is only validated against ld.bfd. lld's version
 	# string makes configure disable it. tc-ld-force-bfd also appends
-	# -fuse-ld=bfd to CFLAGS and CXXFLAGS; leave those alone. The wrapper
-	# passes -fuse-ld=bfd only when actually linking.
+	# -fuse-ld=bfd to CFLAGS and CXXFLAGS; leave those alone. LDFLAGS keeps
+	# the flag, which is what the symvers probe actually links with.
 	local saved_cflags=${CFLAGS-} saved_cxxflags=${CXXFLAGS-}
 	tc-ld-force-bfd
 	CFLAGS=${saved_cflags}
