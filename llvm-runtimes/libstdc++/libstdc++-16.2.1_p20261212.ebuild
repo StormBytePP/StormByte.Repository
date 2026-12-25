@@ -55,11 +55,13 @@ src_prepare() {
 # -L must precede -lgcc_s. The symvers probe puts -lgcc_s in CFLAGS, which
 # is expanded before LDFLAGS, so an -L appended to LDFLAGS arrives too late
 # and the linker opens the system linker script instead of this ELF.
+# link_extra is applied only when the driver is actually linking.
 sb_wrap_driver() {
 	local real=$1
 	local name=$2
 	local libdir=$3
 	local extra=$4
+	local link_extra=$5
 	local wrapper="${T}/cxx-wrappers/${name}"
 
 	mkdir -p "${T}/cxx-wrappers" || die
@@ -90,7 +92,7 @@ sb_wrap_driver() {
 		if [ "\${compile_only}" = yes ]; then
 			exec ${real} ${extra} "\$@"
 		fi
-		exec ${real} -L${libdir} ${extra} "\$@"
+		exec ${real} -L${libdir} ${extra} ${link_extra} "\$@"
 	EOF
 	chmod +x "${wrapper}" || die
 	echo "${wrapper}"
@@ -137,7 +139,7 @@ src_configure() {
 		cxx_extra="-nostdinc++"
 	fi
 	export CC=$(sb_wrap_driver "${real_cc}" sb-cc "${libgcc_dir}")
-	export CXX=$(sb_wrap_driver "${real_cxx}" sb-cxx "${libgcc_dir}" "${cxx_extra} -nostdlib++")
+	export CXX=$(sb_wrap_driver "${real_cxx}" sb-cxx "${libgcc_dir}" "${cxx_extra}" "-nostdlib++")
 
 	gcc_ver=$(<"${S}/gcc/BASE-VER") || die "cannot read gcc/BASE-VER"
 	[[ -n ${gcc_ver} ]] || die "empty gcc/BASE-VER"
