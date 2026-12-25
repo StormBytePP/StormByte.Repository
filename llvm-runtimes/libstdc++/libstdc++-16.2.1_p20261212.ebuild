@@ -298,16 +298,16 @@ src_install() {
 	insinto /etc/clang
 	newins - gentoo-libstdcxx-install.cfg <<-EOF
 		# Maintained by llvm-runtimes/libstdc++.
-		# Included from gentoo-gcc-install.cfg only when no GCC is selected.
+		# gentoo-common.cfg includes this file. That include is dropped if
+		# clang-common is reinstalled; re-emerge this package to restore it.
 		--gcc-install-dir=${EPREFIX}${gcc_rel}
 	EOF
 }
 
-# gentoo-common.cfg includes gentoo-gcc-install.cfg. clang-common leaves that
-# file without --gcc-install-dir when it finds no GCC. A real gcc-config
-# selection writes the flag and must win, so the include is not added then.
-sb_clang_gcc_cfg() {
-	echo "${EROOT}/etc/clang/gentoo-gcc-install.cfg"
+# gentoo-common.cfg is the file that @includes the other clang configs.
+# gentoo-gcc-install.cfg is owned by gcc-config and is not modified.
+sb_clang_common_cfg() {
+	echo "${EROOT}/etc/clang/gentoo-common.cfg"
 }
 
 sb_clang_libstdcxx_line() {
@@ -322,17 +322,16 @@ sb_clang_cfg_without_line() {
 }
 
 pkg_postinst() {
-	local cfg line
-	cfg=$(sb_clang_gcc_cfg)
+	local cfg line gcc_cfg
 	line=$(sb_clang_libstdcxx_line)
+	# An earlier revision appended this to the gcc-config file. Take it back.
+	gcc_cfg="${EROOT}/etc/clang/gentoo-gcc-install.cfg"
+	if [[ -f ${gcc_cfg} ]] && grep -q -x -F "${line}" "${gcc_cfg}"; then
+		sb_clang_cfg_without_line "${gcc_cfg}" "${line}"
+	fi
+	cfg=$(sb_clang_common_cfg)
 	if [[ ! -f ${cfg} ]]; then
 		ewarn "${cfg} is missing. Install llvm-core/clang-common and re-emerge ${CATEGORY}/${PN} so Clang finds the libstdc++ headers."
-		return
-	fi
-	if grep -q -- '--gcc-install-dir=' "${cfg}"; then
-		if grep -q -x -F "${line}" "${cfg}"; then
-			sb_clang_cfg_without_line "${cfg}" "${line}"
-		fi
 		return
 	fi
 	if grep -q -x -F "${line}" "${cfg}"; then
@@ -346,7 +345,7 @@ pkg_postrm() {
 	# On an upgrade the old postrm runs after the new postinst.
 	[[ -n ${REPLACED_BY_VERSION} ]] && return 0
 	local cfg line
-	cfg=$(sb_clang_gcc_cfg)
+	cfg=$(sb_clang_common_cfg)
 	line=$(sb_clang_libstdcxx_line)
 	[[ -f ${cfg} ]] || return 0
 	if grep -q -x -F "${line}" "${cfg}"; then
