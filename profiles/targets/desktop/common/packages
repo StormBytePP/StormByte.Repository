@@ -9,6 +9,7 @@
 *net-misc/chrony
 *net-misc/gnome-ssh-askpass
 *sys-apps/coolercontrol
+*sys-boot/plymouth-openrc-plugin
 *sys-firmware/sof-firmware
 *sys-process/rtirq
 *x11-apps/xmodmap # Otherwise X won't start ??
