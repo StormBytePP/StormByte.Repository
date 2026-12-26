@@ -1,0 +1,62 @@
+# Umbrella lockdown. Font names are filled in by the ebuild.
+desktop-image: "background.png"
+desktop-color: "#070608"
+desktop-image-scale-method: "stretch"
+terminal-font: "@FONT16@"
+terminal-left: "10%"
+terminal-top: "10%"
+terminal-width: "80%"
+terminal-height: "80%"
+title-text: ""
+
++ label {
+  left = 10%
+  top = 15%
+  width = 34%
+  height = 26
+  text = "LOCKDOWN"
+  font = "@FONT16@"
+  color = "#c8102e"
+  align = "left"
+}
+
++ label {
+  left = 10%
+  top = 18%
+  width = 34%
+  height = 42
+  text = "UMBRELLA"
+  font = "@FONT28@"
+  color = "#f3f1ec"
+  align = "left"
+}
+
++ boot_menu {
+  left = 10%
+  top = 25%
+  width = 34%
+  height = 46%
+  item_font = "@FONT16@"
+  selected_item_font = "@FONT16@"
+  item_color = "#8d8a86"
+  selected_item_color = "#f3f1ec"
+  item_height = 40
+  item_padding = 8
+  item_spacing = 2
+  icon_width = 0
+  icon_height = 0
+  selected_item_pixmap_style = "select_*.png"
+}
+
++ circular_progress {
+  id = "__timeout__"
+  left = 100%-240
+  top = 100%-260
+  width = 190
+  height = 190
+  num_ticks = 40
+  ticks_disappear = true
+  start_angle = -90
+  center_bitmap = "center.png"
+  tick_bitmap = "tick.png"
+}

@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Lockdown
+Description=Umbrella lockdown splash
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/lockdown
+ScriptFile=/usr/share/plymouth/themes/lockdown/lockdown.script

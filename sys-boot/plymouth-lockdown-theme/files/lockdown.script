@@ -1,0 +1,207 @@
+# Umbrella lockdown. The ring highlight and the cells are the motion.
+Window.SetBackgroundTopColor (0.027, 0.023, 0.027);
+Window.SetBackgroundBottomColor (0.012, 0.0, 0.004);
+
+bg.original = Image ("background.png");
+bg.sprite = Sprite ();
+bg.sprite.SetZ (0);
+
+logo.original = Image ("logo.png");
+logo.sprite = Sprite ();
+logo.sprite.SetZ (5);
+
+for (i = 0; i < 48; i++)
+  {
+    tick_image[i] = Image ("tick-" + i + ".png");
+    tick_sprite[i] = Sprite (tick_image[i]);
+    tick_sprite[i].SetZ (6);
+  }
+
+cell_on = Image ("cell-on.png");
+cell_off = Image ("cell-off.png");
+for (i = 0; i < 18; i++)
+  {
+    cell_sprite[i] = Sprite (cell_off);
+    cell_sprite[i].SetZ (7);
+  }
+
+for (i = 0; i < 24; i++)
+  {
+    pw_cell[i] = Sprite (cell_on);
+    pw_cell[i].SetZ (21);
+    pw_cell[i].SetOpacity (0);
+  }
+
+title.image = Image.Text ("LOCKDOWN", 0.784, 0.063, 0.180, 1);
+title.sprite = Sprite (title.image);
+title.sprite.SetZ (8);
+
+brand.image = Image.Text ("UMBRELLA", 0.953, 0.945, 0.925, 1);
+brand.sprite = Sprite (brand.image);
+brand.sprite.SetZ (8);
+
+status.image = Image.Text ("synchronizing systems", 0.55, 0.54, 0.52, 1);
+status.sprite = Sprite (status.image);
+status.sprite.SetZ (8);
+
+prompt.sprite = Sprite ();
+prompt.sprite.SetZ (20);
+prompt.sprite.SetOpacity (0);
+entry.sprite = Sprite ();
+entry.sprite.SetZ (20);
+entry.sprite.SetOpacity (0);
+
+boot_progress = 0;
+spin = 0;
+laid_w = -1;
+laid_h = -1;
+
+fun layout ()
+  {
+    screen_w = Window.GetWidth ();
+    screen_h = Window.GetHeight ();
+    if (screen_w >= 16 && screen_h >= 16 && (screen_w != laid_w || screen_h != laid_h))
+      {
+        laid_w = screen_w;
+        laid_h = screen_h;
+
+        bg.sprite.SetImage (bg.original.Scale (screen_w, screen_h));
+        bg.sprite.SetPosition (0, 0, 0);
+
+        target = screen_h * 0.34;
+        if (screen_w * 0.34 < target)
+          target = screen_w * 0.34;
+        logo.scaled = logo.original.Scale (target, target);
+        logo.sprite.SetImage (logo.scaled);
+        logo.x = screen_w / 2 - logo.scaled.GetWidth () / 2;
+        logo.y = screen_h * 0.38 - logo.scaled.GetHeight () / 2;
+        logo.sprite.SetPosition (logo.x, logo.y, 5);
+
+        radius = logo.scaled.GetWidth () / 2 - 4;
+        cx = screen_w / 2;
+        cy = logo.y + logo.scaled.GetHeight () / 2;
+        for (i = 0; i < 48; i++)
+          {
+            a = (i / 48.0) * 6.283185307 - 1.570796327;
+            tick_sprite[i].SetX (cx + Math.Cos (a) * radius - 18);
+            tick_sprite[i].SetY (cy + Math.Sin (a) * radius - 18);
+          }
+
+        title.sprite.SetX (screen_w / 2 - title.image.GetWidth () / 2);
+        title.sprite.SetY (logo.y + logo.scaled.GetHeight () + 26);
+        brand.sprite.SetX (screen_w / 2 - brand.image.GetWidth () / 2);
+        brand.sprite.SetY (logo.y + logo.scaled.GetHeight () + 56);
+
+        cells_y = logo.y + logo.scaled.GetHeight () + 112;
+        cells_x = screen_w / 2 - (18 * 16 + 17 * 6) / 2;
+        for (i = 0; i < 18; i++)
+          cell_sprite[i].SetPosition (cells_x + i * 22, cells_y, 7);
+        status.y = cells_y + 24;
+        status.sprite.SetX (screen_w / 2 - status.image.GetWidth () / 2);
+        status.sprite.SetY (status.y);
+      }
+  }
+
+fun refresh ()
+  {
+    layout ();
+    spin = spin + 0.04;
+    if (spin > 6.283185307)
+      spin = 0;
+    head = spin / 6.283185307;
+    for (i = 0; i < 48; i++)
+      {
+        d = i / 48.0 - head;
+        if (d < 0)
+          d = d + 1;
+        if (d < 0.18)
+          tick_sprite[i].SetOpacity (1);
+        else
+          tick_sprite[i].SetOpacity (0.16);
+      }
+    lit = Math.Int (boot_progress * 18 + 0.001);
+    for (i = 0; i < 18; i++)
+      {
+        if (i < lit)
+          cell_sprite[i].SetImage (cell_on);
+        else
+          cell_sprite[i].SetImage (cell_off);
+      }
+  }
+
+fun boot_progress_cb (duration, progress)
+  {
+    boot_progress = progress;
+  }
+
+fun message_cb (text)
+  {
+    status.image = Image.Text (text, 0.55, 0.54, 0.52, 1);
+    status.sprite.SetImage (status.image);
+    status.sprite.SetX (Window.GetWidth () / 2 - status.image.GetWidth () / 2);
+  }
+
+fun hide_password ()
+  {
+    prompt.sprite.SetOpacity (0);
+    entry.sprite.SetOpacity (0);
+    status.sprite.SetOpacity (1);
+    for (i = 0; i < 24; i++)
+      pw_cell[i].SetOpacity (0);
+  }
+
+fun display_normal_cb ()
+  {
+    hide_password ();
+  }
+
+fun display_password_cb (prompt_text, bullets)
+  {
+    prompt.image = Image.Text (prompt_text, 0.953, 0.945, 0.925, 1);
+    prompt.sprite.SetImage (prompt.image);
+    screen_w = Window.GetWidth ();
+    screen_h = Window.GetHeight ();
+    prompt.sprite.SetPosition (screen_w / 2 - prompt.image.GetWidth () / 2, screen_h * 0.72, 20);
+    prompt.sprite.SetOpacity (1);
+    status.sprite.SetOpacity (0);
+    entry.sprite.SetOpacity (0);
+    if (bullets > 24)
+      bullets = 24;
+    row = screen_w / 2 - bullets * 22 / 2;
+    for (i = 0; i < 24; i++)
+      {
+        if (i < bullets)
+          {
+            pw_cell[i].SetPosition (row + i * 22, screen_h * 0.72 + 36, 21);
+            pw_cell[i].SetOpacity (1);
+          }
+        else
+          pw_cell[i].SetOpacity (0);
+      }
+  }
+
+fun display_question_cb (prompt_text, answer)
+  {
+    hide_password ();
+    if (answer == "")
+      answer = " ";
+    prompt.image = Image.Text (prompt_text, 0.953, 0.945, 0.925, 1);
+    prompt.sprite.SetImage (prompt.image);
+    entry.image = Image.Text (answer, 0.784, 0.063, 0.180, 1);
+    entry.sprite.SetImage (entry.image);
+    screen_w = Window.GetWidth ();
+    screen_h = Window.GetHeight ();
+    prompt.sprite.SetPosition (screen_w / 2 - prompt.image.GetWidth () / 2, screen_h * 0.72, 20);
+    entry.sprite.SetPosition (screen_w / 2 - entry.image.GetWidth () / 2, screen_h * 0.72 + 36, 20);
+    prompt.sprite.SetOpacity (1);
+    entry.sprite.SetOpacity (1);
+    status.sprite.SetOpacity (0);
+  }
+
+Plymouth.SetRefreshFunction (refresh);
+Plymouth.SetBootProgressFunction (boot_progress_cb);
+Plymouth.SetMessageFunction (message_cb);
+Plymouth.SetUpdateStatusFunction (message_cb);
+Plymouth.SetDisplayNormalFunction (display_normal_cb);
+Plymouth.SetDisplayPasswordFunction (display_password_cb);
+Plymouth.SetDisplayQuestionFunction (display_question_cb);
