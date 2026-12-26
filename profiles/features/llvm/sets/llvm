@@ -20,6 +20,5 @@ llvm-runtimes/libatomic-stub
 llvm-runtimes/libcxx
 llvm-runtimes/libcxxabi
 llvm-runtimes/libgcc
-llvm-runtimes/libstdc++
 llvm-runtimes/libunwind
 llvm-runtimes/openmp
