@@ -22,7 +22,6 @@ src_install() {
 
 pkg_postinst() {
 	einfo "Plymouth theme installed as 'lockdown'"
-	einfo "Enable it with:"
-	einfo "  plymouth-set-default-theme lockdown"
-	einfo "  plymouth-set-default-theme -R"
+	einfo "Enable it and rebuild the initramfs with one command:"
+	einfo "  plymouth-set-default-theme -R lockdown"
 }
