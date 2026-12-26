@@ -1,2 +1,5 @@
 # Stalls when building with CET
 sys-devel/gcc cet openmp
+
+# Masked cuda until it supports clang23
+sci-ml/ggml cuda
