@@ -1,1 +1,1 @@
-sys-kernel/gentoo-kernel debug
+# Kernel debug info is not forced. This profile does not keep symbols.

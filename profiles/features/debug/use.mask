@@ -1,1 +1,1 @@
-strip
+# strip is not masked: split debug info is no longer kept.

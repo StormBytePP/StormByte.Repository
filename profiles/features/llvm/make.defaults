@@ -6,7 +6,6 @@ FLAGS_SECURITY="-fcf-protection=full -mshstk -ftrivial-auto-var-init=zero"
 FLAGS_CLANG="-Wno-unused-command-line-argument"
 FLAGS_CLANG_POLLY="-mllvm -polly -mllvm -polly-vectorizer=stripmine -mllvm -polly-scheduling=dynamic -mllvm -polly-invariant-load-hoisting -mllvm -polly-run-dce"
 FLAGS_CPU="-march=native"
-FLAGS_DEBUG="-ggdb3"
 FLAGS_GCC=""
 FLAGS_GRAPHITE="-fgraphite -fgraphite-identity -floop-block -floop-interchange -floop-parallelize-all -floop-strip-mine -ftree-loop-distribution -ftree-loop-linear"
 FLAGS_LTO="-flto=thin"
@@ -39,12 +38,12 @@ STRIP="llvm-strip"
 LLVM_CONFIG="llvm-config"
 
 # Flags
-CFLAGS="${FLAGS_BASE} ${FLAGS_CPU} ${FLAGS_CLANG} ${FLAGS_SECURITY} ${FLAGS_DEBUG}"
+CFLAGS="${FLAGS_BASE} ${FLAGS_CPU} ${FLAGS_CLANG} ${FLAGS_SECURITY}"
 CXXFLAGS="${CFLAGS}"
-FCFLAGS="${FLAGS_BASE} ${FLAGS_CPU} ${FLAGS_DEBUG}"
-FFLAGS="${FLAGS_BASE} ${FLAGS_CPU} ${FLAGS_DEBUG}"
+FCFLAGS="${FLAGS_BASE} ${FLAGS_CPU}"
+FFLAGS="${FLAGS_BASE} ${FLAGS_CPU}"
 LDFLAGS="${LINKER_BASE} ${LINKER_LLD}"
-RUSTFLAGS="-Ctarget-cpu=native -Copt-level=3 -Cdebuginfo=2 -Csplit-debuginfo=unpacked \
+RUSTFLAGS="-Ctarget-cpu=native -Copt-level=3 \
 -Clink-arg=-Wl,-z,pack-relative-relocs \
 -Clink-arg=-Wl,--as-needed \
 -Clink-arg=-Wl,-O2 \

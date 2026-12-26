@@ -34,7 +34,7 @@ if [[ -z "$DISABLE_BUGFIXES" ]]; then
 			FLAGS_MARCH="$(echo "$FLAGS_MARCH" | tr -s ' ')"
 
 			# FLAGS_SECURITY is removed for gcc as of gcc bug failing to compile with them
-			CFLAGS="${FLAGS_BASE} ${FLAGS_GRAPHITE} ${FLAGS_DEBUG} ${FLAGS_MARCH}"
+			CFLAGS="${FLAGS_BASE} ${FLAGS_GRAPHITE} ${FLAGS_MARCH}"
 			CXXFLAGS="${CFLAGS}"
 		fi
 		LDFLAGS="${LINKER_BASE}"
@@ -42,14 +42,14 @@ if [[ -z "$DISABLE_BUGFIXES" ]]; then
 
 	# GlibC requires bfd forced
 	if [ "${CATEGORY}/${PN}" == "sys-libs/glibc" ]; then
-		CFLAGS="${FLAGS_BASE} ${FLAGS_DEBUG} ${FLAGS_MARCH}"
+		CFLAGS="${FLAGS_BASE} ${FLAGS_MARCH}"
 		CXXFLAGS="${CFLAGS}"
 		LDFLAGS="${LINKER_BASE}"
 	fi
 
 	# libstdc++ requires bfd forced
 	if [ "${CATEGORY}/${PN}" == "llvm-runtimes/libstdc++" ]; then
-		CFLAGS="${FLAGS_BASE} ${FLAGS_DEBUG} ${FLAGS_MARCH}"
+		CFLAGS="${FLAGS_BASE} ${FLAGS_MARCH}"
 		CXXFLAGS="${CFLAGS}"
 		LDFLAGS="${LINKER_BASE}"
 	fi
