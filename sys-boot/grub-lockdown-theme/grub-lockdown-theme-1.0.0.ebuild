@@ -40,22 +40,20 @@ pkg_preinst() {
 }
 
 src_compile() {
-	local regular bold out name16 name28
+	local regular bold
 	regular=$(find /usr/share/fonts -name DejaVuSans.ttf -print -quit) || die
 	bold=$(find /usr/share/fonts -name DejaVuSans-Bold.ttf -print -quit) || die
 	[[ -n ${regular} && -n ${bold} ]] || die "DejaVu Sans was not found"
 
-	out=$(LC_ALL=C grub-mkfont -v -s 16 -o "${WORKDIR}/font-16.pf2" "${regular}") || die "grub-mkfont failed"
-	name16=$(printf '%s\n' "${out}" | sed -n 's/^Font name: \(.*\)\.$/\1/p')
-	[[ -n ${name16} ]] || die "Could not read the 16px font name from: ${out}"
-
-	out=$(LC_ALL=C grub-mkfont -v -s 28 -o "${WORKDIR}/font-28.pf2" "${bold}") || die "grub-mkfont failed"
-	name28=$(printf '%s\n' "${out}" | sed -n 's/^Font name: \(.*\)\.$/\1/p')
-	[[ -n ${name28} ]] || die "Could not read the 28px font name from: ${out}"
+	# grub-mkfont names the face "<family> <style> <size>" with no trailing
+	# punctuation. Parsing -v output is fragile (it goes to stderr and the
+	# wording is translated), so the theme uses that fixed name.
+	grub-mkfont -s 16 -o "${WORKDIR}/font-16.pf2" "${regular}" || die "grub-mkfont failed"
+	grub-mkfont -s 28 -o "${WORKDIR}/font-28.pf2" "${bold}" || die "grub-mkfont failed"
 
 	sed \
-		-e "s/@FONT16@/${name16}/g" \
-		-e "s/@FONT28@/${name28}/g" \
+		-e 's/@FONT16@/DejaVu Sans Regular 16/g' \
+		-e 's/@FONT28@/DejaVu Sans Bold 28/g' \
 		"${FILESDIR}/theme.txt.in" > "${WORKDIR}/theme.txt" || die
 }
 
