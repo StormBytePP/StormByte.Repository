@@ -13,7 +13,7 @@ KEYWORDS="x86 amd64"
 
 BDEPEND="
 	media-fonts/dejavu
-	sys-boot/grub
+	sys-boot/grub[truetype]
 "
 RDEPEND="sys-boot/grub"
 
