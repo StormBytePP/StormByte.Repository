@@ -12,6 +12,9 @@
 	translations repository; there is no installable langpack.
 	</longdescription>
 	<use>
+		<flag name="coinmp">Build the CoinMP linear solver. Off skips the bundled CBC library.</flag>
+		<flag name="eot">Embedded OpenType fonts, using media-libs/libeot. Off skips that library.</flag>
 		<flag name="l10n_es">Build the Spanish UI (and the other l10n_* flags likewise)</flag>
+		<flag name="pdfimport">Build PDF import via the bundled PDFium. There is no system PDFium package.</flag>
 	</use>
 </pkgmetadata>
