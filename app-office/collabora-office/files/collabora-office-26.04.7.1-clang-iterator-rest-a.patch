@@ -1,0 +1,250 @@
+--- a/engine/basctl/source/basicide/baside3.cxx
++++ b/engine/basctl/source/basicide/baside3.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <strings.hrc>
+ #include <helpids.h>
+ #include <iderid.hxx>
+--- a/engine/basctl/source/basicide/textwindowaccessibility.cxx
++++ b/engine/basctl/source/basicide/textwindowaccessibility.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <sal/config.h>
+ 
+ #include "textwindowaccessibility.hxx"
+--- a/engine/basic/source/comp/buffer.cxx
++++ b/engine/basic/source/comp/buffer.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <buffer.hxx>
+ #include <basic/sberrors.hxx>
+ 
+--- a/engine/cui/source/options/optlingu.cxx
++++ b/engine/cui/source/options/optlingu.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <utility>
+ #include <vcl/settings.hxx>
+ #include <vcl/weld.hxx>
+--- a/engine/editeng/source/editeng/impedit3.cxx
++++ b/engine/editeng/source/editeng/impedit3.cxx
+@@ -18,6 +18,7 @@
+  */
+ 
+ 
++#include <iterator>
+ #include <vcl/svapp.hxx>
+ #include <vcl/settings.hxx>
+ #include <vcl/window.hxx>
+--- a/engine/i18npool/source/localedata/localedata.cxx
++++ b/engine/i18npool/source/localedata/localedata.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <memory>
+ #include <mutex>
+ #include <string_view>
+--- a/engine/i18npool/source/numberformatcode/numberformatcode.cxx
++++ b/engine/i18npool/source/numberformatcode/numberformatcode.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <numberformatcode.hxx>
+ #include <com/sun/star/i18n/KNumberFormatUsage.hpp>
+ #include <com/sun/star/i18n/KNumberFormatType.hpp>
+--- a/engine/i18npool/source/transliteration/ignoreDiacritics_CTL.cxx
++++ b/engine/i18npool/source/transliteration/ignoreDiacritics_CTL.cxx
+@@ -7,6 +7,7 @@
+  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  */
+ 
++#include <iterator>
+ #include <comphelper/sequence.hxx>
+ #include <rtl/ustrbuf.hxx>
+ #include <transliteration_Ignore.hxx>
+--- a/engine/i18npool/source/transliteration/transliteration_body.cxx
++++ b/engine/i18npool/source/transliteration/transliteration_body.cxx
+@@ -21,6 +21,7 @@
+ #pragma GCC diagnostic ignored "-Wmaybe-uninitialized"
+ #endif
+ 
++#include <iterator>
+ #include <rtl/ref.hxx>
+ #include <i18nutil/casefolding.hxx>
+ #include <i18nutil/unicode.hxx>
+--- a/engine/lingucomponent/source/hyphenator/hyphen/hyphenimp.cxx
++++ b/engine/lingucomponent/source/hyphenator/hyphen/hyphenimp.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <cpo/uno/Reference.h>
+ 
+ #include <comphelper/sequence.hxx>
+--- a/engine/lingucomponent/source/thesaurus/libnth/nthesimp.cxx
++++ b/engine/lingucomponent/source/thesaurus/libnth/nthesimp.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <cpo/uno/Reference.h>
+ #include <cppuhelper/factory.hxx>
+ #include <cppuhelper/supportsservice.hxx>
+--- a/engine/linguistic/source/convdic.cxx
++++ b/engine/linguistic/source/convdic.cxx
+@@ -18,6 +18,7 @@
+  */
+ 
+ 
++#include <iterator>
+ #include <cppuhelper/factory.hxx>
+ #include <i18nlangtag/lang.h>
+ #include <i18nlangtag/languagetag.hxx>
+--- a/engine/linguistic/source/convdiclist.cxx
++++ b/engine/linguistic/source/convdiclist.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <sal/config.h>
+ 
+ #include <string_view>
+--- a/engine/linguistic/source/hyphdsp.cxx
++++ b/engine/linguistic/source/hyphdsp.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <sal/config.h>
+ #include <sal/log.hxx>
+ 
+--- a/engine/linguistic/source/lngsvcmgr.cxx
++++ b/engine/linguistic/source/lngsvcmgr.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <sal/config.h>
+ #include <sal/log.hxx>
+ 
+--- a/engine/linguistic/source/misc.cxx
++++ b/engine/linguistic/source/misc.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <memory>
+ #include <map>
+ #include <optional>
+--- a/engine/linguistic/source/misc2.cxx
++++ b/engine/linguistic/source/misc2.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <sal/config.h>
+ 
+ #include <string_view>
+--- a/engine/linguistic/source/spelldsp.cxx
++++ b/engine/linguistic/source/spelldsp.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <sal/config.h>
+ 
+ #include <cpo/uno/Reference.h>
+--- a/engine/linguistic/source/thesdsp.cxx
++++ b/engine/linguistic/source/thesdsp.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <i18nlangtag/lang.h>
+ #include <i18nlangtag/languagetag.hxx>
+ #include <tools/debug.hxx>
+--- a/engine/oox/source/drawingml/shape.cxx
++++ b/engine/oox/source/drawingml/shape.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <config_wasm_strip.h>
+ 
+ #include <algorithm>
+--- a/engine/package/source/xstor/ocompinstream.cxx
++++ b/engine/package/source/xstor/ocompinstream.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include "ocompinstream.hxx"
+ #include <com/sun/star/embed/StorageFormats.hpp>
+ #include <com/sun/star/io/IOException.hpp>
+--- a/engine/package/source/xstor/owriteablestream.cxx
++++ b/engine/package/source/xstor/owriteablestream.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <sal/config.h>
+ 
+ #include <cassert>
+--- a/engine/package/source/xstor/xstorage.cxx
++++ b/engine/package/source/xstor/xstorage.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <memory>
+ #include <sal/config.h>
+ #include <sal/log.hxx>
+--- a/engine/sc/qa/unit/tiledrendering/tiledrendering.cxx
++++ b/engine/sc/qa/unit/tiledrendering/tiledrendering.cxx
+@@ -7,6 +7,7 @@
+  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  */
+ 
++#include <iterator>
+ #include <sctiledrenderingtest.hxx>
+ #include <drawview.hxx>
+ 
+--- a/engine/sc/source/core/data/dpobject.cxx
++++ b/engine/sc/source/core/data/dpobject.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <docsh.hxx>
+ #include <dpcache.hxx>
+ #include <dpobject.hxx>
