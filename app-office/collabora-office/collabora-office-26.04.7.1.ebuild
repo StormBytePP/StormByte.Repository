@@ -44,22 +44,67 @@ CHECKREQS_DISK_BUILD="25G"
 CHECKREQS_MEMORY="8G"
 
 # coda-qt and the engine. Dictionaries come in through hunspell's PDEPEND.
+# Versions below are the ones engine/configure.ac checks with pkg-config.
 RDEPEND="
+	app-arch/xz-utils
 	app-arch/zstd
+	app-crypt/argon2:=
 	app-text/hunspell:=
+	>=app-text/libabw-0.1.0
+	>=app-text/libebook-0.1
+	app-text/libepubgen
+	>=app-text/libetonyek-0.1
+	app-text/libexttextcat:=
+	app-text/liblangtag
+	>=app-text/libmspub-0.1.0
+	>=app-text/libmwaw-0.3.21
+	>=app-text/libnumbertext-1.0.6
+	>=app-text/libodfgen-0.1.0
+	app-text/libqxp
+	app-text/libstaroffice
+	app-text/libwpd:0.10
+	app-text/libwpg:0.3
+	>=app-text/libwps-0.4
 	app-text/mythes
+	dev-db/sqlite:3
+	dev-libs/boost:=
+	dev-libs/expat
 	dev-libs/hyphen
+	dev-libs/icu:=
+	dev-libs/librevenge
+	dev-libs/libxml2:=
+	dev-libs/libxslt
+	dev-libs/md4c
 	dev-libs/nspr
 	dev-libs/nss
 	dev-libs/openssl:=
+	>=dev-libs/redland-1.0.16
+	dev-libs/zxcvbn-c
+	>=dev-libs/xmlsec-1.2.35:=[nss]
 	dev-qt/qtbase:6
 	dev-qt/qtdeclarative:6
 	dev-qt/qtpositioning:6
 	dev-qt/qtwebchannel:6
 	dev-qt/qtwebengine:6
 	dev-qt/qtwebsockets:6
+	media-gfx/graphite2
 	media-libs/fontconfig
-	media-libs/libpng
+	>=media-libs/freetype-2.11.0:2
+	>=media-libs/harfbuzz-8.3.1:=[graphite,icu]
+	media-libs/lcms:2
+	>=media-libs/libcdr-0.1.0
+	media-libs/libeot
+	>=media-libs/libfreehand-0.1.0
+	media-libs/libjpeg-turbo:=
+	media-libs/libpagemaker
+	>=media-libs/libpng-1.4:0=
+	>=media-libs/libvisio-0.1.0
+	media-libs/libwebp:=
+	media-libs/libzmf
+	media-libs/openjpeg:=
+	media-libs/tiff:=
+	>=media-libs/zxing-cpp-2.3.0:=
+	>=net-misc/curl-7.68.0
 	sys-apps/dbus
 	sys-libs/libcap
 	sys-libs/pam
@@ -85,6 +130,7 @@ BDEPEND="
 	dev-qt/qttools:6
 	dev-util/cppunit
 	dev-util/gperf
+	media-libs/glm
 	net-libs/nodejs
 	net-misc/curl
 	sys-devel/bison
@@ -139,14 +185,21 @@ src_prepare() {
 src_configure() {
 	tc-export CC CXX
 	# CPLinux-LOKit is the Linux desktop engine config (LOKit, no GTK
-	# UI). Flags after --with-distro override the file, including the
-	# language list and the bundled dictionaries.
+	# UI). Flags after --with-distro override the file.
+	#
+	# Not switched to system, on purpose:
+	#   cairo      CPLinux enables cairo-rgba, which rejects system cairo
+	#   mdds       configure wants mdds-4.0; Gentoo has 3.0
+	#   orcus      configure wants liborcus-0.22; Gentoo has 0.20
+	#   abseil, dragonbox, frozen, libfixmath, fast-float, afdko
+	#              no matching package, same ones Gentoo keeps bundled
+	#   coinmp, odbc, sane, java-websocket
+	#              optional features this build does not enable
 	cd "${S}/engine" || die
 	./autogen.sh \
 		--with-distro=CPLinux-LOKit \
 		--without-package-format \
 		--disable-epm \
-		--with-system-nss \
 		--without-java \
 		--disable-ccache \
 		--with-system-dicts \
@@ -154,6 +207,60 @@ src_configure() {
 		--with-external-dict-dir="${EPREFIX}/usr/share/hunspell" \
 		--with-external-hyph-dir="${EPREFIX}/usr/share/hyphen" \
 		--with-external-thes-dir="${EPREFIX}/usr/share/mythes" \
+		--with-system-altlinuxhyph \
+		--with-system-argon2 \
+		--with-system-boost \
+		--with-system-cppunit \
+		--with-system-curl \
+		--with-system-expat \
+		--with-system-fontconfig \
+		--with-system-freetype \
+		--with-system-glm \
+		--with-system-graphite \
+		--with-system-harfbuzz \
+		--with-system-hunspell \
+		--with-system-icu \
+		--with-system-jpeg \
+		--with-system-lcms2 \
+		--with-system-libabw \
+		--with-system-libcdr \
+		--with-system-libebook \
+		--with-system-libeot \
+		--with-system-libepubgen \
+		--with-system-libetonyek \
+		--with-system-libexttextcat \
+		--with-system-libfreehand \
+		--with-system-liblangtag \
+		--with-system-libmspub \
+		--with-system-libmwaw \
+		--with-system-libnumbertext \
+		--with-system-libodfgen \
+		--with-system-libpagemaker \
+		--with-system-libpng \
+		--with-system-libqxp \
+		--with-system-librevenge \
+		--with-system-libstaroffice \
+		--with-system-libtiff \
+		--with-system-libvisio \
+		--with-system-libwebp \
+		--with-system-libwpd \
+		--with-system-libwpg \
+		--with-system-libwps \
+		--with-system-libxml \
+		--with-system-libzmf \
+		--with-system-lzma \
+		--with-system-md4c \
+		--with-system-mythes \
+		--with-system-nss \
+		--with-system-openjpeg \
+		--with-system-openssl \
+		--with-system-redland \
+		--with-system-sqlite3 \
+		--with-system-xmlsec \
+		--with-system-zlib \
+		--with-system-zstd \
+		--with-system-zxcvbn \
+		--with-system-zxing \
 		--with-lang="$(collabora_langs)" \
 		--prefix="${EPREFIX}/usr" \
 		|| die "engine autogen failed"
