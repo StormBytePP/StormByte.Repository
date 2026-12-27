@@ -33,7 +33,7 @@ LICENSE="GPL-3"
 SLOT="4"
 IUSE="
 alsa curl doc ffmpeg id3tag jack +ladspa +lv2
-oss pch +portmixer sbsms +soundtouch vamp
+oss pch +portmixer +soundtouch vamp
 vst
 "
 RESTRICT="primaryuri"
@@ -79,7 +79,7 @@ DEPEND="
 		media-libs/sratom
 		media-libs/suil
 	)
-	sbsms? ( media-libs/libsbsms:= )
+	media-libs/libsbsms:=
 	soundtouch? ( >=media-libs/libsoundtouch-1.7.1 )
 	vamp? ( media-libs/vamp-plugin-sdk )
 	vst? (
@@ -139,7 +139,7 @@ src_configure() {
 		-DAU_MODULE_EFFECTS_VST=$(usex vst)
 		-DMUSE_MODULE_VST=$(usex vst)
 		-DAU_MODULE_EFFECTS_LV2=$(usex lv2)
-		-DAU_USE_SBSMS=$(usex sbsms)
+		-DAU_USE_SBSMS=yes
 		-DAU_USE_SOUNDTOUCH=$(usex soundtouch)
 		-DAU_USE_PORTMIXER=$(usex portmixer)
 	)
