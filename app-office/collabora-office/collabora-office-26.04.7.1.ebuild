@@ -27,7 +27,11 @@ LANGS=(
 	id is it ja kk ko lo lt nb nl nn oc pl pt pt-BR ro ru sk sl sq sv tr
 	uk vi zh-CN zh-TW
 )
-IUSE=""
+# coinmp and pdfimport match the libreoffice ebuild. eot is on by default
+# in this engine and is the one extra library Gentoo's libreoffice bundles
+# instead of depending on. cups, dbus and gtk cannot be toggled here:
+# CPLinux passes --disable-gui, which forces those off.
+IUSE="coinmp +eot +pdfimport"
 for lang in "${LANGS[@]}"; do
 	case ${lang} in
 		en-GB|es) IUSE+=" +l10n_${lang}" ;;
@@ -45,6 +49,8 @@ CHECKREQS_MEMORY="8G"
 
 # coda-qt and the engine. Dictionaries come in through hunspell's PDEPEND.
 # Versions below are the ones engine/configure.ac checks with pkg-config.
+# Import filters, redland and xmlsec are not behind a USE flag: configure
+# has no switch for them, and Gentoo's libreoffice depends on the same set.
 RDEPEND="
 	app-arch/xz-utils
 	app-arch/zstd
@@ -93,7 +99,6 @@ RDEPEND="
 	>=media-libs/harfbuzz-8.3.1:=[graphite,icu]
 	media-libs/lcms:2
 	>=media-libs/libcdr-0.1.0
-	media-libs/libeot
 	>=media-libs/libfreehand-0.1.0
 	media-libs/libjpeg-turbo:=
 	media-libs/libpagemaker
@@ -110,6 +115,8 @@ RDEPEND="
 	sys-libs/pam
 	virtual/zlib
 	x11-themes/hicolor-icon-theme
+	coinmp? ( sci-libs/coinor-mp )
+	eot? ( media-libs/libeot )
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
@@ -193,7 +200,7 @@ src_configure() {
 	#   orcus      configure wants liborcus-0.22; Gentoo has 0.20
 	#   abseil, dragonbox, frozen, libfixmath, fast-float, afdko
 	#              no matching package, same ones Gentoo keeps bundled
-	#   coinmp, odbc, sane, java-websocket
+	#   odbc, sane, java-websocket
 	#              optional features this build does not enable
 	cd "${S}/engine" || die
 	./autogen.sh \
@@ -207,6 +214,11 @@ src_configure() {
 		--with-external-dict-dir="${EPREFIX}/usr/share/hunspell" \
 		--with-external-hyph-dir="${EPREFIX}/usr/share/hyphen" \
 		--with-external-thes-dir="${EPREFIX}/usr/share/mythes" \
+		$(use_enable coinmp) \
+		$(use_enable eot) \
+		$(use_enable pdfimport) \
+		$(use_with coinmp system-coinmp) \
+		$(use_with eot system-libeot) \
 		--with-system-altlinuxhyph \
 		--with-system-argon2 \
 		--with-system-boost \
@@ -225,7 +237,6 @@ src_configure() {
 		--with-system-libabw \
 		--with-system-libcdr \
 		--with-system-libebook \
-		--with-system-libeot \
 		--with-system-libepubgen \
 		--with-system-libetonyek \
 		--with-system-libexttextcat \
