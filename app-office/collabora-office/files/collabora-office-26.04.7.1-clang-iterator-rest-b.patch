@@ -1,0 +1,250 @@
+--- a/engine/sc/source/core/tool/interpr3.cxx
++++ b/engine/sc/source/core/tool/interpr3.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <tools/solar.h>
+ #include <stdlib.h>
+ 
+--- a/engine/sc/source/ui/unoobj/linkuno.cxx
++++ b/engine/sc/source/ui/unoobj/linkuno.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <sal/config.h>
+ 
+ #include <com/sun/star/lang/IndexOutOfBoundsException.hpp>
+--- a/engine/scripting/source/vbaevents/eventhelper.cxx
++++ b/engine/scripting/source/vbaevents/eventhelper.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <sal/macros.h>
+ #include <sal/log.hxx>
+ #include <comphelper/processfactory.hxx>
+--- a/engine/sd/qa/unit/tiledrendering/tiledrendering.cxx
++++ b/engine/sd/qa/unit/tiledrendering/tiledrendering.cxx
+@@ -7,6 +7,7 @@
+  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  */
+ 
++#include <iterator>
+ #include <sdtiledrenderingtest.hxx>
+ #include <VectorPrimitivesJson.hxx>
+ 
+--- a/engine/sd/source/core/CustomAnimationEffect.cxx
++++ b/engine/sd/source/core/CustomAnimationEffect.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <tools/debug.hxx>
+ #include <comphelper/diagnose_ex.hxx>
+ #include <sal/log.hxx>
+--- a/engine/sd/source/core/CustomAnimationPreset.cxx
++++ b/engine/sd/source/core/CustomAnimationPreset.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <sal/config.h>
+ 
+ #include <com/sun/star/util/XCloneable.hpp>
+--- a/engine/sd/source/ui/view/DocumentRenderer.cxx
++++ b/engine/sd/source/ui/view/DocumentRenderer.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <com/sun/star/beans/XPropertySet.hpp>
+ 
+ #include <DocumentRenderer.hxx>
+--- a/engine/sd/source/ui/view/Outliner.cxx
++++ b/engine/sd/source/ui/view/Outliner.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <Outliner.hxx>
+ #include <boost/property_tree/json_parser.hpp>
+ #include <vcl/settings.hxx>
+--- a/engine/sfx2/source/doc/docinsert.cxx
++++ b/engine/sfx2/source/doc/docinsert.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <sfx2/app.hxx>
+ #include <sfx2/docinsert.hxx>
+ #include <sfx2/docfile.hxx>
+--- a/engine/sfx2/source/sidebar/ResourceManager.cxx
++++ b/engine/sfx2/source/sidebar/ResourceManager.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <sidebar/DeckDescriptor.hxx>
+ #include <sidebar/PanelDescriptor.hxx>
+ #include <sfx2/sidebar/ResourceManager.hxx>
+--- a/engine/sfx2/source/view/viewsh.cxx
++++ b/engine/sfx2/source/view/viewsh.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <config_features.h>
+ 
+ #include <boost/property_tree/json_parser.hpp>
+--- a/engine/svx/source/dialog/langbox.cxx
++++ b/engine/svx/source/dialog/langbox.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <sal/config.h>
+ 
+ #include <map>
+--- a/engine/svx/source/form/fmtextcontrolshell.cxx
++++ b/engine/svx/source/form/fmtextcontrolshell.cxx
+@@ -18,6 +18,7 @@
+  */
+ 
+ 
++#include <iterator>
+ #include <fmprop.hxx>
+ #include <fmtextcontroldialogs.hxx>
+ #include <fmtextcontrolfeature.hxx>
+--- a/engine/svx/source/unodraw/unoshape.cxx
++++ b/engine/svx/source/unodraw/unoshape.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <cppuhelper/supportsservice.hxx>
+ #include <com/sun/star/awt/XBitmap.hpp>
+ #include <com/sun/star/awt/Rectangle.hpp>
+--- a/engine/sw/qa/core/layout/layout.cxx
++++ b/engine/sw/qa/core/layout/layout.cxx
+@@ -7,6 +7,7 @@
+  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  */
+ 
++#include <iterator>
+ #include <swmodeltestbase.hxx>
+ 
+ #include <anchoredobject.hxx>
+--- a/engine/sw/qa/extras/tiledrendering/tiledrendering.cxx
++++ b/engine/sw/qa/extras/tiledrendering/tiledrendering.cxx
+@@ -7,6 +7,7 @@
+  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  */
+ 
++#include <iterator>
+ #include <swtiledrenderingtest.hxx>
+ 
+ #include <config_vclplug.h>
+--- a/engine/sw/qa/extras/tiledrendering/tiledrendering2.cxx
++++ b/engine/sw/qa/extras/tiledrendering/tiledrendering2.cxx
+@@ -7,6 +7,7 @@
+  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  */
+ 
++#include <iterator>
+ #include <swtiledrenderingtest.hxx>
+ 
+ #include <algorithm>
+--- a/engine/sw/source/core/doc/doccomp.cxx
++++ b/engine/sw/source/core/doc/doccomp.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <sal/config.h>
+ 
+ #include <rtl/ustrbuf.hxx>
+--- a/engine/sw/source/filter/ww8/writerhelper.cxx
++++ b/engine/sw/source/filter/ww8/writerhelper.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <sal/config.h>
+ #include <sal/log.hxx>
+ 
+--- a/engine/sw/source/ui/vba/vbavariables.cxx
++++ b/engine/sw/source/ui/vba/vbavariables.cxx
+@@ -16,6 +16,7 @@
+  *   except in compliance with the License. You may obtain a copy of
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
++#include <iterator>
+ #include "vbavariables.hxx"
+ #include "vbavariable.hxx"
+ #include <com/sun/star/beans/XPropertyContainer.hpp>
+--- a/engine/sw/source/uibase/dbui/mmconfigitem.cxx
++++ b/engine/sw/source/uibase/dbui/mmconfigitem.cxx
+@@ -18,6 +18,7 @@
+  */
+ 
+ 
++#include <iterator>
+ #include <mmconfigitem.hxx>
+ #include <comphelper/propertyvalue.hxx>
+ #include <vector>
+--- a/engine/sw/source/uibase/shells/textsh1.cxx
++++ b/engine/sw/source/uibase/shells/textsh1.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <sal/config.h>
+ 
+ #include <config_features.h>
+--- a/engine/sw/source/uibase/utlui/gloslst.cxx
++++ b/engine/sw/source/uibase/utlui/gloslst.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <vcl/weld.hxx>
+ #include <svl/fstathelper.hxx>
+ #include <unotools/pathoptions.hxx>
+--- a/engine/vcl/source/accessibility/vclxaccessibleradiobutton.cxx
++++ b/engine/vcl/source/accessibility/vclxaccessibleradiobutton.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <accessibility/vclxaccessibleradiobutton.hxx>
+ 
+ #include <unotools/accessiblerelationsethelper.hxx>
+--- a/engine/xmloff/source/style/xmlexppr.cxx
++++ b/engine/xmloff/source/style/xmlexppr.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <memory>
+ #include <optional>
+ #include <string_view>
