@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>stormbyte@gmail.com</email>
+		<name>David C. Manuelda</name>
+	</maintainer>
+	<longdescription lang="en">
+	Collabora Office for desktop. Qt6 WebEngine shell (coda-qt) over the
+	LibreOffice kit, for local editing. This is not Collabora Online in
+	the browser and not the older Classic VCL suite.
+	</longdescription>
+	<upstream>
+		<remote-id type="gitlab">collabora/online</remote-id>
+	</upstream>
+</pkgmetadata>
