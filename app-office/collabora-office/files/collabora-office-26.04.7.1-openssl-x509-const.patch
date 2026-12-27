@@ -1,0 +1,40 @@
+--- a/net/Ssl.cpp
++++ b/net/Ssl.cpp
+@@ -272,16 +272,20 @@
+     X509_gmtime_adj(X509_getm_notAfter(x509.get()), 60L * 60 * 24 * 9131);
+     X509_set_pubkey(x509.get(), pkey.get());
+ 
+-    X509_NAME* name = X509_get_subject_name(x509.get());
+-    X509_NAME_add_entry_by_txt(name, "C", MBSTRING_ASC,
++    // OpenSSL 3.5+ returns const from X509_get_subject_name. Build a name
++    // and copy it in; the setter duplicates it.
++    std::unique_ptr<X509_NAME, decltype(&X509_NAME_free)> name(X509_NAME_new(), X509_NAME_free);
++    if (!name)
++        return false;
++    X509_NAME_add_entry_by_txt(name.get(), "C", MBSTRING_ASC,
+                                reinterpret_cast<const unsigned char*>("DE"), -1, -1, 0);
+-    X509_NAME_add_entry_by_txt(name, "O", MBSTRING_ASC,
++    X509_NAME_add_entry_by_txt(name.get(), "O", MBSTRING_ASC,
+                                reinterpret_cast<const unsigned char*>("Dummy Authority"), -1, -1, 0);
+-    X509_NAME_add_entry_by_txt(name, "CN", MBSTRING_ASC,
++    X509_NAME_add_entry_by_txt(name.get(), "CN", MBSTRING_ASC,
+                                reinterpret_cast<const unsigned char*>(commonName.c_str()), -1, -1,
+                                0);
+-    // Self-signed: issuer == subject.
+-    X509_set_issuer_name(x509.get(), name);
++    X509_set_subject_name(x509.get(), name.get());
++    X509_set_issuer_name(x509.get(), name.get());
+ 
+     if (X509_sign(x509.get(), pkey.get(), EVP_sha256()) == 0)
+     {
+--- a/net/Socket.cpp
++++ b/net/Socket.cpp
+@@ -191,7 +191,7 @@
+ #endif //ENABLE_DEBUG
+ 
+ #if ENABLE_SSL
+-static std::string X509_NAME_to_utf8(X509_NAME* name)
++static std::string X509_NAME_to_utf8(const X509_NAME* name)
+ {
+     BIO* bio = BIO_new(BIO_s_mem());
+     X509_NAME_print_ex(bio, name, 0,
