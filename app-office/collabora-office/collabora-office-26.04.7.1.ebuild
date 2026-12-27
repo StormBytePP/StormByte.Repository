@@ -73,6 +73,8 @@ RDEPEND="
 	>=app-text/libwps-0.4
 	app-text/mythes
 	dev-db/sqlite:3
+	dev-db/unixODBC
+	dev-lang/python:=
 	dev-libs/boost:=
 	dev-libs/expat
 	dev-libs/hyphen
@@ -125,6 +127,7 @@ BDEPEND="
 	dev-build/autoconf
 	dev-build/automake
 	dev-build/cmake
+	dev-cpp/fast_float
 	dev-build/libtool
 	dev-lang/nasm
 	dev-lang/perl
@@ -186,6 +189,10 @@ src_prepare() {
 	if echo | $(tc-getCXX) -E -dM -x c++ - 2>/dev/null | grep -q _LIBCPP_VERSION; then
 		sed -i -e 's/-lstdc++/-lc++/' qt/Makefile.am || die
 	fi
+	# sqlite's system check lives inside the internal-Python branch, so
+	# --with-system-sqlite3 would be ignored once Python comes from the system.
+	sed -i -e '/sqlite3 for internal python/,/^fi$/s/-a \$enable_python = internal//' \
+		engine/configure.ac || die
 }
 
 src_configure() {
@@ -194,14 +201,16 @@ src_configure() {
 	# UI). Flags after --with-distro override the file.
 	#
 	# Not switched to system, on purpose:
-	#   cairo      CPLinux enables cairo-rgba, which rejects system cairo
-	#   libeot     Gentoo ships 0.0.4; pkg-config says that is < 0.01
-	#   mdds       configure wants mdds-4.0; Gentoo has 3.0
-	#   orcus      configure wants liborcus-0.22; Gentoo has 0.20
-	#   abseil, dragonbox, frozen, libfixmath, fast-float, afdko
-	#              no matching package, same ones Gentoo keeps bundled
-	#   odbc, sane, java-websocket
-	#              optional features this build does not enable
+	#   cairo, pixman  cairo-rgba rejects system cairo. pixman is linked
+	#                  into that copy and has no --with-system-pixman.
+	#   libffi, bzip2  built only for the internal Python, which we do not use
+	#   libeot         Gentoo ships 0.0.4; pkg-config says that is < 0.01
+	#   mdds           configure wants mdds-4.0; Gentoo has 3.0
+	#   orcus          configure wants liborcus-0.22; Gentoo has 0.20
+	#   abseil, dragonbox, frozen, libfixmath, afdko
+	#                  no matching package, same ones Gentoo keeps bundled
+	#   sane, java-websocket
+	#                  optional features this build does not enable
 	cd "${S}/engine" || die
 	./autogen.sh \
 		--with-distro=CPLinux-LOKit \
@@ -209,6 +218,7 @@ src_configure() {
 		--disable-epm \
 		--without-java \
 		--disable-ccache \
+		--enable-python=system \
 		--with-system-dicts \
 		--without-myspell-dicts \
 		--with-external-dict-dir="${EPREFIX}/usr/share/hunspell" \
@@ -225,6 +235,7 @@ src_configure() {
 		--with-system-cppunit \
 		--with-system-curl \
 		--with-system-expat \
+		--with-system-fast-float \
 		--with-system-fontconfig \
 		--with-system-freetype \
 		--with-system-glm \
@@ -245,6 +256,7 @@ src_configure() {
 		--with-system-libmspub \
 		--with-system-libmwaw \
 		--with-system-libnumbertext \
+		--with-system-libodbc \
 		--with-system-libodfgen \
 		--with-system-libpagemaker \
 		--with-system-libpng \
