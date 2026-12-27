@@ -32,9 +32,9 @@ HOMEPAGE="https://web.audacityteam.org"
 LICENSE="GPL-3"
 SLOT="4"
 IUSE="
-alsa curl doc ffmpeg +flac id3tag jack +ladspa +lv2 mpg123
-ogg opus oss pch +portmixer sbsms +soundtouch twolame vamp +vorbis
-vst wavpack
+alsa curl doc ffmpeg id3tag jack +ladspa +lv2
+oss pch +portmixer sbsms +soundtouch vamp
+vst
 "
 RESTRICT="primaryuri"
 
@@ -60,7 +60,15 @@ DEPEND="
 		net-misc/curl
 		dev-libs/rapidjson
 	)
-	flac? ( media-libs/flac:=[cxx] )
+	media-libs/flac:=[cxx]
+	media-libs/libogg
+	media-libs/libpng:=
+	media-libs/libvorbis
+	media-libs/opus
+	media-libs/opusfile
+	media-sound/mpg123-base
+	media-sound/twolame
+	media-sound/wavpack
 	id3tag? ( media-libs/libid3tag:= )
 	jack? ( virtual/jack )
 	lv2? (
@@ -71,21 +79,12 @@ DEPEND="
 		media-libs/sratom
 		media-libs/suil
 	)
-	mpg123? ( media-sound/mpg123-base )
-	ogg? ( media-libs/libogg )
-	opus? (
-		media-libs/opus
-		media-libs/opusfile
-	)
 	sbsms? ( media-libs/libsbsms:= )
 	soundtouch? ( >=media-libs/libsoundtouch-1.7.1 )
-	twolame? ( media-sound/twolame )
 	vamp? ( media-libs/vamp-plugin-sdk )
-	vorbis? ( media-libs/libvorbis )
 	vst? (
 		x11-libs/libX11
 	)
-	wavpack? ( media-sound/wavpack )
 	dev-libs/pugixml
 	dev-cpp/picojson
 "
