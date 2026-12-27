@@ -141,3 +141,13 @@
  #include <rtl/string.hxx>
  #include <rtl/ustring.hxx>
  #include <tools/color.hxx>
+--- a/engine/include/svl/itemset.hxx
++++ b/engine/include/svl/itemset.hxx
+@@ -23,6 +23,7 @@
+ #include <cassert>
+ #include <memory>
+ #include <unordered_map>
++#include <vector>
+ 
+ #include <svl/svldllapi.h>
+ #include <svl/poolitem.hxx>
