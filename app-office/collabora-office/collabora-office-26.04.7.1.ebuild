@@ -28,9 +28,9 @@ LANGS=(
 	uk vi zh-CN zh-TW
 )
 # coinmp and pdfimport match the libreoffice ebuild. eot is on by default
-# in this engine and is the one extra library Gentoo's libreoffice bundles
-# instead of depending on. cups, dbus and gtk cannot be toggled here:
-# CPLinux passes --disable-gui, which forces those off.
+# and uses the bundled copy: Gentoo's libeot reports 0.0.4, and pkg-config
+# treats that as older than the engine's '>= 0.01'. cups, dbus and gtk
+# cannot be toggled here: CPLinux passes --disable-gui, which forces those off.
 IUSE="coinmp +eot +pdfimport"
 for lang in "${LANGS[@]}"; do
 	case ${lang} in
@@ -116,7 +116,6 @@ RDEPEND="
 	virtual/zlib
 	x11-themes/hicolor-icon-theme
 	coinmp? ( sci-libs/coinor-mp )
-	eot? ( media-libs/libeot )
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
@@ -196,6 +195,7 @@ src_configure() {
 	#
 	# Not switched to system, on purpose:
 	#   cairo      CPLinux enables cairo-rgba, which rejects system cairo
+	#   libeot     Gentoo ships 0.0.4; pkg-config says that is < 0.01
 	#   mdds       configure wants mdds-4.0; Gentoo has 3.0
 	#   orcus      configure wants liborcus-0.22; Gentoo has 0.20
 	#   abseil, dragonbox, frozen, libfixmath, fast-float, afdko
@@ -218,7 +218,7 @@ src_configure() {
 		$(use_enable eot) \
 		$(use_enable pdfimport) \
 		$(use_with coinmp system-coinmp) \
-		$(use_with eot system-libeot) \
+		--without-system-libeot \
 		--with-system-altlinuxhyph \
 		--with-system-argon2 \
 		--with-system-boost \
