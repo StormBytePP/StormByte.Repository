@@ -62,7 +62,7 @@ RDEPEND="
 	sys-apps/dbus
 	sys-libs/libcap
 	sys-libs/pam
-	sys-libs/zlib
+	virtual/zlib
 	x11-themes/hicolor-icon-theme
 "
 DEPEND="${RDEPEND}"
@@ -70,7 +70,10 @@ BDEPEND="
 	app-alternatives/cpio
 	app-arch/unzip
 	app-arch/zip
+	dev-build/autoconf
+	dev-build/automake
 	dev-build/cmake
+	dev-build/libtool
 	dev-lang/nasm
 	dev-lang/perl
 	dev-libs/libxml2
@@ -86,7 +89,6 @@ BDEPEND="
 	sys-devel/bison
 	sys-devel/flex
 	sys-devel/gettext
-	sys-devel/libtool
 	virtual/pkgconfig
 "
 
