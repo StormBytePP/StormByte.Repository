@@ -95,6 +95,7 @@ RDEPEND="
 	dev-qt/qtwebchannel:6
 	dev-qt/qtwebengine:6
 	dev-qt/qtwebsockets:6
+	media-fonts/noto
 	media-gfx/graphite2
 	media-libs/fontconfig
 	>=media-libs/freetype-2.11.0:2
@@ -189,9 +190,15 @@ src_prepare() {
 	if echo | $(tc-getCXX) -E -dM -x c++ - 2>/dev/null | grep -q _LIBCPP_VERSION; then
 		sed -i -e 's/-lstdc++/-lc++/' qt/Makefile.am || die
 	fi
-	# sqlite's system check lives inside the internal-Python branch, so
-	# --with-system-sqlite3 would be ignored once Python comes from the system.
-	sed -i -e '/sqlite3 for internal python/,/^fi$/s/-a \$enable_python = internal//' \
+	# The sqlite check sits inside the internal-Python branch and adds
+	# SQLITE3 to BUILD_TYPE before looking at --with-system-sqlite3, so
+	# the amalgamation is fetched anyway. Drop that line and run the
+	# check on Linux whatever Python is used. The macro adds the
+	# amalgamation only when the system library is not selected.
+	sed -i -e '/sqlite3 for internal python/,/^fi$/{' \
+		-e 's/-a \$enable_python = internal//' \
+		-e '/BUILD_TYPE=.*SQLITE3/d' \
+		-e '}' \
 		engine/configure.ac || die
 }
 
@@ -211,6 +218,10 @@ src_configure() {
 	#                  no matching package, same ones Gentoo keeps bundled
 	#   sane, java-websocket
 	#                  optional features this build does not enable
+	# Noto is not bundled. fontconfig finds media-fonts/noto. CJK faces
+	# are media-fonts/noto-cjk, not pulled here: that package is the old
+	# "Noto Sans CJK" family, not the "Noto Sans JP" names upstream ships.
+	# Liberation, Carlito and the other metric fonts stay bundled.
 	cd "${S}/engine" || die
 	./autogen.sh \
 		--with-distro=CPLinux-LOKit \
@@ -218,6 +229,7 @@ src_configure() {
 		--disable-epm \
 		--without-java \
 		--disable-ccache \
+		--disable-noto-font \
 		--enable-python=system \
 		--with-system-dicts \
 		--without-myspell-dicts \
