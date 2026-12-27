@@ -42,6 +42,8 @@ DEPEND="
 	dev-qt/qtbase:6=[concurrent,gui,network,widgets]
 	dev-qt/qt5compat:6=
 	dev-qt/qtdeclarative:6=
+	dev-qt/qtnetworkauth:6=
+	dev-qt/qtshadertools:6=
 	dev-qt/qtsvg:6=
 	media-libs/portaudio[alsa?]
 	media-libs/portmidi
