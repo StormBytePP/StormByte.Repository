@@ -151,3 +151,14 @@
  
  #include <svl/svldllapi.h>
  #include <svl/poolitem.hxx>
+--- a/engine/fpicker/source/office/contentenumeration.hxx
++++ b/engine/fpicker/source/office/contentenumeration.hxx
+@@ -23,6 +23,8 @@
+ 
+ #include <memory>
+ #include <mutex>
++#include <string_view>
++#include <vector>
+ 
+ #include <com/sun/star/ucb/XCommandEnvironment.hpp>
+ #include <salhelper/thread.hxx>
