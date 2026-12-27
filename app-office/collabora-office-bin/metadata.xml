@@ -10,7 +10,4 @@
 	LibreOffice kit, for local editing. This is not Collabora Online in
 	the browser and not the older Classic VCL suite.
 	</longdescription>
-	<upstream>
-		<remote-id type="gitlab">collabora/online</remote-id>
-	</upstream>
 </pkgmetadata>
