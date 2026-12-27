@@ -192,7 +192,7 @@ src_prepare() {
 		"${FILESDIR}"/${P}-clang-iterator.patch \
 		"${FILESDIR}"/${P}-clang-iterator-rest-a.patch \
 		"${FILESDIR}"/${P}-clang-iterator-rest-b.patch \
-		"${FILESDIR}"/${P}-clang-std-headers.patch
+		"${FILESDIR}"/${P}-clang-std-headers.patch \
 		"${FILESDIR}"/${P}-clang-vector.patch
 	do
 		if patch -p1 --dry-run -R -s -i "${p}" >/dev/null 2>&1; then
