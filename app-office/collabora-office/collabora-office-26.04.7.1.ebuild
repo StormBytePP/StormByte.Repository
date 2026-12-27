@@ -114,10 +114,16 @@ src_unpack() {
 	git-r3_src_unpack
 	# .po files are a separate gerrit repo, gitignored in the monorepo.
 	# --with-lang reads them from engine/translations.
-	git-r3_fetch "https://gerrit.collaboraoffice.com/translations" \
-		"refs/heads/distro/collabora/co-26.04"
+	# git-r3_checkout's third argument is the local-id, not a commit.
+	# The commit is the fetch ref; EGIT_BRANCH is the ref that contains it,
+	# so git-r3 does not try to fetch HEAD of a repo this size.
+	EGIT_BRANCH=distro/collabora/co-26.04 \
+		git-r3_fetch "https://gerrit.collaboraoffice.com/translations" \
+			"${TRANSLATIONS_COMMIT}" \
+			translations
 	git-r3_checkout "https://gerrit.collaboraoffice.com/translations" \
-		"${S}/engine/translations" "${TRANSLATIONS_COMMIT}"
+		"${S}/engine/translations" \
+		translations
 }
 
 src_prepare() {
