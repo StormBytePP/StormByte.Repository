@@ -1,0 +1,7021 @@
+--- a/engine/sd/qa/inc/sdtiledrenderingtest.hxx
++++ b/engine/sd/qa/inc/sdtiledrenderingtest.hxx
+@@ -9,6 +9,7 @@
+ #ifndef INCLUDED_SD_QA_INC_SDTILEDRENDERINGTEST_HXX
+ #define INCLUDED_SD_QA_INC_SDTILEDRENDERINGTEST_HXX
+ 
++#include <vector>
+ #include <test/unoapixml_test.hxx>
+ 
+ #include <boost/property_tree/json_parser.hpp>
+--- a/engine/sd/source/ui/dlg/sddlgfact.hxx
++++ b/engine/sd/source/ui/dlg/sddlgfact.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <sdabstdlg.hxx>
+ 
+ //AbstractDialogFactory_Impl implementations
+--- a/engine/sd/source/ui/slidesorter/view/SlsViewCacheContext.hxx
++++ b/engine/sd/source/ui/slidesorter/view/SlsViewCacheContext.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <cache/SlsCacheContext.hxx>
+ #include <model/SlsSharedPageDescriptor.hxx>
+ 
+--- a/engine/sd/source/ui/slidesorter/inc/view/SlideSorterView.hxx
++++ b/engine/sd/source/ui/slidesorter/inc/view/SlideSorterView.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <model/SlsPageDescriptor.hxx>
+ #include <model/SlsSharedPageDescriptor.hxx>
+ #include <view/SlsLayouter.hxx>
+--- a/engine/sd/source/ui/slidesorter/inc/view/SlsLayouter.hxx
++++ b/engine/sd/source/ui/slidesorter/inc/view/SlsLayouter.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/vclptr.hxx>
+ #include <tools/gen.hxx>
+ #include <sal/types.h>
+--- a/engine/sd/source/ui/slidesorter/inc/view/SlsTheme.hxx
++++ b/engine/sd/source/ui/slidesorter/inc/view/SlsTheme.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/bitmap.hxx>
+ #include <tools/color.hxx>
+ 
+--- a/engine/sd/source/ui/slidesorter/inc/controller/SlsClipboard.hxx
++++ b/engine/sd/source/ui/slidesorter/inc/controller/SlsClipboard.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include <ViewClipboard.hxx>
+ #include <controller/SlsSelectionObserver.hxx>
+--- a/engine/sd/source/ui/slidesorter/cache/SlsBitmapCache.hxx
++++ b/engine/sd/source/ui/slidesorter/cache/SlsBitmapCache.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/bitmap.hxx>
+ #include <mutex>
+ #include <memory>
+--- a/engine/sd/source/ui/sidebar/MasterPagesSelector.hxx
++++ b/engine/sd/source/ui/sidebar/MasterPagesSelector.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <map>
+ #include <memory>
+ #include "MasterPageContainer.hxx"
+--- a/engine/sd/source/ui/sidebar/MasterPageDescriptor.hxx
++++ b/engine/sd/source/ui/sidebar/MasterPageDescriptor.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "MasterPageContainer.hxx"
+ #include <memory>
+ 
+--- a/engine/sd/source/ui/inc/DrawViewShell.hxx
++++ b/engine/sd/source/ui/inc/DrawViewShell.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <functional>
+ #include <map>
+ #include <memory>
+--- a/engine/sd/source/ui/inc/inspagob.hxx
++++ b/engine/sd/source/ui/inc/inspagob.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/weld.hxx>
+ 
+ class SdDrawDocument;
+--- a/engine/sd/source/ui/inc/navigatr.hxx
++++ b/engine/sd/source/ui/inc/navigatr.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sfx2/ctrlitem.hxx>
+ #include <sfx2/sidebar/PanelLayout.hxx>
+ #include <sfx2/navigat.hxx>
+--- a/engine/sd/source/ui/inc/CustomAnimationList.hxx
++++ b/engine/sd/source/ui/inc/CustomAnimationList.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <memory>
+--- a/engine/sd/source/ui/inc/unmodpg.hxx
++++ b/engine/sd/source/ui/inc/unmodpg.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <model/SlsPageDescriptor.hxx>
+ #include <model/SlsSharedPageDescriptor.hxx>
+ 
+--- a/engine/sd/source/ui/inc/sdxfer.hxx
++++ b/engine/sd/source/ui/inc/sdxfer.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/lang/XServiceInfo.hpp>
+ #include <cppuhelper/implbase.hxx>
+ #include <vcl/graph.hxx>
+--- a/engine/sd/source/ui/inc/ViewShellBase.hxx
++++ b/engine/sd/source/ui/inc/ViewShellBase.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <glob.hxx>
+ #include <sal/types.h>
+ #include <sfx2/viewsh.hxx>
+--- a/engine/sd/source/ui/inc/OutlineView.hxx
++++ b/engine/sd/source/ui/inc/OutlineView.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include <vcl/image.hxx>
+ #include <vcl/vclevent.hxx>
+--- a/engine/sd/source/ui/inc/animobjs.hxx
++++ b/engine/sd/source/ui/inc/animobjs.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sfx2/dockwin.hxx>
+ #include <tools/fract.hxx>
+ #include <sfx2/ctrlitem.hxx>
+--- a/engine/sd/source/ui/inc/View.hxx
++++ b/engine/sd/source/ui/inc/View.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <config_features.h>
+ 
+ #include <functional>
+--- a/engine/sd/source/ui/inc/present.hxx
++++ b/engine/sd/source/ui/inc/present.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/weld.hxx>
+ #include <vcl/weldutils.hxx>
+ 
+--- a/engine/sd/source/ui/inc/OutlinerIteratorImpl.hxx
++++ b/engine/sd/source/ui/inc/OutlinerIteratorImpl.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <svx/svditer.hxx>
+ #include <OutlinerIterator.hxx>
+ #include <optional>
+--- a/engine/sd/source/ui/inc/tools/GraphicSizeCheck.hxx
++++ b/engine/sd/source/ui/inc/tools/GraphicSizeCheck.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include <drawdoc.hxx>
+ #include <svx/GenericCheckDialog.hxx>
+--- a/engine/sd/source/ui/inc/framework/ModuleController.hxx
++++ b/engine/sd/source/ui/inc/framework/ModuleController.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/lang/XInitialization.hpp>
+ #include <comphelper/compbase.hxx>
+ #include <unotools/weakref.hxx>
+--- a/engine/sd/source/ui/inc/framework/Configuration.hxx
++++ b/engine/sd/source/ui/inc/framework/Configuration.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/lang/XServiceInfo.hpp>
+ #include <com/sun/star/container/XNamed.hpp>
+ #include <com/sun/star/drawing/framework/AnchorBindingMode.hpp>
+--- a/engine/sd/source/ui/inc/framework/factories/BasicViewFactory.hxx
++++ b/engine/sd/source/ui/inc/framework/factories/BasicViewFactory.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <framework/ResourceFactory.hxx>
+ #include <rtl/ref.hxx>
+ #include <vcl/vclptr.hxx>
+--- a/engine/sd/source/ui/inc/framework/factories/BasicPaneFactory.hxx
++++ b/engine/sd/source/ui/inc/framework/factories/BasicPaneFactory.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <framework/ResourceFactory.hxx>
+ #include <framework/ConfigurationChangeListener.hxx>
+ #include <unotools/weakref.hxx>
+--- a/engine/sd/source/filter/eppt/epptooxml.hxx
++++ b/engine/sd/source/filter/eppt/epptooxml.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <oox/core/xmlfilterbase.hxx>
+ #include <set>
+ #include <optional>
+--- a/engine/sd/source/filter/ppt/pptin.hxx
++++ b/engine/sd/source/filter/ppt/pptin.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <filter/msfilter/svdfppt.hxx>
+ #include <diadef.h>
+ #include <sot/storage.hxx>
+--- a/engine/sd/inc/stlsheet.hxx
++++ b/engine/sd/inc/stlsheet.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <rtl/ref.hxx>
+ 
+ #include <com/sun/star/style/XStyle.hpp>
+--- a/engine/sd/inc/Outliner.hxx
++++ b/engine/sd/inc/Outliner.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/types.h>
+ #include <svx/svdoutl.hxx>
+ #include "pres.hxx"
+--- a/engine/shell/source/win32/ooofilereader/keywordstag.hxx
++++ b/engine/shell/source/win32/ooofilereader/keywordstag.hxx
+@@ -21,6 +21,7 @@
+ #ifndef INCLUDED_SHELL_SOURCE_WIN32_OOOFILEREADER_KEYWORDSTAG_HXX
+ #define INCLUDED_SHELL_SOURCE_WIN32_OOOFILEREADER_KEYWORDSTAG_HXX
+ 
++#include <vector>
+ #include "itag.hxx"
+ 
+ /***************************   metainfo tag readers   ***************************/
+--- a/engine/basic/source/inc/sbintern.hxx
++++ b/engine/basic/source/inc/sbintern.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <basic/sbdef.hxx>
+ #include <sbxfac.hxx>
+ #include "sbunoobj.hxx"
+--- a/engine/basic/source/inc/codegen.hxx
++++ b/engine/basic/source/inc/codegen.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "opcodes.hxx"
+ #include "buffer.hxx"
+ 
+--- a/engine/desktop/inc/lib/init.hxx
++++ b/engine/desktop/inc/lib/init.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <map>
+ #include <memory>
+ #include <optional>
+--- a/engine/sw/qa/inc/swtiledrenderingtest.hxx
++++ b/engine/sw/qa/inc/swtiledrenderingtest.hxx
+@@ -10,6 +10,7 @@
+ #ifndef INCLUDED_SW_QA_INC_SWTILEDRENDERINGTEST_HXX
+ #define INCLUDED_SW_QA_INC_SWTILEDRENDERINGTEST_HXX
+ 
++#include <vector>
+ #include "swmodeltestbase.hxx"
+ 
+ #include <test/kitcallback.hxx>
+--- a/engine/sw/qa/inc/swtestviewcallback.hxx
++++ b/engine/sw/qa/inc/swtestviewcallback.hxx
+@@ -10,6 +10,7 @@
+ #ifndef INCLUDED_SW_QA_INC_SWTESTVIEWCALLBACK_HXX
+ #define INCLUDED_SW_QA_INC_SWTESTVIEWCALLBACK_HXX
+ 
++#include <vector>
+ #include <boost/property_tree/ptree.hpp>
+ 
+ #include <rtl/string.hxx>
+--- a/engine/sw/qa/extras/htmlexport/htmlmodeltestbase.hxx
++++ b/engine/sw/qa/extras/htmlexport/htmlmodeltestbase.hxx
+@@ -7,6 +7,7 @@
+  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  */
+ 
++#include <vector>
+ #include <swmodeltestbase.hxx>
+ #include <test/htmltesttools.hxx>
+ 
+--- a/engine/sw/source/ui/dbui/customizeaddresslistdialog.hxx
++++ b/engine/sw/source/ui/dbui/customizeaddresslistdialog.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SW_SOURCE_UI_DBUI_CUSTOMIZEADDRESSLISTDIALOG_HXX
+ #define INCLUDED_SW_SOURCE_UI_DBUI_CUSTOMIZEADDRESSLISTDIALOG_HXX
+ 
++#include <vector>
+ #include <sfx2/basedlgs.hxx>
+ #include <vcl/weld.hxx>
+ 
+--- a/engine/sw/source/ui/dbui/mmaddressblockpage.hxx
++++ b/engine/sw/source/ui/dbui/mmaddressblockpage.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SW_SOURCE_UI_DBUI_MMADDRESSBLOCKPAGE_HXX
+ #define INCLUDED_SW_SOURCE_UI_DBUI_MMADDRESSBLOCKPAGE_HXX
+ 
++#include <vector>
+ #include <svx/weldeditview.hxx>
+ #include <vcl/wizardmachine.hxx>
+ #include <mailmergehelper.hxx>
+--- a/engine/sw/source/ui/dbui/addresslistdialog.hxx
++++ b/engine/sw/source/ui/dbui/addresslistdialog.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <sfx2/basedlgs.hxx>
+ #include <swdbdata.hxx>
+ #include <sharedconnection.hxx>
+--- a/engine/sw/source/ui/envelp/envfmt.hxx
++++ b/engine/sw/source/ui/envelp/envfmt.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <string_view>
+--- a/engine/sw/source/ui/inc/bookmark.hxx
++++ b/engine/sw/source/ui/inc/bookmark.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <sfx2/basedlgs.hxx>
+ #include <vcl/weld.hxx>
+ #include <IMark.hxx>
+--- a/engine/sw/source/core/access/acccontext.hxx
++++ b/engine/sw/source/core/access/acccontext.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "accframe.hxx"
+ #include <accmap.hxx>
+ #include <com/sun/star/accessibility/XAccessibleComponent.hpp>
+--- a/engine/sw/source/core/text/inftxt.hxx
++++ b/engine/sw/source/core/text/inftxt.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include <optional>
+ #include <utility>
+--- a/engine/sw/source/core/inc/GraphicSizeCheck.hxx
++++ b/engine/sw/source/core/inc/GraphicSizeCheck.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <doc.hxx>
+ #include <svx/GenericCheckDialog.hxx>
+ 
+--- a/engine/sw/source/core/inc/ftnfrm.hxx
++++ b/engine/sw/source/core/inc/ftnfrm.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SW_SOURCE_CORE_INC_FTNFRM_HXX
+ #define INCLUDED_SW_SOURCE_CORE_INC_FTNFRM_HXX
+ 
++#include <vector>
+ #include "layfrm.hxx"
+ 
+ class SwContentFrame;
+--- a/engine/sw/source/core/inc/MarkManager.hxx
++++ b/engine/sw/source/core/inc/MarkManager.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SW_SOURCE_CORE_INC_MARKMANAGER_HXX
+ #define INCLUDED_SW_SOURCE_CORE_INC_MARKMANAGER_HXX
+ 
++#include <vector>
+ #include <IMark.hxx>
+ #include <IDocumentMarkAccess.hxx>
+ #include <unordered_map>
+--- a/engine/sw/source/core/inc/dview.hxx
++++ b/engine/sw/source/core/inc/dview.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SW_SOURCE_CORE_INC_DVIEW_HXX
+ #define INCLUDED_SW_SOURCE_CORE_INC_DVIEW_HXX
+ 
++#include <vector>
+ #include <svx/fmview.hxx>
+ 
+ class FmFormModel;
+--- a/engine/sw/source/core/inc/hffrm.hxx
++++ b/engine/sw/source/core/inc/hffrm.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SW_SOURCE_CORE_INC_HFFRM_HXX
+ #define INCLUDED_SW_SOURCE_CORE_INC_HFFRM_HXX
+ 
++#include <vector>
+ #include "layfrm.hxx"
+ 
+ class SwViewShell;
+--- a/engine/sw/source/core/inc/txtfrm.hxx
++++ b/engine/sw/source/core/inc/txtfrm.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SW_SOURCE_CORE_INC_TXTFRM_HXX
+ #define INCLUDED_SW_SOURCE_CORE_INC_TXTFRM_HXX
+ 
++#include <vector>
+ #include <cpo/uno/Sequence.hxx>
+ #include <svl/ctloptions.hxx>
+ #include "cntfrm.hxx"
+--- a/engine/sw/source/core/inc/cellfrm.hxx
++++ b/engine/sw/source/core/inc/cellfrm.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SW_SOURCE_CORE_INC_CELLFRM_HXX
+ #define INCLUDED_SW_SOURCE_CORE_INC_CELLFRM_HXX
+ 
++#include <vector>
+ #include "layfrm.hxx"
+ 
+ class SwTableBox;
+--- a/engine/sw/source/core/inc/ModelTraverser.hxx
++++ b/engine/sw/source/core/inc/ModelTraverser.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <doc.hxx>
+ 
+ class SwNode;
+--- a/engine/sw/source/core/inc/UndoAttribute.hxx
++++ b/engine/sw/source/core/inc/UndoAttribute.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SW_SOURCE_CORE_INC_UNDOATTRIBUTE_HXX
+ #define INCLUDED_SW_SOURCE_CORE_INC_UNDOATTRIBUTE_HXX
+ 
++#include <vector>
+ #include <undobj.hxx>
+ #include <memory>
+ #include <rtl/ustring.hxx>
+--- a/engine/sw/source/core/inc/DocumentOutlineNodesManager.hxx
++++ b/engine/sw/source/core/inc/DocumentOutlineNodesManager.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SW_SOURCE_CORE_INC_DOCUMENTOUTLINENODESMANAGER_HXX
+ #define INCLUDED_SW_SOURCE_CORE_INC_DOCUMENTOUTLINENODESMANAGER_HXX
+ 
++#include <vector>
+ #include <IDocumentOutlineNodes.hxx>
+ 
+ class SwDoc;
+--- a/engine/sw/source/core/inc/txmsrt.hxx
++++ b/engine/sw/source/core/inc/txmsrt.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SW_SOURCE_CORE_INC_TXMSRT_HXX
+ #define INCLUDED_SW_SOURCE_CORE_INC_TXMSRT_HXX
+ 
++#include <vector>
+ #include <i18nlangtag/lang.h>
+ #include <unotools/charclass.hxx>
+ #include <nodeoffset.hxx>
+--- a/engine/sw/source/core/inc/SearchResultLocator.hxx
++++ b/engine/sw/source/core/inc/SearchResultLocator.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <swdllapi.h>
+ #include <doc.hxx>
+ #include <basegfx/range/b2drange.hxx>
+--- a/engine/sw/source/core/inc/UndoDraw.hxx
++++ b/engine/sw/source/core/inc/UndoDraw.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SW_SOURCE_CORE_INC_UNDODRAW_HXX
+ #define INCLUDED_SW_SOURCE_CORE_INC_UNDODRAW_HXX
+ 
++#include <vector>
+ #include <undobj.hxx>
+ #include <memory>
+ 
+--- a/engine/sw/source/core/inc/UndoOverwrite.hxx
++++ b/engine/sw/source/core/inc/UndoOverwrite.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SW_SOURCE_CORE_INC_UNDOOVERWRITE_HXX
+ #define INCLUDED_SW_SOURCE_CORE_INC_UNDOOVERWRITE_HXX
+ 
++#include <vector>
+ #include <memory>
+ #include <rtl/ustring.hxx>
+ #include <undobj.hxx>
+--- a/engine/sw/source/core/inc/doctxm.hxx
++++ b/engine/sw/source/core/inc/doctxm.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SW_SOURCE_CORE_INC_DOCTXM_HXX
+ #define INCLUDED_SW_SOURCE_CORE_INC_DOCTXM_HXX
+ 
++#include <vector>
+ #include <tools/gen.hxx>
+ #include <hints.hxx>
+ #include <tox.hxx>
+--- a/engine/sw/source/core/inc/ftnboss.hxx
++++ b/engine/sw/source/core/inc/ftnboss.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SW_SOURCE_CORE_INC_FTNBOSS_HXX
+ #define INCLUDED_SW_SOURCE_CORE_INC_FTNBOSS_HXX
+ 
++#include <vector>
+ #include "layfrm.hxx"
+ 
+ class SwFootnoteBossFrame;
+--- a/engine/sw/source/core/inc/frmtool.hxx
++++ b/engine/sw/source/core/inc/frmtool.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SW_SOURCE_CORE_INC_FRMTOOL_HXX
+ #define INCLUDED_SW_SOURCE_CORE_INC_FRMTOOL_HXX
+ 
++#include <vector>
+ #include <swtypes.hxx>
+ #include <frameformats.hxx>
+ #include <BorderCacheOwner.hxx>
+--- a/engine/sw/source/core/inc/DocumentContentOperationsManager.hxx
++++ b/engine/sw/source/core/inc/DocumentContentOperationsManager.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <IDocumentContentOperations.hxx>
+ #include <ndarr.hxx> //Only for lcl_RstTxtAttr
+ 
+--- a/engine/sw/source/core/inc/SwUndoPageDesc.hxx
++++ b/engine/sw/source/core/inc/SwUndoPageDesc.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SW_SOURCE_CORE_INC_SWUNDOPAGEDESC_HXX
+ #define INCLUDED_SW_SOURCE_CORE_INC_SWUNDOPAGEDESC_HXX
+ 
++#include <vector>
+ #include <undobj.hxx>
+ #include <pagedesc.hxx>
+ 
+--- a/engine/sw/source/core/inc/AccessibilityIssue.hxx
++++ b/engine/sw/source/core/inc/AccessibilityIssue.hxx
+@@ -11,6 +11,7 @@
+ #ifndef INCLUDED_SW_SOURCE_CORE_ACCESSIBILITYISSUE_HXX
+ #define INCLUDED_SW_SOURCE_CORE_ACCESSIBILITYISSUE_HXX
+ 
++#include <vector>
+ #include <sfx2/AccessibilityIssue.hxx>
+ #include <doc.hxx>
+ #include <txtftn.hxx>
+--- a/engine/sw/source/core/inc/pagefrm.hxx
++++ b/engine/sw/source/core/inc/pagefrm.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SW_SOURCE_CORE_INC_PAGEFRM_HXX
+ #define INCLUDED_SW_SOURCE_CORE_INC_PAGEFRM_HXX
+ 
++#include <vector>
+ #include <viewsh.hxx>
+ #include <swdllapi.h>
+ #include "ftnboss.hxx"
+--- a/engine/sw/source/core/inc/AccessibilityCheck.hxx
++++ b/engine/sw/source/core/inc/AccessibilityCheck.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sfx2/AccessibilityCheck.hxx>
+ #include <doc.hxx>
+ #include <node.hxx>
+--- a/engine/sw/source/writerfilter/ooxml/OOXMLParserState.hxx
++++ b/engine/sw/source/writerfilter/ooxml/OOXMLParserState.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <stack>
+ #include <ooxml/OOXMLDocument.hxx>
+ #include "OOXMLPropertySet.hxx"
+--- a/engine/sw/source/writerfilter/dmapper/NumberingManager.hxx
++++ b/engine/sw/source/writerfilter/dmapper/NumberingManager.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "PropertyMap.hxx"
+ 
+ #include "DomainMapper.hxx"
+--- a/engine/sw/source/writerfilter/dmapper/StyleSheetTable.hxx
++++ b/engine/sw/source/writerfilter/dmapper/StyleSheetTable.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include <rtl/ref.hxx>
+ #include "TblStylePrHandler.hxx"
+--- a/engine/sw/source/writerfilter/dmapper/TableManager.hxx
++++ b/engine/sw/source/writerfilter/dmapper/TableManager.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <map>
+ #include <memory>
+ #include <stack>
+--- a/engine/sw/source/uibase/docvw/romenu.hxx
++++ b/engine/sw/source/uibase/docvw/romenu.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <editeng/brushitem.hxx>
+ #include <toolkit/awt/vclxmenu.hxx>
+ #include <vcl/builder.hxx>
+--- a/engine/sw/source/uibase/sidebar/StylePresetsPanel.hxx
++++ b/engine/sw/source/uibase/sidebar/StylePresetsPanel.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ 
+ #include <sfx2/sidebar/PanelLayout.hxx>
+--- a/engine/sw/source/uibase/sidebar/A11yCheckIssuesPanel.hxx
++++ b/engine/sw/source/uibase/sidebar/A11yCheckIssuesPanel.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ 
+ #include <sfx2/AccessibilityIssue.hxx>
+--- a/engine/sw/source/uibase/inc/swtablerep.hxx
++++ b/engine/sw/source/uibase/inc/swtablerep.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SW_SOURCE_UIBASE_INC_SWTABLEREP_HXX
+ #define INCLUDED_SW_SOURCE_UIBASE_INC_SWTABLEREP_HXX
+ 
++#include <vector>
+ #include <swdllapi.h>
+ #include <swtypes.hxx>
+ 
+--- a/engine/sw/source/uibase/inc/edtwin.hxx
++++ b/engine/sw/source/uibase/inc/edtwin.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SW_SOURCE_UIBASE_INC_EDTWIN_HXX
+ #define INCLUDED_SW_SOURCE_UIBASE_INC_EDTWIN_HXX
+ 
++#include <vector>
+ #include <o3tl/deleter.hxx>
+ #include <rtl/ref.hxx>
+ #include <sot/exchange.hxx>
+--- a/engine/sw/source/uibase/inc/optpage.hxx
++++ b/engine/sw/source/uibase/inc/optpage.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sfx2/tabdlg.hxx>
+ 
+ #include <vcl/weld.hxx>
+--- a/engine/sw/source/uibase/inc/uivwimp.hxx
++++ b/engine/sw/source/uibase/inc/uivwimp.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SW_SOURCE_UIBASE_INC_UIVWIMP_HXX
+ #define INCLUDED_SW_SOURCE_UIBASE_INC_UIVWIMP_HXX
+ 
++#include <vector>
+ #include <view.hxx>
+ 
+ #include <sfx2/objsh.hxx>
+--- a/engine/sw/source/uibase/inc/QuickFindPanel.hxx
++++ b/engine/sw/source/uibase/inc/QuickFindPanel.hxx
+@@ -9,6 +9,7 @@
+  */
+ 
+ #pragma once
++#include <vector>
+ #include <i18nutil/searchopt.hxx>
+ #include <sfx2/sidebar/PanelLayout.hxx>
+ #include <sfx2/quickfind.hxx>
+--- a/engine/sw/source/uibase/inc/swuiccoll.hxx
++++ b/engine/sw/source/uibase/inc/swuiccoll.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SW_SOURCE_UIBASE_INC_SWUICCOLL_HXX
+ #define INCLUDED_SW_SOURCE_UIBASE_INC_SWUICCOLL_HXX
+ 
++#include <vector>
+ #include <sfx2/tabdlg.hxx>
+ 
+ #include <ccoll.hxx>
+--- a/engine/sw/source/uibase/inc/contentcontroldlg.hxx
++++ b/engine/sw/source/uibase/inc/contentcontroldlg.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <sfx2/basedlgs.hxx>
+ #include <vcl/abstdlg.hxx>
+ #include <vcl/weld.hxx>
+--- a/engine/sw/source/uibase/inc/drpcps.hxx
++++ b/engine/sw/source/uibase/inc/drpcps.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SW_SOURCE_UIBASE_INC_DRPCPS_HXX
+ #define INCLUDED_SW_SOURCE_UIBASE_INC_DRPCPS_HXX
+ 
++#include <vector>
+ #include <com/sun/star/i18n/XBreakIterator.hpp>
+ #include <editeng/svxfont.hxx>
+ #include <sfx2/basedlgs.hxx>
+--- a/engine/sw/source/uibase/inc/glossary.hxx
++++ b/engine/sw/source/uibase/inc/glossary.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SW_SOURCE_UIBASE_INC_GLOSSARY_HXX
+ #define INCLUDED_SW_SOURCE_UIBASE_INC_GLOSSARY_HXX
+ 
++#include <vector>
+ #include <vcl/customweld.hxx>
+ #include <vcl/textfilter.hxx>
+ #include <vcl/weld.hxx>
+--- a/engine/sw/source/filter/md/wrtmd.hxx
++++ b/engine/sw/source/filter/md/wrtmd.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <map>
+--- a/engine/sw/source/filter/md/swmd.hxx
++++ b/engine/sw/source/filter/md/swmd.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ 
+ #include <tools/stream.hxx>
+--- a/engine/sw/source/filter/ww8/ww8toolbar.hxx
++++ b/engine/sw/source/filter/ww8/ww8toolbar.hxx
+@@ -9,6 +9,7 @@
+ #ifndef INCLUDED_SW_SOURCE_FILTER_WW8_WW8TOOLBAR_HXX
+ #define INCLUDED_SW_SOURCE_FILTER_WW8_WW8TOOLBAR_HXX
+ 
++#include <vector>
+ #include <com/sun/star/container/XIndexContainer.hpp>
+ #include <filter/msfilter/mstoolbar.hxx>
+ #include <memory>
+--- a/engine/sw/source/filter/ww8/docxexport.hxx
++++ b/engine/sw/source/filter/ww8/docxexport.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SW_SOURCE_FILTER_WW8_DOCXEXPORT_HXX
+ #define INCLUDED_SW_SOURCE_FILTER_WW8_DOCXEXPORT_HXX
+ 
++#include <vector>
+ #include "wrtww8.hxx"
+ 
+ #include <sal/log.hxx>
+--- a/engine/sw/source/filter/ww8/ww8glsy.hxx
++++ b/engine/sw/source/filter/ww8/ww8glsy.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SW_SOURCE_FILTER_WW8_WW8GLSY_HXX
+ #define INCLUDED_SW_SOURCE_FILTER_WW8_WW8GLSY_HXX
+ 
++#include <vector>
+ #include <memory>
+ #include <sot/storage.hxx>
+ 
+--- a/engine/sw/source/filter/ww8/ww8par2.hxx
++++ b/engine/sw/source/filter/ww8/ww8par2.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SW_SOURCE_FILTER_WW8_WW8PAR2_HXX
+ #define INCLUDED_SW_SOURCE_FILTER_WW8_WW8PAR2_HXX
+ 
++#include <vector>
+ #include <fmtfsize.hxx>
+ #include <svl/itemset.hxx>
+ #include <svx/swframetypes.hxx>
+--- a/engine/sw/source/filter/ww8/escher.hxx
++++ b/engine/sw/source/filter/ww8/escher.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SW_SOURCE_FILTER_WW8_ESCHER_HXX
+ #define INCLUDED_SW_SOURCE_FILTER_WW8_ESCHER_HXX
+ 
++#include <vector>
+ #include <filter/msfilter/escherex.hxx>
+ #include <svx/svdtrans.hxx>
+ #include "wrtww8.hxx"
+--- a/engine/sw/source/filter/ww8/rtfattributeoutput.hxx
++++ b/engine/sw/source/filter/ww8/rtfattributeoutput.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SW_SOURCE_FILTER_WW8_RTFATTRIBUTEOUTPUT_HXX
+ #define INCLUDED_SW_SOURCE_FILTER_WW8_RTFATTRIBUTEOUTPUT_HXX
+ 
++#include <vector>
+ #include <memory>
+ #include <com/sun/star/drawing/FillStyle.hpp>
+ 
+--- a/engine/sw/source/filter/inc/fltini.hxx
++++ b/engine/sw/source/filter/inc/fltini.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <shellio.hxx>
+ 
+ // the special readers
+--- a/engine/sw/source/filter/inc/fltshell.hxx
++++ b/engine/sw/source/filter/inc/fltshell.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SW_SOURCE_FILTER_INC_FLTSHELL_HXX
+ #define INCLUDED_SW_SOURCE_FILTER_INC_FLTSHELL_HXX
+ 
++#include <vector>
+ #include <hintids.hxx>
+ #include <svl/listener.hxx>
+ #include <svx/ctredlin.hxx>
+--- a/engine/sw/source/filter/xml/xmltexte.hxx
++++ b/engine/sw/source/filter/xml/xmltexte.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SW_SOURCE_FILTER_XML_XMLTEXTE_HXX
+ #define INCLUDED_SW_SOURCE_FILTER_XML_XMLTEXTE_HXX
+ 
++#include <vector>
+ #include <xmloff/txtparae.hxx>
+ #include <tools/globname.hxx>
+ 
+--- a/engine/sw/inc/SwXMLSectionList.hxx
++++ b/engine/sw/inc/SwXMLSectionList.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <xmloff/xmlimp.hxx>
+ 
+ class SwXMLSectionList final : public SvXMLImport
+--- a/engine/sw/inc/shellio.hxx
++++ b/engine/sw/inc/shellio.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SW_INC_SHELLIO_HXX
+ #define INCLUDED_SW_INC_SHELLIO_HXX
+ 
++#include <vector>
+ #include <memory>
+ 
+ #include <cpo/uno/Reference.h>
+--- a/engine/sw/inc/AnnotationWin.hxx
++++ b/engine/sw/inc/AnnotationWin.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <basegfx/range/b2drange.hxx>
+ #include <editeng/outlobj.hxx>
+ #include <tools/date.hxx>
+--- a/engine/sw/inc/SwNumberTree.hxx
++++ b/engine/sw/inc/SwNumberTree.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <config_options.h>
+ #include <o3tl/sorted_vector.hxx>
+ #include "SwNumberTreeTypes.hxx"
+--- a/engine/sw/inc/list.hxx
++++ b/engine/sw/inc/list.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SW_INC_LIST_HXX
+ #define INCLUDED_SW_INC_LIST_HXX
+ 
++#include <vector>
+ #include <rtl/ustring.hxx>
+ #include "SwNodeNum.hxx"
+ #include "pam.hxx"
+--- a/engine/sw/inc/swmodule.hxx
++++ b/engine/sw/inc/swmodule.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SW_INC_SWMODULE_HXX
+ #define INCLUDED_SW_INC_SWMODULE_HXX
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <cstddef>
+--- a/engine/sw/inc/viewsh.hxx
++++ b/engine/sw/inc/viewsh.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "swdllapi.h"
+ #include "swtypes.hxx"
+ #include "ring.hxx"
+--- a/engine/sw/inc/unocrsrhelper.hxx
++++ b/engine/sw/inc/unocrsrhelper.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SW_INC_UNOCRSRHELPER_HXX
+ #define INCLUDED_SW_INC_UNOCRSRHELPER_HXX
+ 
++#include <vector>
+ #include "swtypes.hxx"
+ #include "flyenum.hxx"
+ #include "pam.hxx"
+--- a/engine/sw/inc/unodraw.hxx
++++ b/engine/sw/inc/unodraw.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SW_INC_UNODRAW_HXX
+ #define INCLUDED_SW_INC_UNODRAW_HXX
+ 
++#include <vector>
+ #include <svl/itemprop.hxx>
+ #include <svl/listener.hxx>
+ #include <svx/unopage.hxx>
+--- a/engine/sw/inc/viscrs.hxx
++++ b/engine/sw/inc/viscrs.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <config_collab.h>
+ #include <config_feature_desktop.h>
+ 
+--- a/engine/sw/inc/hints.hxx
++++ b/engine/sw/inc/hints.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SW_INC_HINTS_HXX
+ #define INCLUDED_SW_INC_HINTS_HXX
+ 
++#include <vector>
+ #include "swatrset.hxx"
+ #include "swtypes.hxx"
+ #include "names.hxx"
+--- a/engine/sw/inc/swcrsr.hxx
++++ b/engine/sw/inc/swcrsr.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SW_INC_SWCRSR_HXX
+ #define INCLUDED_SW_INC_SWCRSR_HXX
+ 
++#include <vector>
+ #include "pam.hxx"
+ #include "tblsel.hxx"
+ #include "cshtyp.hxx"
+--- a/engine/sw/inc/htmltbl.hxx
++++ b/engine/sw/inc/htmltbl.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SW_INC_HTMLTBL_HXX
+ #define INCLUDED_SW_INC_HTMLTBL_HXX
+ 
++#include <vector>
+ #include <memory>
+ #include <vcl/timer.hxx>
+ #include <editeng/svxenum.hxx>
+--- a/engine/sw/inc/tblafmt.hxx
++++ b/engine/sw/inc/tblafmt.hxx
+@@ -28,6 +28,7 @@
+  * !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  */
+ 
++#include <vector>
+ #include <memory>
+ 
+ #include <editeng/keepitem.hxx>
+--- a/engine/sw/inc/textcontentcontrol.hxx
++++ b/engine/sw/inc/textcontentcontrol.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include "txatbase.hxx"
+ 
+ class SwContentControlManager;
+--- a/engine/sw/inc/formatcontentcontrol.hxx
++++ b/engine/sw/inc/formatcontentcontrol.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/text/XTextContent.hpp>
+ #include <com/sun/star/beans/PropertyValue.hpp>
+ 
+--- a/engine/sw/inc/acmplwrd.hxx
++++ b/engine/sw/inc/acmplwrd.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <deque>
+ #include <memory>
+ 
+--- a/engine/sw/inc/ndhints.hxx
++++ b/engine/sw/inc/ndhints.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SW_INC_NDHINTS_HXX
+ #define INCLUDED_SW_INC_NDHINTS_HXX
+ 
++#include <vector>
+ #include "swtypes.hxx"
+ 
+ class SwTextNode;
+--- a/engine/sw/inc/unotext.hxx
++++ b/engine/sw/inc/unotext.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SW_INC_UNOTEXT_HXX
+ #define INCLUDED_SW_INC_UNOTEXT_HXX
+ 
++#include <vector>
+ #include "swdllapi.h"
+ #include <com/sun/star/beans/XPropertySet.hpp>
+ #include <com/sun/star/text/XTextCopy.hpp>
+--- a/engine/sw/inc/IDocumentMarkAccess.hxx
++++ b/engine/sw/inc/IDocumentMarkAccess.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/types.h>
+ #include "IMark.hxx"
+ #include <memory>
+--- a/engine/sw/inc/fmtfld.hxx
++++ b/engine/sw/inc/fmtfld.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SW_INC_FMTFLD_HXX
+ #define INCLUDED_SW_INC_FMTFLD_HXX
+ 
++#include <vector>
+ #include <cppuhelper/weakref.hxx>
+ #include <svl/poolitem.hxx>
+ #include <svl/SfxBroadcaster.hxx>
+--- a/engine/sw/inc/unotbl.hxx
++++ b/engine/sw/inc/unotbl.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SW_INC_UNOTBL_HXX
+ #define INCLUDED_SW_INC_UNOTBL_HXX
+ 
++#include <vector>
+ #include <com/sun/star/lang/XUnoTunnel.hpp>
+ #include <com/sun/star/container/XNamed.hpp>
+ #include <com/sun/star/container/XEnumerationAccess.hpp>
+--- a/engine/sfx2/source/doc/oleprops.hxx
++++ b/engine/sfx2/source/doc/oleprops.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SFX2_SOURCE_DOC_OLEPROPS_HXX
+ #define INCLUDED_SFX2_SOURCE_DOC_OLEPROPS_HXX
+ 
++#include <vector>
+ #include <map>
+ #include <memory>
+ #include <string_view>
+--- a/engine/sfx2/source/inc/objshimp.hxx
++++ b/engine/sfx2/source/inc/objshimp.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SFX2_SOURCE_INC_OBJSHIMP_HXX
+ #define INCLUDED_SFX2_SOURCE_INC_OBJSHIMP_HXX
+ 
++#include <vector>
+ #include <cpo/uno/Sequence.hxx>
+ #include <rtl/ustring.hxx>
+ #include <rtl/ref.hxx>
+--- a/engine/sfx2/inc/saveastemplatedlg.hxx
++++ b/engine/sfx2/inc/saveastemplatedlg.hxx
+@@ -10,6 +10,7 @@
+ #ifndef INCLUDED_SFX2_INC_SAVEASTEMPLATEDLG_HXX
+ #define INCLUDED_SFX2_INC_SAVEASTEMPLATEDLG_HXX
+ 
++#include <vector>
+ #include <sal/config.h>
+ #include <sfx2/doctempl.hxx>
+ #include <vcl/weld.hxx>
+--- a/engine/sfx2/inc/unoctitm.hxx
++++ b/engine/sfx2/inc/unoctitm.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include <com/sun/star/frame/XNotifyingDispatch.hpp>
+ #include <comphelper/multiinterfacecontainer4.hxx>
+--- a/engine/sfx2/inc/templatecontaineritem.hxx
++++ b/engine/sfx2/inc/templatecontaineritem.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sfx2/templateproperties.hxx>
+ 
+ class TemplateContainerItem final
+--- a/engine/sfx2/inc/autoredactdialog.hxx
++++ b/engine/sfx2/inc/autoredactdialog.hxx
+@@ -10,6 +10,7 @@
+ #ifndef INCLUDED_SFX2_INC_AUTOREDACTDIALOG_HXX
+ #define INCLUDED_SFX2_INC_AUTOREDACTDIALOG_HXX
+ 
++#include <vector>
+ #include <memory>
+ #include <sal/config.h>
+ #include <sfx2/basedlgs.hxx>
+--- a/engine/sfx2/inc/commandpopup/CommandPopup.hxx
++++ b/engine/sfx2/inc/commandpopup/CommandPopup.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <utility>
+ #include <vcl/weld.hxx>
+ 
+--- a/engine/sot/source/sdstor/stgcache.hxx
++++ b/engine/sot/source/sdstor/stgcache.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SOT_SOURCE_SDSTOR_STGCACHE_HXX
+ #define INCLUDED_SOT_SOURCE_SDSTOR_STGCACHE_HXX
+ 
++#include <vector>
+ #include <o3tl/safeint.hxx>
+ #include <osl/endian.h>
+ #include <rtl/ref.hxx>
+--- a/engine/chart2/qa/extras/charttest.hxx
++++ b/engine/chart2/qa/extras/charttest.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <test/unoapixml_test.hxx>
+ #include <comphelper/processfactory.hxx>
+ #include <comphelper/propertysequence.hxx>
+--- a/engine/chart2/source/view/axes/VPolarCoordinateSystem.hxx
++++ b/engine/chart2/source/view/axes/VPolarCoordinateSystem.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <VCoordinateSystem.hxx>
+ 
+ namespace chart
+--- a/engine/chart2/source/view/axes/VPolarGrid.hxx
++++ b/engine/chart2/source/view/axes/VPolarGrid.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include "VAxisOrGridBase.hxx"
+ #include "Tickmarks.hxx"
+ #include <PlottingPositionHelper.hxx>
+--- a/engine/chart2/source/view/axes/VPolarRadiusAxis.hxx
++++ b/engine/chart2/source/view/axes/VPolarRadiusAxis.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include "VPolarAxis.hxx"
+ #include <memory>
+ 
+--- a/engine/chart2/source/view/axes/VCartesianGrid.hxx
++++ b/engine/chart2/source/view/axes/VCartesianGrid.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include "VAxisOrGridBase.hxx"
+ #include <com/sun/star/beans/XPropertySet.hpp>
+ 
+--- a/engine/chart2/source/view/axes/VCartesianCoordinateSystem.hxx
++++ b/engine/chart2/source/view/axes/VCartesianCoordinateSystem.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <VCoordinateSystem.hxx>
+ 
+ namespace chart
+--- a/engine/chart2/source/view/axes/VCartesianAxis.hxx
++++ b/engine/chart2/source/view/axes/VCartesianAxis.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include "VAxisBase.hxx"
+ #include <basegfx/vector/b2dvector.hxx>
+ 
+--- a/engine/chart2/source/view/axes/VAxisBase.hxx
++++ b/engine/chart2/source/view/axes/VAxisBase.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include "VAxisOrGridBase.hxx"
+ #include "VAxisProperties.hxx"
+ #include "Tickmarks.hxx"
+--- a/engine/chart2/source/view/axes/VPolarAxis.hxx
++++ b/engine/chart2/source/view/axes/VPolarAxis.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include "VAxisBase.hxx"
+ #include <PlottingPositionHelper.hxx>
+ #include <memory>
+--- a/engine/chart2/source/view/inc/DataTableView.hxx
++++ b/engine/chart2/source/view/inc/DataTableView.hxx
+@@ -9,6 +9,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <svx/unoshape.hxx>
+ #include <svx/unodraw/SvxTableShape.hxx>
+ #include <com/sun/star/table/XTable.hpp>
+--- a/engine/chart2/source/view/inc/VDataSeries.hxx
++++ b/engine/chart2/source/view/inc/VDataSeries.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include "PropertyMapper.hxx"
+ 
+ #include <com/sun/star/chart2/DataPointLabel.hpp>
+--- a/engine/chart2/source/view/inc/VSeriesPlotter.hxx
++++ b/engine/chart2/source/view/inc/VSeriesPlotter.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include "PlotterBase.hxx"
+ #include "VDataSeries.hxx"
+--- a/engine/chart2/source/view/inc/PlottingPositionHelper.hxx
++++ b/engine/chart2/source/view/inc/PlottingPositionHelper.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <memory>
+--- a/engine/chart2/source/view/inc/Clipping.hxx
++++ b/engine/chart2/source/view/inc/Clipping.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <basegfx/range/b2drectangle.hxx>
+ 
+ namespace com::sun::star::drawing { struct PolyPolygonShape3D; }
+--- a/engine/chart2/source/view/inc/ShapeFactory.hxx
++++ b/engine/chart2/source/view/inc/ShapeFactory.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include "PropertyMapper.hxx"
+ #include <basegfx/range/b2irectangle.hxx>
+ #include <com/sun/star/awt/Size.hpp>
+--- a/engine/chart2/source/view/main/AxisUsage.hxx
++++ b/engine/chart2/source/view/main/AxisUsage.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/types.h>
+ #include <map>
+ 
+--- a/engine/chart2/source/view/main/SeriesPlotterContainer.hxx
++++ b/engine/chart2/source/view/main/SeriesPlotterContainer.hxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <vector>
+ #include <VSeriesPlotter.hxx>
+ #include <BaseCoordinateSystem.hxx>
+ #include "AxisUsage.hxx"
+--- a/engine/chart2/source/view/charttypes/FunnelChart.hxx
++++ b/engine/chart2/source/view/charttypes/FunnelChart.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "BarChart.hxx"
+ #include "BarPositionHelper.hxx"
+ 
+--- a/engine/chart2/source/view/charttypes/NetChart.hxx
++++ b/engine/chart2/source/view/charttypes/NetChart.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include <VSeriesPlotter.hxx>
+ 
+--- a/engine/chart2/source/view/charttypes/PieChart.hxx
++++ b/engine/chart2/source/view/charttypes/PieChart.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <VSeriesPlotter.hxx>
+ #include <PlottingPositionHelper.hxx>
+ #include <basegfx/vector/b2ivector.hxx>
+--- a/engine/chart2/source/view/charttypes/WaterfallChart.hxx
++++ b/engine/chart2/source/view/charttypes/WaterfallChart.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "BarChart.hxx"
+ #include "BarPositionHelper.hxx"
+ 
+--- a/engine/chart2/source/view/charttypes/AreaChart.hxx
++++ b/engine/chart2/source/view/charttypes/AreaChart.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <VSeriesPlotter.hxx>
+ #include <PlottingPositionHelper.hxx>
+ #include <com/sun/star/chart2/CurveStyle.hpp>
+--- a/engine/chart2/source/controller/chartapiwrapper/DiagramWrapper.hxx
++++ b/engine/chart2/source/controller/chartapiwrapper/DiagramWrapper.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <WrappedPropertySet.hxx>
+ 
+ #include <comphelper/interfacecontainer4.hxx>
+--- a/engine/chart2/source/controller/chartapiwrapper/WallFloorWrapper.hxx
++++ b/engine/chart2/source/controller/chartapiwrapper/WallFloorWrapper.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <WrappedPropertySet.hxx>
+ #include <cppuhelper/implbase.hxx>
+ #include <comphelper/interfacecontainer4.hxx>
+--- a/engine/chart2/source/controller/chartapiwrapper/TitleWrapper.hxx
++++ b/engine/chart2/source/controller/chartapiwrapper/TitleWrapper.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <WrappedPropertySet.hxx>
+ #include "ReferenceSizePropertyProvider.hxx"
+ #include <TitleHelper.hxx>
+--- a/engine/chart2/source/controller/chartapiwrapper/AreaWrapper.hxx
++++ b/engine/chart2/source/controller/chartapiwrapper/AreaWrapper.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <WrappedPropertySet.hxx>
+ #include <cppuhelper/implbase.hxx>
+ #include <comphelper/interfacecontainer4.hxx>
+--- a/engine/chart2/source/controller/chartapiwrapper/GridWrapper.hxx
++++ b/engine/chart2/source/controller/chartapiwrapper/GridWrapper.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <WrappedPropertySet.hxx>
+ #include <cppuhelper/implbase.hxx>
+ #include <comphelper/interfacecontainer4.hxx>
+--- a/engine/chart2/source/controller/chartapiwrapper/LegendWrapper.hxx
++++ b/engine/chart2/source/controller/chartapiwrapper/LegendWrapper.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <WrappedPropertySet.hxx>
+ #include "ReferenceSizePropertyProvider.hxx"
+ #include <cppuhelper/implbase.hxx>
+--- a/engine/chart2/source/controller/chartapiwrapper/DataSeriesPointWrapper.hxx
++++ b/engine/chart2/source/controller/chartapiwrapper/DataSeriesPointWrapper.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <WrappedPropertySet.hxx>
+ #include "ReferenceSizePropertyProvider.hxx"
+ #include <cppuhelper/implbase.hxx>
+--- a/engine/chart2/source/controller/chartapiwrapper/AxisWrapper.hxx
++++ b/engine/chart2/source/controller/chartapiwrapper/AxisWrapper.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <WrappedPropertySet.hxx>
+ #include "ReferenceSizePropertyProvider.hxx"
+ #include <cppuhelper/implbase.hxx>
+--- a/engine/chart2/source/controller/dialogs/tp_DataSource.hxx
++++ b/engine/chart2/source/controller/dialogs/tp_DataSource.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <DataSeries.hxx>
+ #include <ChartType.hxx>
+ 
+--- a/engine/chart2/source/controller/sidebar/ChartColorsPanel.hxx
++++ b/engine/chart2/source/controller/sidebar/ChartColorsPanel.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/frame/XFrame.hpp>
+ 
+ #include <sfx2/sidebar/ControllerItem.hxx>
+--- a/engine/chart2/source/controller/sidebar/ChartTypePanel.hxx
++++ b/engine/chart2/source/controller/sidebar/ChartTypePanel.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <sfx2/sidebar/IContextChangeReceiver.hxx>
+ #include <sfx2/sidebar/SidebarModelUpdate.hxx>
+ #include <sfx2/sidebar/PanelLayout.hxx>
+--- a/engine/chart2/source/controller/sidebar/ChartGradientsPanel.hxx
++++ b/engine/chart2/source/controller/sidebar/ChartGradientsPanel.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/frame/XFrame.hpp>
+ 
+ #include <sfx2/sidebar/ControllerItem.hxx>
+--- a/engine/chart2/source/controller/inc/ChartDocumentWrapper.hxx
++++ b/engine/chart2/source/controller/inc/ChartDocumentWrapper.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <WrappedPropertySet.hxx>
+ #include <com/sun/star/chart/XChartDocument.hpp>
+ #include <com/sun/star/drawing/XDrawPageSupplier.hpp>
+--- a/engine/chart2/source/controller/inc/uiobject.hxx
++++ b/engine/chart2/source/controller/inc/uiobject.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include <vcl/uitest/uiobject.hxx>
+ 
+--- a/engine/chart2/source/controller/inc/ChartController.hxx
++++ b/engine/chart2/source/controller/inc/ChartController.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <LifeTime.hxx>
+ #include <ReferenceSizeProvider.hxx>
+ #include "AccessibleChartView.hxx"
+--- a/engine/chart2/source/controller/main/ElementSelector.hxx
++++ b/engine/chart2/source/controller/main/ElementSelector.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <ObjectIdentifier.hxx>
+ #include <com/sun/star/lang/XServiceInfo.hpp>
+ #include <cppuhelper/implbase1.hxx>
+--- a/engine/chart2/source/model/template/XYDataInterpreter.hxx
++++ b/engine/chart2/source/model/template/XYDataInterpreter.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <DataInterpreter.hxx>
+ 
+ namespace chart
+--- a/engine/chart2/source/model/template/SunburstChartTypeTemplate.hxx
++++ b/engine/chart2/source/model/template/SunburstChartTypeTemplate.hxx
+@@ -8,6 +8,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <OPropertySet.hxx>
+ #include <comphelper/uno3.hxx>
+ 
+--- a/engine/chart2/source/model/template/CorrelationCircleChartTypeTemplate.hxx
++++ b/engine/chart2/source/model/template/CorrelationCircleChartTypeTemplate.hxx
+@@ -10,6 +10,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <ChartTypeTemplate.hxx>
+ #include <OPropertySet.hxx>
+ #include <comphelper/uno3.hxx>
+--- a/engine/chart2/source/model/template/WaterfallChartTypeTemplate.hxx
++++ b/engine/chart2/source/model/template/WaterfallChartTypeTemplate.hxx
+@@ -8,6 +8,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <OPropertySet.hxx>
+ #include <comphelper/uno3.hxx>
+ 
+--- a/engine/chart2/source/model/template/BoxWhiskerChartTypeTemplate.hxx
++++ b/engine/chart2/source/model/template/BoxWhiskerChartTypeTemplate.hxx
+@@ -8,6 +8,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <OPropertySet.hxx>
+ #include <comphelper/uno3.hxx>
+ 
+--- a/engine/chart2/source/model/template/FunnelChartTypeTemplate.hxx
++++ b/engine/chart2/source/model/template/FunnelChartTypeTemplate.hxx
+@@ -8,6 +8,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <OPropertySet.hxx>
+ #include <comphelper/uno3.hxx>
+ 
+--- a/engine/chart2/source/model/template/HistogramDataInterpreter.hxx
++++ b/engine/chart2/source/model/template/HistogramDataInterpreter.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <DataInterpreter.hxx>
+ 
+ namespace chart
+--- a/engine/chart2/source/model/template/NetChartTypeTemplate.hxx
++++ b/engine/chart2/source/model/template/NetChartTypeTemplate.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <ChartTypeTemplate.hxx>
+ #include <StackMode.hxx>
+ 
+--- a/engine/chart2/source/model/template/StockDataInterpreter.hxx
++++ b/engine/chart2/source/model/template/StockDataInterpreter.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <DataInterpreter.hxx>
+ 
+ #include "StockChartTypeTemplate.hxx"
+--- a/engine/chart2/source/model/template/BubbleDataInterpreter.hxx
++++ b/engine/chart2/source/model/template/BubbleDataInterpreter.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <DataInterpreter.hxx>
+ 
+ namespace chart
+--- a/engine/chart2/source/model/template/BubbleChartTypeTemplate.hxx
++++ b/engine/chart2/source/model/template/BubbleChartTypeTemplate.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <ChartTypeTemplate.hxx>
+ #include <OPropertySet.hxx>
+ #include <comphelper/uno3.hxx>
+--- a/engine/chart2/source/model/template/RegionMapChartTypeTemplate.hxx
++++ b/engine/chart2/source/model/template/RegionMapChartTypeTemplate.hxx
+@@ -8,6 +8,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <OPropertySet.hxx>
+ #include <comphelper/uno3.hxx>
+ 
+--- a/engine/chart2/source/model/template/ColumnLineChartTypeTemplate.hxx
++++ b/engine/chart2/source/model/template/ColumnLineChartTypeTemplate.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <ChartTypeTemplate.hxx>
+ #include <StackMode.hxx>
+ 
+--- a/engine/chart2/source/model/template/TreemapChartTypeTemplate.hxx
++++ b/engine/chart2/source/model/template/TreemapChartTypeTemplate.hxx
+@@ -8,6 +8,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <OPropertySet.hxx>
+ #include <comphelper/uno3.hxx>
+ 
+--- a/engine/chart2/source/model/template/ColumnLineDataInterpreter.hxx
++++ b/engine/chart2/source/model/template/ColumnLineDataInterpreter.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <DataInterpreter.hxx>
+ 
+ namespace chart
+--- a/engine/chart2/source/model/template/BarChartTypeTemplate.hxx
++++ b/engine/chart2/source/model/template/BarChartTypeTemplate.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <OPropertySet.hxx>
+ #include <comphelper/uno3.hxx>
+ 
+--- a/engine/chart2/source/model/template/AreaChartTypeTemplate.hxx
++++ b/engine/chart2/source/model/template/AreaChartTypeTemplate.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <ChartTypeTemplate.hxx>
+ #include <StackMode.hxx>
+ 
+--- a/engine/chart2/source/model/template/CorrelationCircleDataInterpreter.hxx
++++ b/engine/chart2/source/model/template/CorrelationCircleDataInterpreter.hxx
+@@ -10,6 +10,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <DataInterpreter.hxx>
+ 
+ namespace chart
+--- a/engine/chart2/source/model/template/ClusteredColumnChartTypeTemplate.hxx
++++ b/engine/chart2/source/model/template/ClusteredColumnChartTypeTemplate.hxx
+@@ -8,6 +8,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <OPropertySet.hxx>
+ #include <comphelper/uno3.hxx>
+ 
+--- a/engine/chart2/source/model/template/ScatterChartTypeTemplate.hxx
++++ b/engine/chart2/source/model/template/ScatterChartTypeTemplate.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <ChartTypeTemplate.hxx>
+ #include <OPropertySet.hxx>
+ #include <comphelper/uno3.hxx>
+--- a/engine/chart2/source/model/template/StockChartTypeTemplate.hxx
++++ b/engine/chart2/source/model/template/StockChartTypeTemplate.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <ChartTypeTemplate.hxx>
+ #include <OPropertySet.hxx>
+ #include <comphelper/uno3.hxx>
+--- a/engine/chart2/source/model/template/HistogramChartTypeTemplate.hxx
++++ b/engine/chart2/source/model/template/HistogramChartTypeTemplate.hxx
+@@ -8,6 +8,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <ChartTypeTemplate.hxx>
+ #include <OPropertySet.hxx>
+ #include <StackMode.hxx>
+--- a/engine/chart2/source/model/template/LineChartTypeTemplate.hxx
++++ b/engine/chart2/source/model/template/LineChartTypeTemplate.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <ChartTypeTemplate.hxx>
+ #include <OPropertySet.hxx>
+ #include <StackMode.hxx>
+--- a/engine/chart2/source/model/template/PieChartTypeTemplate.hxx
++++ b/engine/chart2/source/model/template/PieChartTypeTemplate.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <OPropertySet.hxx>
+ #include <comphelper/uno3.hxx>
+ 
+--- a/engine/chart2/source/model/template/ParetoLineChartTypeTemplate.hxx
++++ b/engine/chart2/source/model/template/ParetoLineChartTypeTemplate.hxx
+@@ -8,6 +8,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <OPropertySet.hxx>
+ #include <comphelper/uno3.hxx>
+ 
+--- a/engine/chart2/source/inc/ChartGradientPaletteHelper.hxx
++++ b/engine/chart2/source/inc/ChartGradientPaletteHelper.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <svx/svxdllapi.h>
+ #include <svx/ChartGradientVariation.hxx>
+ #include <docmodel/theme/Theme.hxx>
+--- a/engine/chart2/source/inc/ChartGradientPalettes.hxx
++++ b/engine/chart2/source/inc/ChartGradientPalettes.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <svx/ChartGradientVariation.hxx>
+ #include <svtools/valueset.hxx>
+ 
+--- a/engine/chart2/source/inc/ChartColorPalettes.hxx
++++ b/engine/chart2/source/inc/ChartColorPalettes.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <svx/ChartColorPaletteType.hxx>
+ #include <rtl/ref.hxx>
+ #include <tools/link.hxx>
+--- a/engine/chart2/source/inc/CommonConverters.hxx
++++ b/engine/chart2/source/inc/CommonConverters.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/awt/Point.hpp>
+ #include <com/sun/star/awt/Size.hpp>
+ #include <com/sun/star/drawing/Direction3D.hpp>
+--- a/engine/chart2/source/inc/DataSourceHelper.hxx
++++ b/engine/chart2/source/inc/DataSourceHelper.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <cpo/uno/Reference.h>
+ #include <cpo/uno/Sequence.h>
+ #include <rtl/ref.hxx>
+--- a/engine/chart2/source/inc/ModifyListenerHelper.hxx
++++ b/engine/chart2/source/inc/ModifyListenerHelper.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/util/XModifyListener.hpp>
+ #include <com/sun/star/util/XModifyBroadcaster.hpp>
+ #include <comphelper/interfacecontainer4.hxx>
+--- a/engine/chart2/source/inc/OPropertySet.hxx
++++ b/engine/chart2/source/inc/OPropertySet.hxx
+@@ -19,6 +19,7 @@
+ #pragma once
+ 
+ 
++#include <vector>
+ #include <config_options.h>
+ // helper classes
+ #include <cppuhelper/basemutex.hxx>
+--- a/engine/chart2/source/inc/BaseGFXHelper.hxx
++++ b/engine/chart2/source/inc/BaseGFXHelper.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <basegfx/matrix/b3dhommatrix.hxx>
+ #include <basegfx/range/b2irectangle.hxx>
+ #include <basegfx/tuple/b3dtuple.hxx>
+--- a/engine/chart2/source/inc/Axis.hxx
++++ b/engine/chart2/source/inc/Axis.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include "OPropertySet.hxx"
+ #include <cppuhelper/implbase.hxx>
+ #include <comphelper/uno3.hxx>
+--- a/engine/chart2/inc/ChartModel.hxx
++++ b/engine/chart2/inc/ChartModel.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <LifeTime.hxx>
+ 
+ #include <com/sun/star/frame/XStorable2.hpp>
+--- a/engine/dbaccess/source/ui/dlg/TextConnectionHelper.hxx
++++ b/engine/dbaccess/source/ui/dlg/TextConnectionHelper.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "adminpages.hxx"
+ #include <charsetlistbox.hxx>
+ #include <rtl/ustring.hxx>
+--- a/engine/dbaccess/source/ui/dlg/detailpages.hxx
++++ b/engine/dbaccess/source/ui/dlg/detailpages.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "adminpages.hxx"
+ #include <charsetlistbox.hxx>
+ #include "TextConnectionHelper.hxx"
+--- a/engine/dbaccess/source/ui/dlg/ConnectionHelper.hxx
++++ b/engine/dbaccess/source/ui/dlg/ConnectionHelper.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "adminpages.hxx"
+ #include <curledit.hxx>
+ #include <sfx2/filedlghelper.hxx>
+--- a/engine/dbaccess/source/ui/dlg/generalpage.hxx
++++ b/engine/dbaccess/source/ui/dlg/generalpage.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "adminpages.hxx"
+ 
+ namespace dbaui
+--- a/engine/dbaccess/source/ui/dlg/admincontrols.hxx
++++ b/engine/dbaccess/source/ui/dlg/admincontrols.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "adminpages.hxx"
+ 
+ #include <vcl/weld.hxx>
+--- a/engine/dbaccess/source/ui/dlg/adminpages.hxx
++++ b/engine/dbaccess/source/ui/dlg/adminpages.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <osl/diagnose.h>
+ #include <sfx2/tabdlg.hxx>
+ #include <vcl/wizardmachine.hxx>
+--- a/engine/dbaccess/source/ui/inc/WColumnSelect.hxx
++++ b/engine/dbaccess/source/ui/inc/WColumnSelect.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include "WTabPage.hxx"
+ #include "WCopyTable.hxx"
+ 
+--- a/engine/dbaccess/source/ui/inc/UITools.hxx
++++ b/engine/dbaccess/source/ui/inc/UITools.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <connectivity/dbexception.hxx>
+ #include <comphelper/stl_types.hxx>
+ #include "TypeInfo.hxx"
+--- a/engine/dbaccess/source/ui/inc/paramdialog.hxx
++++ b/engine/dbaccess/source/ui/inc/paramdialog.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/weld.hxx>
+ #include <vcl/timer.hxx>
+ 
+--- a/engine/dbaccess/source/ui/inc/ColumnControlWindow.hxx
++++ b/engine/dbaccess/source/ui/inc/ColumnControlWindow.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include "FieldDescControl.hxx"
+ #include "TypeInfo.hxx"
+ #include <cpo/uno/XComponentContext.hpp>
+--- a/engine/dbaccess/source/ui/inc/WCopyTable.hxx
++++ b/engine/dbaccess/source/ui/inc/WCopyTable.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/container/XNameAccess.hpp>
+ #include <com/sun/star/sdbc/XConnection.hpp>
+ #include <com/sun/star/sdbc/XDatabaseMetaData.hpp>
+--- a/engine/dbaccess/source/ui/inc/queryfilter.hxx
++++ b/engine/dbaccess/source/ui/inc/queryfilter.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/weld.hxx>
+ #include <connectivity/sqliterator.hxx>
+ 
+--- a/engine/dbaccess/source/ui/inc/TokenWriter.hxx
++++ b/engine/dbaccess/source/ui/inc/TokenWriter.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include "commontypes.hxx"
+ 
+ #include <com/sun/star/awt/FontDescriptor.hpp>
+--- a/engine/dbaccess/source/core/dataaccess/databasedocument.hxx
++++ b/engine/dbaccess/source/core/dataaccess/databasedocument.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <atomic>
+--- a/engine/dbaccess/source/core/dataaccess/myucp_datasupplier.hxx
++++ b/engine/dbaccess/source/core/dataaccess/myucp_datasupplier.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <rtl/ref.hxx>
+ #include <ucbhelper/contentidentifier.hxx>
+ #include <ucbhelper/resultset.hxx>
+--- a/engine/dbaccess/source/core/api/CRowSetDataColumn.hxx
++++ b/engine/dbaccess/source/core/api/CRowSetDataColumn.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include "datacolumn.hxx"
+ #include "RowSetRow.hxx"
+ #include <columnsettings.hxx>
+--- a/engine/dbaccess/source/core/api/RowSetCache.hxx
++++ b/engine/dbaccess/source/core/api/RowSetCache.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <connectivity/CommonTools.hxx>
+ #include <com/sun/star/io/XInputStream.hpp>
+ #include <com/sun/star/sdbc/XConnection.hpp>
+--- a/engine/dbaccess/source/core/api/RowSet.hxx
++++ b/engine/dbaccess/source/core/api/RowSet.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <atomic>
+--- a/engine/dbaccess/source/core/api/HelperCollections.hxx
++++ b/engine/dbaccess/source/core/api/HelperCollections.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <connectivity/sdbcx/VCollection.hxx>
+ #include <connectivity/dbconversion.hxx>
+ #include <rtl/ref.hxx>
+--- a/engine/dbaccess/source/core/api/CIndexes.hxx
++++ b/engine/dbaccess/source/core/api/CIndexes.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <connectivity/TIndexes.hxx>
+ #include <utility>
+ 
+--- a/engine/dbaccess/source/core/api/RowSetRow.hxx
++++ b/engine/dbaccess/source/core/api/RowSetRow.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <rtl/ref.hxx>
+ #include <connectivity/CommonTools.hxx>
+ #include <connectivity/FValue.hxx>
+--- a/engine/dbaccess/source/core/api/OptimisticSet.hxx
++++ b/engine/dbaccess/source/core/api/OptimisticSet.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "KeySet.hxx"
+ 
+ #include <connectivity/sqlparse.hxx>
+--- a/engine/dbaccess/source/core/api/RowSetBase.hxx
++++ b/engine/dbaccess/source/core/api/RowSetBase.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include <cppuhelper/implbase9.hxx>
+ #include <com/sun/star/sdbcx/XColumnsSupplier.hpp>
+--- a/engine/dbaccess/source/core/inc/SingleSelectQueryComposer.hxx
++++ b/engine/dbaccess/source/core/inc/SingleSelectQueryComposer.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/sdb/XParametersSupplier.hpp>
+ #include <com/sun/star/sdbcx/XTablesSupplier.hpp>
+ #include <com/sun/star/sdbcx/XColumnsSupplier.hpp>
+--- a/engine/dbaccess/source/core/inc/column.hxx
++++ b/engine/dbaccess/source/core/inc/column.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "columnsettings.hxx"
+ 
+ #include <com/sun/star/container/XChild.hpp>
+--- a/engine/dbaccess/source/core/inc/table.hxx
++++ b/engine/dbaccess/source/core/inc/table.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/sdbc/XConnection.hpp>
+ 
+ #include "datasettings.hxx"
+--- a/engine/dbaccess/source/core/inc/connection.hxx
++++ b/engine/dbaccess/source/core/inc/connection.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <atomic>
+--- a/engine/dbaccess/source/core/inc/ModelImpl.hxx
++++ b/engine/dbaccess/source/core/inc/ModelImpl.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "connection.hxx"
+ #include "ContentHelper.hxx"
+ #include "documentevents.hxx"
+--- a/engine/dbaccess/source/filter/xml/xmlExport.hxx
++++ b/engine/dbaccess/source/filter/xml/xmlExport.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/document/XImporter.hpp>
+ #include <com/sun/star/beans/XPropertySet.hpp>
+ 
+--- a/engine/dbaccess/source/filter/xml/xmlfilter.hxx
++++ b/engine/dbaccess/source/filter/xml/xmlfilter.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/container/XNamed.hpp>
+ #include <com/sun/star/document/XFilter.hpp>
+ #include <com/sun/star/document/XImporter.hpp>
+--- a/engine/dbaccess/source/filter/xml/xmlAutoStyle.hxx
++++ b/engine/dbaccess/source/filter/xml/xmlAutoStyle.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <xmloff/xmlaustp.hxx>
+ 
+ namespace dbaxml
+--- a/engine/svx/source/table/cellcursor.hxx
++++ b/engine/svx/source/table/cellcursor.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SVX_SOURCE_TABLE_CELLCURSOR_HXX
+ #define INCLUDED_SVX_SOURCE_TABLE_CELLCURSOR_HXX
+ 
++#include <vector>
+ #include <com/sun/star/table/XMergeableCellRange.hpp>
+ #include <com/sun/star/table/XCellCursor.hpp>
+ #include <cppuhelper/implbase.hxx>
+--- a/engine/svx/source/table/tablehandles.hxx
++++ b/engine/svx/source/table/tablehandles.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SVX_SOURCE_TABLE_TABLEHANDLES_HXX
+ #define INCLUDED_SVX_SOURCE_TABLE_TABLEHANDLES_HXX
+ 
++#include <vector>
+ #include <svx/svdhdl.hxx>
+ 
+ 
+--- a/engine/svx/source/svdraw/svdfmtf.hxx
++++ b/engine/svx/source/svdraw/svdfmtf.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SVX_SOURCE_SVDRAW_SVDFMTF_HXX
+ #define INCLUDED_SVX_SOURCE_SVDRAW_SVDFMTF_HXX
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <memory>
+--- a/engine/svx/source/inc/filtnav.hxx
++++ b/engine/svx/source/inc/filtnav.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SVX_SOURCE_INC_FILTNAV_HXX
+ #define INCLUDED_SVX_SOURCE_INC_FILTNAV_HXX
+ 
++#include <vector>
+ #include <com/sun/star/form/XForm.hpp>
+ #include <com/sun/star/form/runtime/XFormController.hpp>
+ #include <com/sun/star/form/runtime/XFilterController.hpp>
+--- a/engine/svx/source/inc/StylesPreviewWindow.hxx
++++ b/engine/svx/source/inc/StylesPreviewWindow.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SVX_SOURCE_INC_STYLES_PREVIEW_WINDOW_HXX
+ #define INCLUDED_SVX_SOURCE_INC_STYLES_PREVIEW_WINDOW_HXX
+ 
++#include <vector>
+ #include <svx/svxdllapi.h>
+ #include <vcl/InterimItemWindow.hxx>
+ #include <svl/style.hxx>
+--- a/engine/svx/source/inc/frmselimpl.hxx
++++ b/engine/svx/source/inc/frmselimpl.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SVX_SOURCE_INC_FRMSELIMPL_HXX
+ #define INCLUDED_SVX_SOURCE_INC_FRMSELIMPL_HXX
+ 
++#include <vector>
+ #include <vcl/virdev.hxx>
+ #include <vcl/image.hxx>
+ #include <svx/frmsel.hxx>
+--- a/engine/svx/source/inc/fmvwimp.hxx
++++ b/engine/svx/source/inc/fmvwimp.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SVX_SOURCE_INC_FMVWIMP_HXX
+ #define INCLUDED_SVX_SOURCE_INC_FMVWIMP_HXX
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <map>
+--- a/engine/svx/source/inc/tabwin.hxx
++++ b/engine/svx/source/inc/tabwin.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SVX_SOURCE_INC_TABWIN_HXX
+ #define INCLUDED_SVX_SOURCE_INC_TABWIN_HXX
+ 
++#include <vector>
+ #include <sfx2/basedlgs.hxx>
+ #include <sfx2/childwin.hxx>
+ #include <sfx2/ctrlitem.hxx>
+--- a/engine/svx/source/inc/svdpdf.hxx
++++ b/engine/svx/source/inc/svdpdf.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SVX_SOURCE_SVDRAW_SVDPDF_HXX
+ #define INCLUDED_SVX_SOURCE_SVDRAW_SVDPDF_HXX
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <memory>
+--- a/engine/svx/source/inc/tablemodel.hxx
++++ b/engine/svx/source/inc/tablemodel.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SVX_SOURCE_INC_TABLEMODEL_HXX
+ #define INCLUDED_SVX_SOURCE_INC_TABLEMODEL_HXX
+ 
++#include <vector>
+ #include <config_options.h>
+ #include <sal/types.h>
+ #include <com/sun/star/util/XBroadcaster.hpp>
+--- a/engine/svx/inc/EnhancedCustomShapeEngine.hxx
++++ b/engine/svx/inc/EnhancedCustomShapeEngine.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <cppuhelper/implbase.hxx>
+ #include <com/sun/star/drawing/XCustomShapeEngine.hpp>
+ #include <com/sun/star/drawing/XCustomShapeHandle.hpp>
+--- a/engine/svx/inc/galleryfilestorage.hxx
++++ b/engine/svx/inc/galleryfilestorage.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <svx/galmisc.hxx>
+ #include <svx/svxdllapi.h>
+ #include <svx/fmmodel.hxx>
+--- a/engine/svx/inc/dragmt3d.hxx
++++ b/engine/svx/inc/dragmt3d.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SVX_INC_DRAGMT3D_HXX
+ #define INCLUDED_SVX_INC_DRAGMT3D_HXX
+ 
++#include <vector>
+ #include "def3d.hxx"
+ #include <svx/svddrgmt.hxx>
+ #include <basegfx/polygon/b3dpolypolygon.hxx>
+--- a/engine/svx/inc/palettes.hxx
++++ b/engine/svx/inc/palettes.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SVX_INC_PALETTE_HXX
+ #define INCLUDED_SVX_INC_PALETTE_HXX
+ 
++#include <vector>
+ #include <svx/Palette.hxx>
+ #include <svx/SvxColorValueSet.hxx>
+ #include <svx/SvxColorIconView.hxx>
+--- a/engine/svx/inc/sdr/contact/objectcontactofobjlistpainter.hxx
++++ b/engine/svx/inc/sdr/contact/objectcontactofobjlistpainter.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <config_options.h>
+ #include <svx/sdr/contact/objectcontact.hxx>
+ #include <svx/svxdllapi.h>
+--- a/engine/include/basegfx/polygon/b2dpolypolygoncutter.hxx
++++ b/engine/include/basegfx/polygon/b2dpolypolygoncutter.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <basegfx/polygon/b2dpolypolygon.hxx>
+ #include <basegfx/basegfxdllapi.h>
+ 
+--- a/engine/include/sfx2/templatedlg.hxx
++++ b/engine/include/sfx2/templatedlg.hxx
+@@ -10,6 +10,7 @@
+ #ifndef INCLUDED_SFX2_INC_TEMPLATEDLG_HXX
+ #define INCLUDED_SFX2_INC_TEMPLATEDLG_HXX
+ 
++#include <vector>
+ #include <sal/config.h>
+ #include <sfx2/dllapi.h>
+ 
+--- a/engine/include/sfx2/templatedlglocalview.hxx
++++ b/engine/include/sfx2/templatedlglocalview.hxx
+@@ -8,6 +8,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <sfx2/templatelocalview.hxx>
+ #include <sfx2/listview.hxx>
+ 
+--- a/engine/include/sfx2/tabdlg.hxx
++++ b/engine/include/sfx2/tabdlg.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SFX2_TABDLG_HXX
+ #define INCLUDED_SFX2_TABDLG_HXX
+ 
++#include <vector>
+ #include <memory>
+ #include <unordered_map>
+ #include <string_view>
+--- a/engine/include/sfx2/dinfdlg.hxx
++++ b/engine/include/sfx2/dinfdlg.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SFX2_DINFDLG_HXX
+ #define INCLUDED_SFX2_DINFDLG_HXX
+ 
++#include <vector>
+ #include <config_options.h>
+ #include <sal/config.h>
+ #include <sfx2/dllapi.h>
+--- a/engine/include/sfx2/objsh.hxx
++++ b/engine/include/sfx2/objsh.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SFX2_OBJSH_HXX
+ #define INCLUDED_SFX2_OBJSH_HXX
+ 
++#include <vector>
+ #include <sal/config.h>
+ #include <sfx2/dllapi.h>
+ #include <sfx2/signaturestate.hxx>
+--- a/engine/include/sfx2/templatelocalview.hxx
++++ b/engine/include/sfx2/templatelocalview.hxx
+@@ -10,6 +10,7 @@
+ #ifndef INCLUDED_SFX2_TEMPLATELOCALVIEW_HXX
+ #define INCLUDED_SFX2_TEMPLATELOCALVIEW_HXX
+ 
++#include <vector>
+ #include <sfx2/thumbnailview.hxx>
+ #include <sfx2/templateproperties.hxx>
+ #include <functional>
+--- a/engine/include/sfx2/listview.hxx
++++ b/engine/include/sfx2/listview.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/weld.hxx>
+ 
+ enum TemplateViewMode
+--- a/engine/include/sfx2/app.hxx
++++ b/engine/include/sfx2/app.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SFX2_APP_HXX
+ #define INCLUDED_SFX2_APP_HXX
+ 
++#include <vector>
+ #include <memory>
+ #include <sal/config.h>
+ #include <sfx2/dllapi.h>
+--- a/engine/include/sfx2/sidebar/Theme.hxx
++++ b/engine/include/sfx2/sidebar/Theme.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <config_options.h>
+ #include <sfx2/dllapi.h>
+ 
+--- a/engine/include/sfx2/sidebar/TabBar.hxx
++++ b/engine/include/sfx2/sidebar/TabBar.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <sfx2/sidebar/ResourceManager.hxx>
+ 
+ #include <vcl/InterimItemWindow.hxx>
+--- a/engine/include/sfx2/sidebar/FocusManager.hxx
++++ b/engine/include/sfx2/sidebar/FocusManager.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <sfx2/sidebar/Panel.hxx>
+ #include <tools/link.hxx>
+ #include <vcl/keycod.hxx>
+--- a/engine/include/COKit/COKit.hxx
++++ b/engine/include/COKit/COKit.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <chrono>
+ 
+ #include <COKit/COKitTypes.hxx>
+--- a/engine/include/svx/numinf.hxx
++++ b/engine/include/svx/numinf.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SVX_NUMINF_HXX
+ #define INCLUDED_SVX_NUMINF_HXX
+ 
++#include <vector>
+ #include <svl/poolitem.hxx>
+ #include <svx/numfmtsh.hxx>
+ #include <svx/svxdllapi.h>
+--- a/engine/include/svx/dlgctl3d.hxx
++++ b/engine/include/svx/dlgctl3d.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SVX_DLGCTL3D_HXX
+ #define INCLUDED_SVX_DLGCTL3D_HXX
+ 
++#include <vector>
+ #include <vcl/customweld.hxx>
+ #include <vcl/weld.hxx>
+ #include <svl/itemset.hxx>
+--- a/engine/include/svx/svdmodel.hxx
++++ b/engine/include/svx/svdmodel.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <functional>
+ #include <memory>
+ #include <optional>
+--- a/engine/include/svx/svxbmpnumiconview.hxx
++++ b/engine/include/svx/svxbmpnumiconview.hxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <vector>
+ #include <svx/documentbullets.hxx>
+ #include <svx/numvset.hxx>
+ #include <vcl/weld.hxx>
+--- a/engine/include/svx/weldeditview.hxx
++++ b/engine/include/svx/weldeditview.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ #include <svx/svxdllapi.h>
+ #include <editeng/editeng.hxx>
+--- a/engine/include/svx/tbcontrl.hxx
++++ b/engine/include/svx/tbcontrl.hxx
+@@ -129,6 +129,7 @@
+ 
+ // ITEMID_... defines in the *.cxx
+ 
++#include <vector>
+ #include <config_options.h>
+ #include <svl/style.hxx>
+ #include <svx/svxdllapi.h>
+--- a/engine/include/svx/svdedtv.hxx
++++ b/engine/include/svx/svdedtv.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SVX_SVDEDTV_HXX
+ #define INCLUDED_SVX_SVDEDTV_HXX
+ 
++#include <vector>
+ #include <svx/svdmrkv.hxx>
+ #include <svx/xpoly.hxx>
+ #include <svx/svdmodel.hxx>
+--- a/engine/include/svx/svdxcgv.hxx
++++ b/engine/include/svx/svdxcgv.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <svx/svdedxv.hxx>
+ 
+ #include <vcl/gdimtf.hxx>
+--- a/engine/include/svx/ruler.hxx
++++ b/engine/include/svx/ruler.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SVX_RULER_HXX
+ #define INCLUDED_SVX_RULER_HXX
+ 
++#include <vector>
+ #include <svtools/ruler.hxx>
+ #include <svl/lstner.hxx>
+ #include <svx/svxdllapi.h>
+--- a/engine/include/svx/svdetc.hxx
++++ b/engine/include/svx/svdetc.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SVX_SVDETC_HXX
+ #define INCLUDED_SVX_SVDETC_HXX
+ 
++#include <vector>
+ #include <editeng/outliner.hxx>
+ #include <svx/svxdllapi.h>
+ #include <tools/link.hxx>
+--- a/engine/include/svx/langbox.hxx
++++ b/engine/include/svx/langbox.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SVX_LANGBOX_HXX
+ #define INCLUDED_SVX_LANGBOX_HXX
+ 
++#include <vector>
+ #include <memory>
+ #include <cpo/uno/Sequence.hxx>
+ #include <com/sun/star/i18n/ScriptType.hpp>
+--- a/engine/include/svx/ClassificationDialog.hxx
++++ b/engine/include/svx/ClassificationDialog.hxx
+@@ -11,6 +11,7 @@
+ #ifndef INCLUDED_SVX_CLASSIFICATIONDIALOG_HXX
+ #define INCLUDED_SVX_CLASSIFICATIONDIALOG_HXX
+ 
++#include <vector>
+ #include <sal/config.h>
+ #include <vcl/weld.hxx>
+ #include <svx/svxdllapi.h>
+--- a/engine/include/svx/xtable.hxx
++++ b/engine/include/svx/xtable.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SVX_XTABLE_HXX
+ #define INCLUDED_SVX_XTABLE_HXX
+ 
++#include <vector>
+ #include <rtl/ref.hxx>
+ #include <rtl/ustring.hxx>
+ #include <svx/xdash.hxx>
+--- a/engine/include/svx/svdmrkv.hxx
++++ b/engine/include/svx/svdmrkv.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <svx/svdmark.hxx>
+ #include <svx/svdhdl.hxx>
+ #include <svx/svdsnpv.hxx>
+--- a/engine/include/svx/svdpntv.hxx
++++ b/engine/include/svx/svdpntv.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <svl/SfxBroadcaster.hxx>
+ #include <svl/lstner.hxx>
+ #include <svl/undo.hxx>
+--- a/engine/include/svx/ColorSets.hxx
++++ b/engine/include/svx/ColorSets.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <svx/svxdllapi.h>
+ #include <svl/SfxBroadcaster.hxx>
+ #include <docmodel/theme/ColorSet.hxx>
+--- a/engine/include/svx/GenericCheckDialog.hxx
++++ b/engine/include/svx/GenericCheckDialog.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <svx/svxdllapi.h>
+ #include <tools/link.hxx>
+ #include <vcl/weld.hxx>
+--- a/engine/include/svx/fmgridif.hxx
++++ b/engine/include/svx/fmgridif.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SVX_FMGRIDIF_HXX
+ #define INCLUDED_SVX_FMGRIDIF_HXX
+ 
++#include <vector>
+ #include <svx/svxdllapi.h>
+ 
+ #include <com/sun/star/view/XSelectionSupplier.hpp>
+--- a/engine/include/svx/Palette.hxx
++++ b/engine/include/svx/Palette.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ #include <sfx2/namedcolor.hxx>
+ #include <vcl/weld.hxx>
+--- a/engine/include/svx/svdobj.hxx
++++ b/engine/include/svx/svdobj.hxx
+@@ -18,6 +18,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include <optional>
+ #include <cpo/uno/Any.hxx>
+--- a/engine/include/svx/svddrgmt.hxx
++++ b/engine/include/svx/svddrgmt.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SVX_SVDDRGMT_HXX
+ #define INCLUDED_SVX_SVDDRGMT_HXX
+ 
++#include <vector>
+ #include <svx/svddrgv.hxx>
+ #include <svx/svxdllapi.h>
+ #include <svx/sdr/contact/objectcontact.hxx>
+--- a/engine/include/svx/colorwindow.hxx
++++ b/engine/include/svx/colorwindow.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <svtools/toolbarmenu.hxx>
+ #include <rtl/ustring.hxx>
+ #include <svx/SvxColorIconView.hxx>
+--- a/engine/include/svx/annotation/Annotation.hxx
++++ b/engine/include/svx/annotation/Annotation.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/geometry/RealPoint2D.hpp>
+ #include <com/sun/star/geometry/RealSize2D.hpp>
+ #include <com/sun/star/util/DateTime.hpp>
+--- a/engine/include/svx/dialog/ThemeColorValueSet.hxx
++++ b/engine/include/svx/dialog/ThemeColorValueSet.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <svx/svxdllapi.h>
+ #include <sal/config.h>
+ #include <svtools/valueset.hxx>
+--- a/engine/include/svx/seclabel/SecLabelStore.hxx
++++ b/engine/include/svx/seclabel/SecLabelStore.hxx
+@@ -10,6 +10,7 @@
+ #ifndef INCLUDED_SVX_SECLABEL_SECLABELSTORE_HXX
+ #define INCLUDED_SVX_SECLABEL_SECLABELSTORE_HXX
+ 
++#include <vector>
+ #include <svx/svxdllapi.h>
+ #include <svx/seclabel/StanagLabel.hxx>
+ #include <cpo/uno/Reference.hxx>
+--- a/engine/include/svx/seclabel/SecurityLabelTarget.hxx
++++ b/engine/include/svx/seclabel/SecurityLabelTarget.hxx
+@@ -10,6 +10,7 @@
+ #ifndef INCLUDED_SVX_SECLABEL_SECURITYLABELTARGET_HXX
+ #define INCLUDED_SVX_SECLABEL_SECURITYLABELTARGET_HXX
+ 
++#include <vector>
+ #include <svx/svxdllapi.h>
+ #include <svx/seclabel/SecLabelStore.hxx>
+ #include <cpo/uno/Reference.hxx>
+--- a/engine/include/svx/sdr/primitive2d/sdrframeborderprimitive2d.hxx
++++ b/engine/include/svx/sdr/primitive2d/sdrframeborderprimitive2d.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SVX_INC_SDR_PRIMITIVE2D_SDRFRAMEBORDERPRIMITIVE2D_HXX
+ #define INCLUDED_SVX_INC_SDR_PRIMITIVE2D_SDRFRAMEBORDERPRIMITIVE2D_HXX
+ 
++#include <vector>
+ #include <drawinglayer/primitive2d/BufferedDecompositionPrimitive2D.hxx>
+ #include <svx/framelink.hxx>
+ 
+--- a/engine/include/svx/sdr/overlay/overlayselection.hxx
++++ b/engine/include/svx/sdr/overlay/overlayselection.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SVX_SDR_OVERLAY_OVERLAYSELECTION_HXX
+ #define INCLUDED_SVX_SDR_OVERLAY_OVERLAYSELECTION_HXX
+ 
++#include <vector>
+ #include <svx/sdr/overlay/overlayobject.hxx>
+ 
+ 
+--- a/engine/include/svx/sdr/contact/objectcontact.hxx
++++ b/engine/include/svx/sdr/contact/objectcontact.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SVX_SDR_CONTACT_OBJECTCONTACT_HXX
+ #define INCLUDED_SVX_SDR_CONTACT_OBJECTCONTACT_HXX
+ 
++#include <vector>
+ #include <svx/sdr/animation/objectanimator.hxx>
+ #include <svx/sdr/animation/animationstate.hxx>
+ #include <svx/svxdllapi.h>
+--- a/engine/include/svx/sdr/contact/viewcontact.hxx
++++ b/engine/include/svx/sdr/contact/viewcontact.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SVX_SDR_CONTACT_VIEWCONTACT_HXX
+ #define INCLUDED_SVX_SDR_CONTACT_VIEWCONTACT_HXX
+ 
++#include <vector>
+ #include <sal/types.h>
+ #include <svx/svxdllapi.h>
+ #include <drawinglayer/primitive2d/Primitive2DContainer.hxx>
+--- a/engine/include/svx/diagram/DomMapFlag.hxx
++++ b/engine/include/svx/diagram/DomMapFlag.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SVX_DIAGRAM_DOMMAPFLAG_HXX
+ #define INCLUDED_SVX_DIAGRAM_DOMMAPFLAG_HXX
+ 
++#include <vector>
+ #include <sal/types.h>
+ #include <limits.h>
+ 
+--- a/engine/include/svx/sidebar/InspectorTextPanel.hxx
++++ b/engine/include/svx/sidebar/InspectorTextPanel.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <sfx2/sidebar/ControllerItem.hxx>
+ #include <sfx2/sidebar/PanelLayout.hxx>
+ #include <svx/svxdllapi.h>
+--- a/engine/include/connectivity/TKeys.hxx
++++ b/engine/include/connectivity/TKeys.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_CONNECTIVITY_TKEYS_HXX
+ #define INCLUDED_CONNECTIVITY_TKEYS_HXX
+ 
++#include <vector>
+ #include <connectivity/sdbcx/VCollection.hxx>
+ #include <connectivity/dbtoolsdllapi.hxx>
+ 
+--- a/engine/include/connectivity/TColumnsHelper.hxx
++++ b/engine/include/connectivity/TColumnsHelper.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_CONNECTIVITY_TCOLUMNSHELPER_HXX
+ #define INCLUDED_CONNECTIVITY_TCOLUMNSHELPER_HXX
+ 
++#include <vector>
+ #include <memory>
+ #include <connectivity/sdbcx/VCollection.hxx>
+ #include <connectivity/dbtoolsdllapi.hxx>
+--- a/engine/include/connectivity/sqlparse.hxx
++++ b/engine/include/connectivity/sqlparse.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_CONNECTIVITY_SQLPARSE_HXX
+ #define INCLUDED_CONNECTIVITY_SQLPARSE_HXX
+ 
++#include <vector>
+ #include <cpo/uno/Reference.h>
+ #include <connectivity/sqlnode.hxx>
+ #include <connectivity/IParseContext.hxx>
+--- a/engine/include/connectivity/TIndexes.hxx
++++ b/engine/include/connectivity/TIndexes.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_CONNECTIVITY_TINDEXES_HXX
+ #define INCLUDED_CONNECTIVITY_TINDEXES_HXX
+ 
++#include <vector>
+ #include <connectivity/dbtoolsdllapi.hxx>
+ #include <connectivity/sdbcx/VCollection.hxx>
+ 
+--- a/engine/include/connectivity/FValue.hxx
++++ b/engine/include/connectivity/FValue.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_CONNECTIVITY_FVALUE_HXX
+ #define INCLUDED_CONNECTIVITY_FVALUE_HXX
+ 
++#include <vector>
+ #include <com/sun/star/sdbc/DataType.hpp>
+ #include <rtl/ustring.hxx>
+ #include <salhelper/simplereferenceobject.hxx>
+--- a/engine/include/connectivity/TTableHelper.hxx
++++ b/engine/include/connectivity/TTableHelper.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_CONNECTIVITY_TTABLEHELPER_HXX
+ #define INCLUDED_CONNECTIVITY_TTABLEHELPER_HXX
+ 
++#include <vector>
+ #include <memory>
+ #include <sal/config.h>
+ 
+--- a/engine/include/connectivity/sdbcx/VCollection.hxx
++++ b/engine/include/connectivity/sdbcx/VCollection.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_CONNECTIVITY_SDBCX_VCOLLECTION_HXX
+ #define INCLUDED_CONNECTIVITY_SDBCX_VCOLLECTION_HXX
+ 
++#include <vector>
+ #include <cppuhelper/implbase10.hxx>
+ #include <com/sun/star/container/XNameAccess.hpp>
+ #include <com/sun/star/container/XIndexAccess.hpp>
+--- a/engine/include/svl/zforlist.hxx
++++ b/engine/include/svl/zforlist.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SVL_ZFORLIST_HXX
+ #define INCLUDED_SVL_ZFORLIST_HXX
+ 
++#include <vector>
+ #include <config_options.h>
+ #include <svl/svldllapi.h>
+ #include <rtl/ustrbuf.hxx>
+--- a/engine/include/svl/numformat.hxx
++++ b/engine/include/svl/numformat.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <svl/svldllapi.h>
+ 
+ #include <svl/nfengine.hxx>
+--- a/engine/include/linguistic/lngprophelp.hxx
++++ b/engine/include/linguistic/lngprophelp.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_LINGUISTIC_LNGPROPHELP_HXX
+ #define INCLUDED_LINGUISTIC_LNGPROPHELP_HXX
+ 
++#include <vector>
+ #include <cppuhelper/implbase.hxx>
+ #include <comphelper/interfacecontainer3.hxx>
+ #include <com/sun/star/beans/XPropertyChangeListener.hpp>
+--- a/engine/include/test/unoapi_test.hxx
++++ b/engine/include/test/unoapi_test.hxx
+@@ -10,6 +10,7 @@
+ #ifndef INCLUDED_TEST_UNOAPI_TEST_HXX
+ #define INCLUDED_TEST_UNOAPI_TEST_HXX
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <string_view>
+--- a/engine/include/xmloff/XMLComplexColorContext.hxx
++++ b/engine/include/xmloff/XMLComplexColorContext.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <config_options.h>
+ #include <xmloff/dllapi.h>
+ 
+--- a/engine/include/xmloff/xmlimp.hxx
++++ b/engine/include/xmloff/xmlimp.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_XMLOFF_XMLIMP_HXX
+ #define INCLUDED_XMLOFF_XMLIMP_HXX
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <set>
+--- a/engine/include/xmloff/XMLElementPropertyContext.hxx
++++ b/engine/include/xmloff/XMLElementPropertyContext.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <xmloff/xmlictxt.hxx>
+ #include <xmloff/maptype.hxx>
+ 
+--- a/engine/include/xmloff/txtstyli.hxx
++++ b/engine/include/xmloff/txtstyli.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_XMLOFF_TXTSTYLI_HXX
+ #define INCLUDED_XMLOFF_TXTSTYLI_HXX
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <optional>
+--- a/engine/include/xmloff/table/XMLTableImport.hxx
++++ b/engine/include/xmloff/table/XMLTableImport.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_XMLOFF_TABLE_XMLTABLEIMPORT_HXX
+ #define INCLUDED_XMLOFF_TABLE_XMLTABLEIMPORT_HXX
+ 
++#include <vector>
+ #include <com/sun/star/table/XColumnRowRange.hpp>
+ 
+ #include <xmloff/dllapi.h>
+--- a/engine/include/editeng/unofored.hxx
++++ b/engine/include/editeng/unofored.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_EDITENG_UNOFORED_HXX
+ #define INCLUDED_EDITENG_UNOFORED_HXX
+ 
++#include <vector>
+ #include <editeng/editeng.hxx>
+ #include <editeng/unoedsrc.hxx>
+ #include <editeng/editengdllapi.h>
+--- a/engine/include/editeng/unoedprx.hxx
++++ b/engine/include/editeng/unoedprx.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_EDITENG_UNOEDPRX_HXX
+ #define INCLUDED_EDITENG_UNOEDPRX_HXX
+ 
++#include <vector>
+ #include <config_options.h>
+ #include <memory>
+ #include <svl/SfxBroadcaster.hxx>
+--- a/engine/include/editeng/editview.hxx
++++ b/engine/include/editeng/editview.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_EDITENG_EDITVIEW_HXX
+ #define INCLUDED_EDITENG_EDITVIEW_HXX
+ 
++#include <vector>
+ #include <memory>
+ #include <optional>
+ #include <com/sun/star/i18n/WordType.hpp>
+--- a/engine/include/editeng/unoforou.hxx
++++ b/engine/include/editeng/unoforou.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_EDITENG_UNOFOROU_HXX
+ #define INCLUDED_EDITENG_UNOFOROU_HXX
+ 
++#include <vector>
+ #include <editeng/unoedsrc.hxx>
+ #include <editeng/editengdllapi.h>
+ #include <svl/itemset.hxx>
+--- a/engine/include/editeng/svxacorr.hxx
++++ b/engine/include/editeng/svxacorr.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_EDITENG_SVXACORR_HXX
+ #define INCLUDED_EDITENG_SVXACORR_HXX
+ 
++#include <vector>
+ #include <config_options.h>
+ #include <comphelper/stl_types.hxx>
+ #include <o3tl/sorted_vector.hxx>
+--- a/engine/include/editeng/unotext.hxx
++++ b/engine/include/editeng/unotext.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_EDITENG_UNOTEXT_HXX
+ #define INCLUDED_EDITENG_UNOTEXT_HXX
+ 
++#include <vector>
+ #include <memory>
+ #include <span>
+ #include <com/sun/star/text/XTextRange.hpp>
+--- a/engine/include/drawinglayer/primitive2d/textdecoratedprimitive2d.hxx
++++ b/engine/include/drawinglayer/primitive2d/textdecoratedprimitive2d.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <drawinglayer/drawinglayerdllapi.h>
+ 
+ #include <drawinglayer/primitive2d/textprimitive2d.hxx>
+--- a/engine/include/drawinglayer/primitive2d/markerarrayprimitive2d.hxx
++++ b/engine/include/drawinglayer/primitive2d/markerarrayprimitive2d.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <drawinglayer/drawinglayerdllapi.h>
+ 
+ #include <drawinglayer/primitive2d/BufferedDecompositionPrimitive2D.hxx>
+--- a/engine/include/drawinglayer/primitive2d/structuretagprimitive2d.hxx
++++ b/engine/include/drawinglayer/primitive2d/structuretagprimitive2d.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <drawinglayer/drawinglayerdllapi.h>
+ 
+ #include <drawinglayer/primitive2d/groupprimitive2d.hxx>
+--- a/engine/include/drawinglayer/primitive2d/pointarrayprimitive2d.hxx
++++ b/engine/include/drawinglayer/primitive2d/pointarrayprimitive2d.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <drawinglayer/primitive2d/baseprimitive2d.hxx>
+ #include <basegfx/color/bcolor.hxx>
+ 
+--- a/engine/include/drawinglayer/primitive2d/texthierarchyprimitive2d.hxx
++++ b/engine/include/drawinglayer/primitive2d/texthierarchyprimitive2d.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <drawinglayer/drawinglayerdllapi.h>
+ 
+ #include <drawinglayer/primitive2d/groupprimitive2d.hxx>
+--- a/engine/include/drawinglayer/primitive2d/borderlineprimitive2d.hxx
++++ b/engine/include/drawinglayer/primitive2d/borderlineprimitive2d.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <drawinglayer/drawinglayerdllapi.h>
+ 
+ #include <drawinglayer/primitive2d/BufferedDecompositionPrimitive2D.hxx>
+--- a/engine/include/drawinglayer/primitive2d/animatedprimitive2d.hxx
++++ b/engine/include/drawinglayer/primitive2d/animatedprimitive2d.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <drawinglayer/drawinglayerdllapi.h>
+ 
+ #include <drawinglayer/primitive2d/groupprimitive2d.hxx>
+--- a/engine/include/drawinglayer/processor3d/cutfindprocessor3d.hxx
++++ b/engine/include/drawinglayer/processor3d/cutfindprocessor3d.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_DRAWINGLAYER_PROCESSOR3D_CUTFINDPROCESSOR3D_HXX
+ #define INCLUDED_DRAWINGLAYER_PROCESSOR3D_CUTFINDPROCESSOR3D_HXX
+ 
++#include <vector>
+ #include <drawinglayer/drawinglayerdllapi.h>
+ #include <drawinglayer/processor3d/baseprocessor3d.hxx>
+ 
+--- a/engine/include/oox/export/vmlexport.hxx
++++ b/engine/include/oox/export/vmlexport.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_OOX_EXPORT_VMLEXPORT_HXX
+ #define INCLUDED_OOX_EXPORT_VMLEXPORT_HXX
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <string_view>
+--- a/engine/include/oox/export/ThemeExport.hxx
++++ b/engine/include/oox/export/ThemeExport.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ #include <oox/dllapi.h>
+ #include <oox/core/xmlfilterbase.hxx>
+--- a/engine/include/oox/drawingml/theme.hxx
++++ b/engine/include/oox/drawingml/theme.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_OOX_DRAWINGML_THEME_HXX
+ #define INCLUDED_OOX_DRAWINGML_THEME_HXX
+ 
++#include <vector>
+ #include <cpo/uno/Reference.hxx>
+ #include <oox/drawingml/clrscheme.hxx>
+ #include <oox/drawingml/shape.hxx>
+--- a/engine/include/oox/drawingml/diagram/diagramhelper_oox.hxx
++++ b/engine/include/oox/drawingml/diagram/diagramhelper_oox.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_OOX_DRAWINGML_DIAGRAM_DIAGRAMHELPER_HXX
+ #define INCLUDED_OOX_DRAWINGML_DIAGRAM_DIAGRAMHELPER_HXX
+ 
++#include <vector>
+ #include <rtl/ustring.hxx>
+ #include <oox/drawingml/theme.hxx>
+ #include <oox/shape/ShapeFilterBase.hxx>
+--- a/engine/include/oox/ppt/moderncommentsfragmenthandler.hxx
++++ b/engine/include/oox/ppt/moderncommentsfragmenthandler.hxx
+@@ -12,6 +12,7 @@
+ #ifndef INCLUDED_OOX_PPT_MODERNCOMMENTSFRAGMENTHANDLER_HXX
+ #define INCLUDED_OOX_PPT_MODERNCOMMENTSFRAGMENTHANDLER_HXX
+ 
++#include <vector>
+ #include <oox/core/fragmenthandler2.hxx>
+ #include <oox/dllapi.h>
+ #include <oox/ppt/comments.hxx>
+--- a/engine/include/oox/ole/olestorage.hxx
++++ b/engine/include/oox/ole/olestorage.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_OOX_OLE_OLESTORAGE_HXX
+ #define INCLUDED_OOX_OLE_OLESTORAGE_HXX
+ 
++#include <vector>
+ #include <cpo/uno/Reference.hxx>
+ #include <oox/dllapi.h>
+ #include <oox/helper/storagebase.hxx>
+--- a/engine/include/oox/helper/zipstorage.hxx
++++ b/engine/include/oox/helper/zipstorage.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_OOX_HELPER_ZIPSTORAGE_HXX
+ #define INCLUDED_OOX_HELPER_ZIPSTORAGE_HXX
+ 
++#include <vector>
+ #include <cpo/uno/Reference.hxx>
+ #include <oox/helper/storagebase.hxx>
+ #include <rtl/ustring.hxx>
+--- a/engine/include/svtools/borderhelper.hxx
++++ b/engine/include/svtools/borderhelper.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <svtools/svtdllapi.h>
+ 
+ #include <basegfx/polygon/b2dpolypolygon.hxx>
+--- a/engine/include/svtools/ctrlbox.hxx
++++ b/engine/include/svtools/ctrlbox.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <svtools/svtdllapi.h>
+ #include <svtools/toolbarmenu.hxx>
+ #include <editeng/borderline.hxx>
+--- a/engine/include/vcl/accessibletableprovider.hxx
++++ b/engine/include/vcl/accessibletableprovider.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_VCL_ACCESSIBLETABLEPROVIDER_HXX
+ #define INCLUDED_VCL_ACCESSIBLETABLEPROVIDER_HXX
+ 
++#include <vector>
+ #include <vcl/accessibility/AccessibleBrowseBoxObjType.hxx>
+ #include <vcl/window.hxx>
+ #include <com/sun/star/accessibility/XAccessible.hpp>
+--- a/engine/include/vcl/GraphicObject.hxx
++++ b/engine/include/vcl/GraphicObject.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include <string_view>
+ #include <vcl/graph.hxx>
+--- a/engine/include/vcl/region.hxx
++++ b/engine/include/vcl/region.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_VCL_REGION_HXX
+ #define INCLUDED_VCL_REGION_HXX
+ 
++#include <vector>
+ #include <tools/gen.hxx>
+ #include <tools/poly.hxx>
+ #include <vcl/dllapi.h>
+--- a/engine/include/vcl/widgetbuilder.hxx
++++ b/engine/include/vcl/widgetbuilder.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <cpo/uno/Exception.hpp>
+ #include <comphelper/diagnose_ex.hxx>
+ #include <vcl/builderbase.hxx>
+--- a/engine/include/vcl/print.hxx
++++ b/engine/include/vcl/print.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_VCL_PRINT_HXX
+ #define INCLUDED_VCL_PRINT_HXX
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <sal/types.h>
+--- a/engine/include/vcl/window.hxx
++++ b/engine/include/vcl/window.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_VCL_WINDOW_HXX
+ #define INCLUDED_VCL_WINDOW_HXX
+ 
++#include <vector>
+ #include <vcl/dllapi.h>
+ #include <vcl/outdev.hxx>
+ #include <tools/link.hxx>
+--- a/engine/include/vcl/headbar.hxx
++++ b/engine/include/vcl/headbar.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_VCL_HEADBAR_HXX
+ #define INCLUDED_VCL_HEADBAR_HXX
+ 
++#include <vector>
+ #include <comphelper/OAccessible.hxx>
+ #include <vcl/dllapi.h>
+ #include <tools/link.hxx>
+--- a/engine/include/vcl/vcllayout.hxx
++++ b/engine/include/vcl/vcllayout.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <basegfx/point/b2dpoint.hxx>
+ #include <basegfx/polygon/b2dpolypolygon.hxx>
+ #include <basegfx/range/b2drectangle.hxx>
+--- a/engine/include/vcl/roadmapwizardmachine.hxx
++++ b/engine/include/vcl/roadmapwizardmachine.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_VCL_ROADMAPWIZARD_HXX
+ #define INCLUDED_VCL_ROADMAPWIZARD_HXX
+ 
++#include <vector>
+ #include <memory>
+ #include <vcl/dllapi.h>
+ #include <vcl/wizardmachine.hxx>
+--- a/engine/include/vcl/wizardmachine.hxx
++++ b/engine/include/vcl/wizardmachine.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include <vcl/dllapi.h>
+ #include <vcl/builderpage.hxx>
+--- a/engine/include/vcl/metaact.hxx
++++ b/engine/include/vcl/metaact.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_VCL_METAACT_HXX
+ #define INCLUDED_VCL_METAACT_HXX
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <rtl/ref.hxx>
+--- a/engine/include/vcl/VectorGraphicSearch.hxx
++++ b/engine/include/vcl/VectorGraphicSearch.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/graph.hxx>
+ #include <vcl/vectorgraphicdata.hxx>
+ #include <vcl/dllapi.h>
+--- a/engine/include/vcl/graphicfilter.hxx
++++ b/engine/include/vcl/graphicfilter.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_VCL_GRAPHICFILTER_HXX
+ #define INCLUDED_VCL_GRAPHICFILTER_HXX
+ 
++#include <vector>
+ #include <tools/gen.hxx>
+ #include <vcl/dllapi.h>
+ #include <vcl/graph.hxx>
+--- a/engine/include/vcl/tabctrl.hxx
++++ b/engine/include/vcl/tabctrl.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_VCL_TABCTRL_HXX
+ #define INCLUDED_VCL_TABCTRL_HXX
+ 
++#include <vector>
+ #include <config_options.h>
+ #include <vcl/dllapi.h>
+ #include <vcl/ctrl.hxx>
+--- a/engine/include/vcl/layout.hxx
++++ b/engine/include/vcl/layout.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <config_options.h>
+ #include <vcl/dllapi.h>
+ #include <vcl/ctrl.hxx>
+--- a/engine/include/vcl/uitest/uiobject.hxx
++++ b/engine/include/vcl/uitest/uiobject.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <rtl/ustring.hxx>
+ #include <map>
+ #include <memory>
+--- a/engine/include/vcl/animate/Animation.hxx
++++ b/engine/include/vcl/animate/Animation.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_VCL_ANIMATE_ANIMATION_HXX
+ #define INCLUDED_VCL_ANIMATE_ANIMATION_HXX
+ 
++#include <vector>
+ #include <tools/solar.h>
+ #include <vcl/dllapi.h>
+ #include <vcl/timer.hxx>
+--- a/engine/include/vcl/font/EOTConverter.hxx
++++ b/engine/include/vcl/font/EOTConverter.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/dllapi.h>
+ #include <vcl/font/FontDataContainer.hxx>
+ 
+--- a/engine/include/vcl/pdf/PDFAnnotationMarker.hxx
++++ b/engine/include/vcl/pdf/PDFAnnotationMarker.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/dllapi.h>
+ #include <tools/color.hxx>
+ #include <basegfx/polygon/b2dpolygon.hxx>
+--- a/engine/include/vcl/toolkit/lstbox.hxx
++++ b/engine/include/vcl/toolkit/lstbox.hxx
+@@ -23,6 +23,7 @@
+ #error "don't use this in new code"
+ #endif
+ 
++#include <vector>
+ #include <config_options.h>
+ #include <sal/types.h>
+ #include <o3tl/typed_flags_set.hxx>
+--- a/engine/include/vcl/filter/PDFiumLibrary.hxx
++++ b/engine/include/vcl/filter/PDFiumLibrary.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include <stdint.h>
+ 
+--- a/engine/include/unotools/localedatawrapper.hxx
++++ b/engine/include/unotools/localedatawrapper.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_UNOTOOLS_LOCALEDATAWRAPPER_HXX
+ #define INCLUDED_UNOTOOLS_LOCALEDATAWRAPPER_HXX
+ 
++#include <vector>
+ #include <cpo/uno/Reference.hxx>
+ #include <cpo/uno/Sequence.hxx>
+ #include <com/sun/star/i18n/LocaleItem.hpp>
+--- a/engine/include/comphelper/propshlp.hxx
++++ b/engine/include/comphelper/propshlp.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <config_options.h>
+ #include <comphelper/multiinterfacecontainer4.hxx>
+ 
+--- a/engine/include/docmodel/styles/ChartColorStyle.hxx
++++ b/engine/include/docmodel/styles/ChartColorStyle.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <cpo/uno/Reference.hxx>
+ 
+ #include <docmodel/color/ComplexColor.hxx>
+--- a/engine/include/docmodel/theme/FormatScheme.hxx
++++ b/engine/include/docmodel/theme/FormatScheme.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <docmodel/dllapi.h>
+ #include <docmodel/color/ComplexColor.hxx>
+ #include <docmodel/effect/BlurEffect.hxx>
+--- a/engine/connectivity/workben/skeleton/SResultSet.hxx
++++ b/engine/connectivity/workben/skeleton/SResultSet.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/sdbc/XResultSet.hpp>
+ #include <com/sun/star/sdbc/XRow.hpp>
+ #include <com/sun/star/sdbc/XResultSetMetaDataSupplier.hpp>
+--- a/engine/connectivity/source/drivers/macab/MacabColumns.hxx
++++ b/engine/connectivity/source/drivers/macab/MacabColumns.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "MacabTable.hxx"
+ #include <connectivity/sdbcx/VCollection.hxx>
+ 
+--- a/engine/connectivity/source/drivers/macab/MacabDriver.hxx
++++ b/engine/connectivity/source/drivers/macab/MacabDriver.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/sdbc/XDriver.hpp>
+ #include <com/sun/star/lang/XServiceInfo.hpp>
+ #include <com/sun/star/frame/XTerminateListener.hpp>
+--- a/engine/connectivity/source/drivers/macab/MacabTables.hxx
++++ b/engine/connectivity/source/drivers/macab/MacabTables.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <connectivity/sdbcx/VCollection.hxx>
+ #include <com/sun/star/sdbc/XDatabaseMetaData.hpp>
+ 
+--- a/engine/connectivity/source/drivers/macab/MacabResultSetMetaData.hxx
++++ b/engine/connectivity/source/drivers/macab/MacabResultSetMetaData.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "MacabConnection.hxx"
+ #include <connectivity/CommonTools.hxx>
+ #include <com/sun/star/sdbc/XResultSetMetaData.hpp>
+--- a/engine/connectivity/source/drivers/evoab2/NColumns.hxx
++++ b/engine/connectivity/source/drivers/evoab2/NColumns.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "NTable.hxx"
+ #include <connectivity/sdbcx/VCollection.hxx>
+ 
+--- a/engine/connectivity/source/drivers/evoab2/NResultSetMetaData.hxx
++++ b/engine/connectivity/source/drivers/evoab2/NResultSetMetaData.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/sdbc/XResultSetMetaData.hpp>
+ #include <cppuhelper/implbase.hxx>
+ #include "NConnection.hxx"
+--- a/engine/connectivity/source/drivers/evoab2/NDriver.hxx
++++ b/engine/connectivity/source/drivers/evoab2/NDriver.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <string_view>
+--- a/engine/connectivity/source/drivers/evoab2/NTables.hxx
++++ b/engine/connectivity/source/drivers/evoab2/NTables.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <connectivity/sdbcx/VCollection.hxx>
+ #include <com/sun/star/sdbc/XDatabaseMetaData.hpp>
+ #include <utility>
+--- a/engine/connectivity/source/inc/TSortIndex.hxx
++++ b/engine/connectivity/source/inc/TSortIndex.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <connectivity/dbtoolsdllapi.hxx>
+ #include "TKeyValue.hxx"
+ 
+--- a/engine/connectivity/source/inc/TKeyValue.hxx
++++ b/engine/connectivity/source/inc/TKeyValue.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <connectivity/FValue.hxx>
+ #include <connectivity/dbtoolsdllapi.hxx>
+ #include <osl/diagnose.h>
+--- a/engine/connectivity/source/inc/component/CColumns.hxx
++++ b/engine/connectivity/source/inc/component/CColumns.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <file/FColumns.hxx>
+ 
+ namespace connectivity::component
+--- a/engine/connectivity/source/inc/writer/WTables.hxx
++++ b/engine/connectivity/source/inc/writer/WTables.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <file/FTables.hxx>
+ 
+ namespace connectivity::writer
+--- a/engine/connectivity/source/inc/dbase/DIndex.hxx
++++ b/engine/connectivity/source/inc/dbase/DIndex.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sdbcx/VIndex.hxx>
+ #include <dbase/DTable.hxx>
+ #include <dbase/dindexnode.hxx>
+--- a/engine/connectivity/source/inc/dbase/DTable.hxx
++++ b/engine/connectivity/source/inc/dbase/DTable.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <file/FTable.hxx>
+ #include <connectivity/CommonTools.hxx>
+ #include <tools/urlobj.hxx>
+--- a/engine/connectivity/source/inc/dbase/DIndexColumns.hxx
++++ b/engine/connectivity/source/inc/dbase/DIndexColumns.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <connectivity/sdbcx/VCollection.hxx>
+ #include <dbase/DIndex.hxx>
+ #include <dbase/DTable.hxx>
+--- a/engine/connectivity/source/inc/dbase/DColumns.hxx
++++ b/engine/connectivity/source/inc/dbase/DColumns.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <file/FColumns.hxx>
+ 
+ namespace connectivity::dbase
+--- a/engine/connectivity/source/inc/dbase/DIndexes.hxx
++++ b/engine/connectivity/source/inc/dbase/DIndexes.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <connectivity/sdbcx/VCollection.hxx>
+ #include <dbase/DTable.hxx>
+ 
+--- a/engine/connectivity/source/inc/dbase/DTables.hxx
++++ b/engine/connectivity/source/inc/dbase/DTables.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <file/FTables.hxx>
+ 
+ namespace connectivity::dbase
+--- a/engine/connectivity/source/inc/file/FColumns.hxx
++++ b/engine/connectivity/source/inc/file/FColumns.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <connectivity/sdbcx/VCollection.hxx>
+ #include <com/sun/star/sdbc/XDatabaseMetaData.hpp>
+ #include <file/FTable.hxx>
+--- a/engine/connectivity/source/inc/file/FNumericFunctions.hxx
++++ b/engine/connectivity/source/inc/file/FNumericFunctions.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <file/fcode.hxx>
+ 
+ namespace connectivity::file
+--- a/engine/connectivity/source/inc/file/FStatement.hxx
++++ b/engine/connectivity/source/inc/file/FStatement.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/sdbc/XStatement.hpp>
+ #include <com/sun/star/sdbc/XWarningsSupplier.hpp>
+ #include <com/sun/star/sdbc/XCloseable.hpp>
+--- a/engine/connectivity/source/inc/file/FResultSet.hxx
++++ b/engine/connectivity/source/inc/file/FResultSet.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/sdbc/XResultSet.hpp>
+ #include <com/sun/star/sdbc/XRow.hpp>
+ #include <com/sun/star/sdbc/XResultSetMetaDataSupplier.hpp>
+--- a/engine/connectivity/source/inc/file/fcomp.hxx
++++ b/engine/connectivity/source/inc/file/fcomp.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <file/fcode.hxx>
+ #include <utility>
+ 
+--- a/engine/connectivity/source/inc/file/FDateFunctions.hxx
++++ b/engine/connectivity/source/inc/file/FDateFunctions.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <file/fcode.hxx>
+ 
+ namespace connectivity::file
+--- a/engine/connectivity/source/inc/file/fanalyzer.hxx
++++ b/engine/connectivity/source/inc/file/fanalyzer.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <file/fcomp.hxx>
+ 
+ namespace connectivity::file
+--- a/engine/connectivity/source/inc/file/FTables.hxx
++++ b/engine/connectivity/source/inc/file/FTables.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <file/filedllapi.hxx>
+ #include <connectivity/sdbcx/VCollection.hxx>
+ #include <com/sun/star/sdbc/XDatabaseMetaData.hpp>
+--- a/engine/connectivity/source/inc/file/FPreparedStatement.hxx
++++ b/engine/connectivity/source/inc/file/FPreparedStatement.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <file/filedllapi.hxx>
+ #include <file/FStatement.hxx>
+ #include <com/sun/star/sdbc/XPreparedStatement.hpp>
+--- a/engine/connectivity/source/inc/file/FStringFunctions.hxx
++++ b/engine/connectivity/source/inc/file/FStringFunctions.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <file/fcode.hxx>
+ 
+ namespace connectivity::file
+--- a/engine/connectivity/source/inc/file/FDriver.hxx
++++ b/engine/connectivity/source/inc/file/FDriver.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/sdbc/XDriver.hpp>
+ #include <com/sun/star/lang/XServiceInfo.hpp>
+ #include <com/sun/star/sdbcx/XDataDefinitionSupplier.hpp>
+--- a/engine/connectivity/source/inc/file/fcode.hxx
++++ b/engine/connectivity/source/inc/file/fcode.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <config_options.h>
+ #include <connectivity/sqliterator.hxx>
+ #include <com/sun/star/sdbc/DataType.hpp>
+--- a/engine/connectivity/source/inc/flat/ETables.hxx
++++ b/engine/connectivity/source/inc/flat/ETables.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <file/FTables.hxx>
+ 
+ namespace connectivity::flat
+--- a/engine/connectivity/source/inc/flat/EColumns.hxx
++++ b/engine/connectivity/source/inc/flat/EColumns.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <file/FColumns.hxx>
+ 
+ namespace connectivity::flat
+--- a/engine/connectivity/source/inc/flat/ETable.hxx
++++ b/engine/connectivity/source/inc/flat/ETable.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <file/FTable.hxx>
+ #include <flat/EConnection.hxx>
+ #include <connectivity/CommonTools.hxx>
+--- a/engine/connectivity/source/inc/ado/AResultSet.hxx
++++ b/engine/connectivity/source/inc/ado/AResultSet.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/sdbc/XResultSet.hpp>
+ #include <com/sun/star/sdbc/XRow.hpp>
+ #include <com/sun/star/sdbc/XResultSetMetaDataSupplier.hpp>
+--- a/engine/connectivity/source/inc/ado/ADatabaseMetaDataResultSet.hxx
++++ b/engine/connectivity/source/inc/ado/ADatabaseMetaDataResultSet.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/sdbc/XResultSet.hpp>
+ #include <com/sun/star/sdbc/XRow.hpp>
+ #include <com/sun/star/sdbc/XResultSetMetaDataSupplier.hpp>
+--- a/engine/connectivity/source/inc/ado/AColumns.hxx
++++ b/engine/connectivity/source/inc/ado/AColumns.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <connectivity/sdbcx/VCollection.hxx>
+ #include <com/sun/star/sdbc/XDatabaseMetaData.hpp>
+ #include <connectivity/sdbcx/IRefreshable.hxx>
+--- a/engine/connectivity/source/inc/ado/AViews.hxx
++++ b/engine/connectivity/source/inc/ado/AViews.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <connectivity/sdbcx/VCollection.hxx>
+ #include <ado/Awrapadox.hxx>
+ #include <ado/ACatalog.hxx>
+--- a/engine/connectivity/source/inc/ado/ADriver.hxx
++++ b/engine/connectivity/source/inc/ado/ADriver.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/sdbc/XDriver.hpp>
+ #include <com/sun/star/sdbcx/XDataDefinitionSupplier.hpp>
+ #include <com/sun/star/lang/XServiceInfo.hpp>
+--- a/engine/connectivity/source/inc/ado/AUsers.hxx
++++ b/engine/connectivity/source/inc/ado/AUsers.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <connectivity/sdbcx/VCollection.hxx>
+ #include <ado/Awrapadox.hxx>
+ #include <ado/ACatalog.hxx>
+--- a/engine/connectivity/source/inc/ado/AGroups.hxx
++++ b/engine/connectivity/source/inc/ado/AGroups.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <connectivity/sdbcx/VCollection.hxx>
+ #include <ado/Awrapadox.hxx>
+ #include <ado/ACatalog.hxx>
+--- a/engine/connectivity/source/inc/ado/ATables.hxx
++++ b/engine/connectivity/source/inc/ado/ATables.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <connectivity/sdbcx/VCollection.hxx>
+ #include <ado/Awrapadox.hxx>
+ #include <ado/ACatalog.hxx>
+--- a/engine/connectivity/source/inc/ado/AIndexes.hxx
++++ b/engine/connectivity/source/inc/ado/AIndexes.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <connectivity/sdbcx/VCollection.hxx>
+ #include <com/sun/star/sdbc/XDatabaseMetaData.hpp>
+ #include <ado/Awrapadox.hxx>
+--- a/engine/connectivity/source/inc/ado/AKeys.hxx
++++ b/engine/connectivity/source/inc/ado/AKeys.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <connectivity/sdbcx/VCollection.hxx>
+ #include <ado/Awrapadox.hxx>
+ 
+--- a/engine/connectivity/source/inc/odbc/ODriver.hxx
++++ b/engine/connectivity/source/inc/odbc/ODriver.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/sdbc/XDriver.hpp>
+ #include <com/sun/star/lang/XServiceInfo.hpp>
+ #include <cpo/uno/XComponentContext.hpp>
+--- a/engine/connectivity/source/inc/odbc/OResultSet.hxx
++++ b/engine/connectivity/source/inc/odbc/OResultSet.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/sdbc/FetchDirection.hpp>
+ #include <com/sun/star/sdbc/XResultSet.hpp>
+ #include <com/sun/star/sdbc/XRow.hpp>
+--- a/engine/connectivity/source/inc/odbc/OConnection.hxx
++++ b/engine/connectivity/source/inc/odbc/OConnection.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/sdbc/SQLWarning.hpp>
+ #include <com/sun/star/beans/PropertyValue.hpp>
+ #include <connectivity/odbc.hxx>
+--- a/engine/connectivity/source/inc/odbc/ODatabaseMetaDataResultSet.hxx
++++ b/engine/connectivity/source/inc/odbc/ODatabaseMetaDataResultSet.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/sdbc/ResultSetType.hpp>
+ #include <com/sun/star/sdbc/FetchDirection.hpp>
+ #include <com/sun/star/sdbc/ResultSetConcurrency.hpp>
+--- a/engine/connectivity/source/inc/calc/CTables.hxx
++++ b/engine/connectivity/source/inc/calc/CTables.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <file/FTables.hxx>
+ 
+ namespace connectivity::calc
+--- a/engine/connectivity/source/inc/calc/CTable.hxx
++++ b/engine/connectivity/source/inc/calc/CTable.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <component/CTable.hxx>
+ #include <tools/date.hxx>
+ 
+--- a/engine/connectivity/inc/TIndexColumns.hxx
++++ b/engine/connectivity/inc/TIndexColumns.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <connectivity/sdbcx/VCollection.hxx>
+ 
+ namespace connectivity
+--- a/engine/connectivity/inc/TKeyColumns.hxx
++++ b/engine/connectivity/inc/TKeyColumns.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <connectivity/sdbcx/VCollection.hxx>
+ 
+ namespace connectivity
+--- a/engine/connectivity/inc/sdbcx/VKey.hxx
++++ b/engine/connectivity/inc/sdbcx/VKey.hxx
+@@ -20,6 +20,7 @@
+ #pragma once
+ 
+ 
++#include <vector>
+ #include <comphelper/IdPropArrayHelper.hxx>
+ #include <connectivity/CommonTools.hxx>
+ #include <sdbcx/VTypeDef.hxx>
+--- a/engine/connectivity/inc/sdbcx/VCatalog.hxx
++++ b/engine/connectivity/inc/sdbcx/VCatalog.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/sdbcx/XTablesSupplier.hpp>
+ #include <com/sun/star/sdbcx/XViewsSupplier.hpp>
+ #include <cppuhelper/compbase.hxx>
+--- a/engine/svl/source/config/itemholder2.hxx
++++ b/engine/svl/source/config/itemholder2.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SVTOOLS_ITEMHOLDER2_HXX_
+ #define INCLUDED_SVTOOLS_ITEMHOLDER2_HXX_
+ 
++#include <vector>
+ #include <unotools/itemholderbase.hxx>
+ #include <cppuhelper/implbase.hxx>
+ #include <com/sun/star/lang/XEventListener.hpp>
+--- a/engine/svl/source/numbers/zforscan.hxx
++++ b/engine/svl/source/numbers/zforscan.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SVL_SOURCE_NUMBERS_ZFORSCAN_HXX
+ #define INCLUDED_SVL_SOURCE_NUMBERS_ZFORSCAN_HXX
+ 
++#include <vector>
+ #include <i18nlangtag/lang.h>
+ #include <rtl/ustring.hxx>
+ #include <svl/nfkeytab.hxx>
+--- a/engine/unoxml/inc/node.hxx
++++ b/engine/unoxml/inc/node.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <libxml/tree.h>
+ 
+ #include <sal/types.h>
+--- a/engine/forms/source/component/Button.hxx
++++ b/engine/forms/source/component/Button.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "clickableimage.hxx"
+ #include <togglestate.hxx>
+ #include <formnavigation.hxx>
+--- a/engine/forms/source/component/entrylisthelper.hxx
++++ b/engine/forms/source/component/entrylisthelper.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/form/binding/XListEntrySink.hpp>
+ #include <com/sun/star/util/XRefreshable.hpp>
+ #include <com/sun/star/form/binding/XListEntryListener.hpp>
+--- a/engine/forms/source/xforms/propertysetbase.hxx
++++ b/engine/forms/source/xforms/propertysetbase.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <comphelper/propstate.hxx>
+ #include <rtl/ref.hxx>
+ #include <salhelper/simplereferenceobject.hxx>
+--- a/engine/forms/source/xforms/namedcollection.hxx
++++ b/engine/forms/source/xforms/namedcollection.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "collection.hxx"
+ #include <cppuhelper/implbase.hxx>
+ #include <comphelper/sequence.hxx>
+--- a/engine/forms/source/solar/component/navbarcontrol.hxx
++++ b/engine/forms/source/solar/component/navbarcontrol.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <formnavigation.hxx>
+ 
+ #include <com/sun/star/frame/XDispatchProviderInterception.hpp>
+--- a/engine/forms/source/solar/inc/navtoolbar.hxx
++++ b/engine/forms/source/solar/inc/navtoolbar.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <svtools/recorditemwindow.hxx>
+ #include <memory>
+ 
+--- a/engine/forms/source/inc/InterfaceContainer.hxx
++++ b/engine/forms/source/inc/InterfaceContainer.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <comphelper/uno3.hxx>
+ #include <com/sun/star/container/XNameContainer.hpp>
+ #include <com/sun/star/lang/EventObject.hpp>
+--- a/engine/forms/source/inc/FormComponent.hxx
++++ b/engine/forms/source/inc/FormComponent.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "cloneable.hxx"
+ #include "propertybaghelper.hxx"
+ #include "resettable.hxx"
+--- a/engine/forms/source/inc/commandimageprovider.hxx
++++ b/engine/forms/source/inc/commandimageprovider.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/frame/XModel.hpp>
+ #include <cpo/uno/XComponentContext.hpp>
+ #include <com/sun/star/ui/XImageManager.hpp>
+--- a/engine/ucb/source/ucp/tdoc/tdoc_content.hxx
++++ b/engine/ucb/source/ucp/tdoc/tdoc_content.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <string_view>
+--- a/engine/ucb/source/ucp/webdav-curl/webdavdatasupplier.hxx
++++ b/engine/ucb/source/ucp/webdav-curl/webdavdatasupplier.hxx
+@@ -20,6 +20,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include "ContentProperties.hxx"
+--- a/engine/ucb/source/ucp/webdav-curl/DAVSession.hxx
++++ b/engine/ucb/source/ucp/webdav-curl/DAVSession.hxx
+@@ -20,6 +20,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include <rtl/ustring.hxx>
+ #include <com/sun/star/io/XInputStream.hpp>
+--- a/engine/ucb/source/ucp/webdav-curl/webdavcontent.hxx
++++ b/engine/ucb/source/ucp/webdav-curl/webdavcontent.hxx
+@@ -20,6 +20,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include <list>
+ #include <rtl/ref.hxx>
+--- a/engine/ucb/source/ucp/webdav-curl/CurlSession.hxx
++++ b/engine/ucb/source/ucp/webdav-curl/CurlSession.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "DAVSession.hxx"
+ #include "CurlUri.hxx"
+ 
+--- a/engine/linguistic/source/dicimp.hxx
++++ b/engine/linguistic/source/dicimp.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/linguistic2/XDictionary.hpp>
+ #include <com/sun/star/frame/XStorable.hpp>
+ 
+--- a/engine/linguistic/source/spelldsp.hxx
++++ b/engine/linguistic/source/spelldsp.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "defs.hxx"
+ #include <linguistic/misc.hxx>
+ #include <iprcache.hxx>
+--- a/engine/sax/source/tools/fastserializer.hxx
++++ b/engine/sax/source/tools/fastserializer.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/xml/sax/XFastTokenHandler.hpp>
+ #include <com/sun/star/io/XOutputStream.hpp>
+ 
+--- a/engine/starmath/inc/parse5.hxx
++++ b/engine/starmath/inc/parse5.hxx
+@@ -23,6 +23,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "parsebase.hxx"
+ #include <unotools/charclass.hxx>
+ 
+--- a/engine/starmath/inc/cfgitem.hxx
++++ b/engine/starmath/inc/cfgitem.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "utility.hxx"
+ 
+ #include <string_view>
+--- a/engine/starmath/inc/node.hxx
++++ b/engine/starmath/inc/node.hxx
+@@ -61,6 +61,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "types.hxx"
+ #include "token.hxx"
+ #include "rect.hxx"
+--- a/engine/starmath/inc/caret.hxx
++++ b/engine/starmath/inc/caret.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ #include "node.hxx"
+ 
+--- a/engine/starmath/inc/mathml/element.hxx
++++ b/engine/starmath/inc/mathml/element.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "attribute.hxx"
+ #include <rect.hxx>
+ 
+--- a/engine/basctl/source/basicide/textwindowaccessibility.hxx
++++ b/engine/basctl/source/basicide/textwindowaccessibility.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <svl/lstner.hxx>
+ #include <vcl/accessibility/vclxaccessiblecomponent.hxx>
+ #include <vcl/textdata.hxx>
+--- a/engine/basctl/source/basicide/basicrenderable.hxx
++++ b/engine/basctl/source/basicide/basicrenderable.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/view/XRenderable.hpp>
+ #include <cppuhelper/compbase.hxx>
+ 
+--- a/engine/basctl/source/basicide/baside2.hxx
++++ b/engine/basctl/source/basicide/baside2.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include <mutex>
+ #include <layout.hxx>
+--- a/engine/basctl/source/inc/dlgedobj.hxx
++++ b/engine/basctl/source/inc/dlgedobj.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/frame/XModel.hpp>
+ #include <com/sun/star/beans/PropertyChangeEvent.hpp>
+ #include <svx/svdouno.hxx>
+--- a/engine/basctl/source/inc/accessibledialogwindow.hxx
++++ b/engine/basctl/source/inc/accessibledialogwindow.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/accessibility/XAccessibleSelection.hpp>
+ #include <com/sun/star/lang/XServiceInfo.hpp>
+ #include <comphelper/OAccessible.hxx>
+--- a/engine/extensions/source/abpilot/typeselectionpage.hxx
++++ b/engine/extensions/source/abpilot/typeselectionpage.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "abspage.hxx"
+ #include "addresssettings.hxx"
+ #include <vcl/weld.hxx>
+--- a/engine/extensions/source/dbpilots/groupboxwiz.hxx
++++ b/engine/extensions/source/dbpilots/groupboxwiz.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "controlwizard.hxx"
+ #include "commonpagesdbp.hxx"
+ 
+--- a/engine/extensions/source/bibliography/general.hxx
++++ b/engine/extensions/source/bibliography/general.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <vcl/InterimItemWindow.hxx>
+--- a/engine/extensions/source/propctrlr/xsdvalidationhelper.hxx
++++ b/engine/extensions/source/propctrlr/xsdvalidationhelper.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "eformshelper.hxx"
+ #include "xsddatatypes.hxx"
+ 
+--- a/engine/extensions/source/propctrlr/fontdialog.hxx
++++ b/engine/extensions/source/propctrlr/fontdialog.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sfx2/tabdlg.hxx>
+ #include <com/sun/star/beans/XPropertySet.hpp>
+ #include <com/sun/star/beans/NamedValue.hpp>
+--- a/engine/extensions/source/propctrlr/formcomponenthandler.hxx
++++ b/engine/extensions/source/propctrlr/formcomponenthandler.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "propertyhandler.hxx"
+ #include <comphelper/uno3.hxx>
+ #include <comphelper/proparrhlp.hxx>
+--- a/engine/extensions/source/propctrlr/formmetadata.hxx
++++ b/engine/extensions/source/propctrlr/formmetadata.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "propertyinfo.hxx"
+ #include "enumrepresentation.hxx"
+ 
+--- a/engine/extensions/source/propctrlr/selectlabeldialog.hxx
++++ b/engine/extensions/source/propctrlr/selectlabeldialog.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/weld.hxx>
+ #include <com/sun/star/beans/XPropertySet.hpp>
+ 
+--- a/engine/extensions/source/propctrlr/eventhandler.hxx
++++ b/engine/extensions/source/propctrlr/eventhandler.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "pcrcommon.hxx"
+ 
+ #include <com/sun/star/script/ScriptEventDescriptor.hpp>
+--- a/engine/extensions/source/propctrlr/listselectiondlg.hxx
++++ b/engine/extensions/source/propctrlr/listselectiondlg.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/weld.hxx>
+ 
+ #include <com/sun/star/beans/XPropertySet.hpp>
+--- a/engine/extensions/source/propctrlr/xsdvalidationpropertyhandler.hxx
++++ b/engine/extensions/source/propctrlr/xsdvalidationpropertyhandler.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "propertyhandler.hxx"
+ 
+ #include <memory>
+--- a/engine/extensions/source/propctrlr/formlinkdialog.hxx
++++ b/engine/extensions/source/propctrlr/formlinkdialog.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/weld.hxx>
+ 
+ #include <com/sun/star/sdbc/XConnection.hpp>
+--- a/engine/extensions/source/ole/unoobjw.hxx
++++ b/engine/extensions/source/ole/unoobjw.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <cpo/bridge/XBridgeSupplier2.hpp>
+ #include <com/sun/star/beans/XExactName.hpp>
+ #include <com/sun/star/lang/XInitialization.hpp>
+--- a/engine/xmloff/source/style/PageMasterExportPropMapper.hxx
++++ b/engine/xmloff/source/style/PageMasterExportPropMapper.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <xmloff/xmlexppr.hxx>
+ #include <XMLBackgroundImageExport.hxx>
+ #include <XMLTextColumnsExport.hxx>
+--- a/engine/xmloff/source/style/StylePropertiesContext.hxx
++++ b/engine/xmloff/source/style/StylePropertiesContext.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <xmloff/xmlprcon.hxx>
+ 
+ class StylePropertiesContext : public SvXMLPropertySetContext
+--- a/engine/xmloff/source/style/PagePropertySetContext.hxx
++++ b/engine/xmloff/source/style/PagePropertySetContext.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <xmloff/xmlprcon.hxx>
+ 
+ enum PageContextType
+--- a/engine/xmloff/source/style/XMLFontStylesContext_impl.hxx
++++ b/engine/xmloff/source/style/XMLFontStylesContext_impl.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <xmloff/xmlstyle.hxx>
+ #include <xmloff/XMLFontStylesContext.hxx>
+ 
+--- a/engine/xmloff/source/style/PageMasterImportPropMapper.hxx
++++ b/engine/xmloff/source/style/PageMasterImportPropMapper.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <xmloff/xmlimppr.hxx>
+ 
+ class SvXMLImport;
+--- a/engine/xmloff/source/style/PageHeaderFooterContext.hxx
++++ b/engine/xmloff/source/style/PageHeaderFooterContext.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <xmloff/xmlimp.hxx>
+ #include <xmloff/maptype.hxx>
+ 
+--- a/engine/xmloff/source/forms/propertyimport.hxx
++++ b/engine/xmloff/source/forms/propertyimport.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <o3tl/sorted_vector.hxx>
+--- a/engine/xmloff/source/forms/controlpropertymap.hxx
++++ b/engine/xmloff/source/forms/controlpropertymap.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <xmloff/xmlprmap.hxx>
+ #include <xmloff/xmlexppr.hxx>
+ 
+--- a/engine/xmloff/source/forms/layerimport.hxx
++++ b/engine/xmloff/source/forms/layerimport.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <map>
+--- a/engine/xmloff/source/draw/sdpropls.hxx
++++ b/engine/xmloff/source/draw/sdpropls.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/frame/XModel.hpp>
+ #include <com/sun/star/drawing/ConnectorType.hpp>
+ #include <com/sun/star/drawing/CircleKind.hpp>
+--- a/engine/xmloff/source/text/XMLTextPropertySetContext.hxx
++++ b/engine/xmloff/source/text/XMLTextPropertySetContext.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <xmloff/xmlprcon.hxx>
+ 
+ 
+--- a/engine/xmloff/source/text/txtexppr.hxx
++++ b/engine/xmloff/source/text/txtexppr.hxx
+@@ -19,6 +19,7 @@
+ #pragma once
+ 
+ 
++#include <vector>
+ #include <xmloff/xmlexppr.hxx>
+ #include "txtdrope.hxx"
+ #include <xmltabe.hxx>
+--- a/engine/xmloff/source/text/txtdropi.hxx
++++ b/engine/xmloff/source/text/txtdropi.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <xmloff/XMLElementPropertyContext.hxx>
+ 
+ class XMLTextDropCapImportContext : public XMLElementPropertyContext
+--- a/engine/xmloff/source/chart/SchXMLAxisContext.hxx
++++ b/engine/xmloff/source/chart/SchXMLAxisContext.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <xmloff/SchXMLImportHelper.hxx>
+ #include <xmloff/xmlictxt.hxx>
+ 
+--- a/engine/xmloff/source/chart/SchXMLPlotAreaContext.hxx
++++ b/engine/xmloff/source/chart/SchXMLPlotAreaContext.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include "SchXMLChartContext.hxx"
+ #include <rtl/ustrbuf.hxx>
+ #include <xmloff/xmlictxt.hxx>
+--- a/engine/xmloff/source/chart/XMLSymbolImageContext.hxx
++++ b/engine/xmloff/source/chart/XMLSymbolImageContext.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <xmloff/XMLElementPropertyContext.hxx>
+ 
+ namespace com::sun::star {
+--- a/engine/xmloff/source/chart/XMLChartPropertyContext.hxx
++++ b/engine/xmloff/source/chart/XMLChartPropertyContext.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <xmloff/xmlprcon.hxx>
+ 
+ class XMLChartPropertyContext : public SvXMLPropertySetContext
+--- a/engine/xmloff/source/chart/XMLLabelSeparatorContext.hxx
++++ b/engine/xmloff/source/chart/XMLLabelSeparatorContext.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <xmloff/XMLElementPropertyContext.hxx>
+ 
+ class XMLLabelSeparatorContext : public XMLElementPropertyContext
+--- a/engine/xmloff/source/chart/SchXMLTools.hxx
++++ b/engine/xmloff/source/chart/SchXMLTools.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <rtl/ustring.hxx>
+ #include <xmloff/xmltoken.hxx>
+ #include "transporttypes.hxx"
+--- a/engine/xmloff/source/chart/SchXMLRegressionCurveObjectContext.hxx
++++ b/engine/xmloff/source/chart/SchXMLRegressionCurveObjectContext.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/awt/Size.hpp>
+ #include <xmloff/xmlictxt.hxx>
+ #include <xmloff/SchXMLImportHelper.hxx>
+--- a/engine/xmloff/inc/xmltabi.hxx
++++ b/engine/xmloff/inc/xmltabi.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ 
+ #include <xmloff/XMLElementPropertyContext.hxx>
+--- a/engine/xmloff/inc/GradientStyle.hxx
++++ b/engine/xmloff/inc/GradientStyle.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_XMLOFF_GRADIENTSTYLE_HXX
+ #define INCLUDED_XMLOFF_GRADIENTSTYLE_HXX
+ 
++#include <vector>
+ #include <sal/config.h>
+ #include <xmloff/dllapi.h>
+ #include <rtl/ustring.hxx>
+--- a/engine/xmloff/inc/txtimppr.hxx
++++ b/engine/xmloff/inc/txtimppr.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_XMLOFF_TXTIMPPR_HXX
+ #define INCLUDED_XMLOFF_TXTIMPPR_HXX
+ 
++#include <vector>
+ #include <config_options.h>
+ #include <xmloff/dllapi.h>
+ #include <xmloff/xmlimppr.hxx>
+--- a/engine/xmloff/inc/XMLBackgroundImageContext.hxx
++++ b/engine/xmloff/inc/XMLBackgroundImageContext.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/style/GraphicLocation.hpp>
+ #include <xmloff/XMLElementPropertyContext.hxx>
+ 
+--- a/engine/xmloff/inc/XMLChartPropertySetMapper.hxx
++++ b/engine/xmloff/inc/XMLChartPropertySetMapper.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <xmloff/xmlprmap.hxx>
+ #include <xmloff/xmlexppr.hxx>
+ #include <xmloff/xmlimppr.hxx>
+--- a/engine/xmloff/inc/XMLShapePropertySetContext.hxx
++++ b/engine/xmloff/inc/XMLShapePropertySetContext.hxx
+@@ -19,6 +19,7 @@
+ #pragma once
+ 
+ 
++#include <vector>
+ #include <xmloff/xmlprcon.hxx>
+ class SvxXMLListStyleContext;
+ 
+--- a/engine/xmloff/inc/xmlmultiimagehelper.hxx
++++ b/engine/xmloff/inc/xmlmultiimagehelper.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <xmloff/xmlimp.hxx>
+ 
+ 
+--- a/engine/xmloff/inc/SchXMLAutoStylePoolP.hxx
++++ b/engine/xmloff/inc/SchXMLAutoStylePoolP.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <xmloff/xmlaustp.hxx>
+ 
+ class SchXMLExport;
+--- a/engine/xmloff/inc/XMLTextColumnsContext.hxx
++++ b/engine/xmloff/inc/XMLTextColumnsContext.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <xmloff/xmltkmap.hxx>
+ 
+ #include <memory>
+--- a/engine/editeng/inc/edtspell.hxx
++++ b/engine/editeng/inc/edtspell.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <editeng/splwrap.hxx>
+ #include <editeng/svxacorr.hxx>
+ #include <editeng/misspellrange.hxx>
+--- a/engine/editeng/inc/ParagraphPortion.hxx
++++ b/engine/editeng/inc/ParagraphPortion.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "ContentNode.hxx"
+ #include "EditLineList.hxx"
+ #include "TextPortionList.hxx"
+--- a/engine/fpicker/source/office/iodlg.hxx
++++ b/engine/fpicker/source/office/iodlg.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include <com/sun/star/beans/StringPair.hpp>
+ #include <cpo/uno/Any.hxx>
+--- a/engine/fpicker/source/office/fileview.hxx
++++ b/engine/fpicker/source/office/fileview.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include <cpo/uno/Sequence.h>
+ #include <utility>
+--- a/engine/fpicker/source/office/foldertree.hxx
++++ b/engine/fpicker/source/office/foldertree.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <cpo/uno/Sequence.hxx>
+ #include <vcl/weld.hxx>
+ 
+--- a/engine/fpicker/source/office/fpdialogbase.hxx
++++ b/engine/fpicker/source/office/fpdialogbase.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/weld.hxx>
+ #include <com/sun/star/beans/StringPair.hpp>
+ #include <cpo/uno/Any.hxx>
+--- a/engine/compilerplugins/clang/pluginhandler.hxx
++++ b/engine/compilerplugins/clang/pluginhandler.hxx
+@@ -11,6 +11,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <cstddef>
+ #include <functional>
+ #include <memory>
+--- a/engine/tools/inc/poly.h
++++ b/engine/tools/inc/poly.h
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <sal/types.h>
+ #include <memory>
+ #include <tools/poly.hxx>
+--- a/engine/configmgr/source/childaccess.hxx
++++ b/engine/configmgr/source/childaccess.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <memory>
+--- a/engine/configmgr/source/xcuparser.hxx
++++ b/engine/configmgr/source/xcuparser.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <stack>
+--- a/engine/configmgr/source/components.hxx
++++ b/engine/configmgr/source/components.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <string_view>
+--- a/engine/configmgr/source/partial.hxx
++++ b/engine/configmgr/source/partial.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <boost/unordered_map.hpp>
+--- a/engine/drawinglayer/inc/wmfemfhelper.hxx
++++ b/engine/drawinglayer/inc/wmfemfhelper.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ #include <drawinglayer/primitive2d/baseprimitive2d.hxx>
+ #include <vcl/font.hxx>
+--- a/engine/svgio/inc/svgdocumenthandler.hxx
++++ b/engine/svgio/inc/svgdocumenthandler.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/xml/sax/XDocumentHandler.hpp>
+ #include "svgdocument.hxx"
+ #include <cppuhelper/implbase.hxx>
+--- a/engine/svgio/inc/svgstyleattributes.hxx
++++ b/engine/svgio/inc/svgstyleattributes.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "svgpaint.hxx"
+ #include "svgnode.hxx"
+ #include "svgtools.hxx"
+--- a/engine/svgio/inc/svgtextposition.hxx
++++ b/engine/svgio/inc/svgtextposition.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ #include <rtl/ref.hxx>
+ 
+--- a/engine/lingucomponent/source/hyphenator/hyphen/hyphenimp.hxx
++++ b/engine/lingucomponent/source/hyphenator/hyphen/hyphenimp.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_LINGUCOMPONENT_SOURCE_HYPHENATOR_HYPHEN_HYPHENIMP_HXX
+ #define INCLUDED_LINGUCOMPONENT_SOURCE_HYPHENATOR_HYPHEN_HYPHENIMP_HXX
+ 
++#include <vector>
+ #include <comphelper/interfacecontainer3.hxx>
+ #include <cppuhelper/implbase.hxx>
+ #include <com/sun/star/lang/XComponent.hpp>
+--- a/engine/lingucomponent/source/spellcheck/languagetool/languagetoolimp.hxx
++++ b/engine/lingucomponent/source/spellcheck/languagetool/languagetoolimp.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <remotechecker.hxx>
+ 
+ // The LanguageTool HTTP API: a form-encoded POST to /check, answered with a
+--- a/engine/lingucomponent/source/spellcheck/duden/dudenimp.hxx
++++ b/engine/lingucomponent/source/spellcheck/duden/dudenimp.hxx
+@@ -8,6 +8,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <remotechecker.hxx>
+ 
+ // The Duden Korrekturserver REST API: a JSON POST to /check under the
+--- a/engine/lingucomponent/source/spellcheck/spell/sspellimp.hxx
++++ b/engine/lingucomponent/source/spellcheck/spell/sspellimp.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_LINGUCOMPONENT_SOURCE_SPELLCHECK_SPELL_SSPELLIMP_HXX
+ #define INCLUDED_LINGUCOMPONENT_SOURCE_SPELLCHECK_SPELL_SSPELLIMP_HXX
+ 
++#include <vector>
+ #include <comphelper/interfacecontainer3.hxx>
+ #include <cppuhelper/implbase.hxx>
+ #include <com/sun/star/lang/XComponent.hpp>
+--- a/engine/lingucomponent/source/spellcheck/grammalecte/grammalecteimp.hxx
++++ b/engine/lingucomponent/source/spellcheck/grammalecte/grammalecteimp.hxx
+@@ -8,6 +8,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <remotechecker.hxx>
+ 
+ // The Grammalecte server, a French grammar checker reached over HTTP: a
+--- a/engine/framework/qa/cppunit/Interceptor.hxx
++++ b/engine/framework/qa/cppunit/Interceptor.hxx
+@@ -8,6 +8,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/awt/XDataTransferProviderAccess.hpp>
+ #include <com/sun/star/beans/PropertyValue.hpp>
+ #include <com/sun/star/frame/XDispatch.hpp>
+--- a/engine/framework/source/inc/accelerators/presethandler.hxx
++++ b/engine/framework/source/inc/accelerators/presethandler.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <string_view>
+--- a/engine/framework/inc/addonsoptions.hxx
++++ b/engine/framework/inc/addonsoptions.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <config_options.h>
+ #include <sal/types.h>
+ #include <vcl/bitmap.hxx>
+--- a/engine/framework/inc/classes/protocolhandlercache.hxx
++++ b/engine/framework/inc/classes/protocolhandlercache.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <unordered_map>
+ #include <optional>
+ 
+--- a/engine/framework/inc/uielement/uielement.hxx
++++ b/engine/framework/inc/uielement/uielement.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/ui/XUIElement.hpp>
+ #include <com/sun/star/ui/DockingArea.hpp>
+ #include <com/sun/star/awt/Point.hpp>
+--- a/engine/framework/inc/uielement/statusbarmerger.hxx
++++ b/engine/framework/inc/uielement/statusbarmerger.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <string_view>
+--- a/engine/framework/inc/uielement/togglebuttontoolbarcontroller.hxx
++++ b/engine/framework/inc/uielement/togglebuttontoolbarcontroller.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/frame/ControlCommand.hpp>
+ 
+ #include <uielement/complextoolbarcontroller.hxx>
+--- a/engine/framework/inc/uielement/newmenucontroller.hxx
++++ b/engine/framework/inc/uielement/newmenucontroller.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/ui/XAcceleratorConfiguration.hpp>
+ 
+ #include <svtools/popupmenucontrollerbase.hxx>
+--- a/engine/framework/inc/uielement/toolbarmanager.hxx
++++ b/engine/framework/inc/uielement/toolbarmanager.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <uielement/commandinfo.hxx>
+ 
+ #include <com/sun/star/container/XIndexAccess.hpp>
+--- a/engine/framework/inc/uielement/toolbarmerger.hxx
++++ b/engine/framework/inc/uielement/toolbarmerger.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <string_view>
+--- a/engine/framework/inc/uielement/fontsizemenucontroller.hxx
++++ b/engine/framework/inc/uielement/fontsizemenucontroller.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/frame/XFrame.hpp>
+ #include <com/sun/star/frame/XDispatch.hpp>
+ #include <com/sun/star/frame/status/FontHeight.hpp>
+--- a/engine/oox/source/drawingml/diagram/layoutatomvisitors.hxx
++++ b/engine/oox/source/drawingml/diagram/layoutatomvisitors.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_OOX_SOURCE_DRAWINGML_DIAGRAM_LAYOUTATOMVISITORS_HXX
+ #define INCLUDED_OOX_SOURCE_DRAWINGML_DIAGRAM_LAYOUTATOMVISITORS_HXX
+ 
++#include <vector>
+ #include <oox/drawingml/drawingmltypes.hxx>
+ #include <utility>
+ #include "diagram.hxx"
+--- a/engine/oox/source/drawingml/diagram/diagramlayoutatoms.hxx
++++ b/engine/oox/source/drawingml/diagram/diagramlayoutatoms.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_OOX_SOURCE_DRAWINGML_DIAGRAM_DIAGRAMLAYOUTATOMS_HXX
+ #define INCLUDED_OOX_SOURCE_DRAWINGML_DIAGRAM_DIAGRAMLAYOUTATOMS_HXX
+ 
++#include <vector>
+ #include <limits>
+ #include <map>
+ #include <memory>
+--- a/engine/oox/source/ppt/commonbehaviorcontext.hxx
++++ b/engine/oox/source/ppt/commonbehaviorcontext.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_OOX_SOURCE_PPT_COMMONBEHAVIORCONTEXT_HXX
+ #define INCLUDED_OOX_SOURCE_PPT_COMMONBEHAVIORCONTEXT_HXX
+ 
++#include <vector>
+ #include <rtl/ustring.hxx>
+ #include <oox/core/contexthandler.hxx>
+ #include <oox/core/fragmenthandler2.hxx>
+--- a/engine/oox/inc/drawingml/textcharacterproperties.hxx
++++ b/engine/oox/inc/drawingml/textcharacterproperties.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_OOX_DRAWINGML_TEXTCHARACTERPROPERTIES_HXX
+ #define INCLUDED_OOX_DRAWINGML_TEXTCHARACTERPROPERTIES_HXX
+ 
++#include <vector>
+ #include <oox/helper/helper.hxx>
+ #include <oox/helper/propertymap.hxx>
+ #include <oox/drawingml/color.hxx>
+--- a/engine/oox/inc/drawingml/fontworkhelpers.hxx
++++ b/engine/oox/inc/drawingml/fontworkhelpers.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <array>
+ #include <optional>
+ #include <span>
+--- a/engine/oox/inc/drawingml/chart/colorsmodel.hxx
++++ b/engine/oox/inc/drawingml/chart/colorsmodel.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ #include <variant>
+ 
+--- a/engine/oox/inc/drawingml/chart/typegroupmodel.hxx
++++ b/engine/oox/inc/drawingml/chart/typegroupmodel.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_OOX_DRAWINGML_CHART_TYPEGROUPMODEL_HXX
+ #define INCLUDED_OOX_DRAWINGML_CHART_TYPEGROUPMODEL_HXX
+ 
++#include <vector>
+ #include <drawingml/chart/seriesmodel.hxx>
+ 
+ namespace oox::drawingml::chart {
+--- a/engine/oox/inc/drawingml/chart/seriesmodel.hxx
++++ b/engine/oox/inc/drawingml/chart/seriesmodel.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_OOX_DRAWINGML_CHART_SERIESMODEL_HXX
+ #define INCLUDED_OOX_DRAWINGML_CHART_SERIESMODEL_HXX
+ 
++#include <vector>
+ #include <variant>
+ 
+ #include <oox/drawingml/chart/datasourcemodel.hxx>
+--- a/engine/oox/inc/drawingml/chart/titleconverter.hxx
++++ b/engine/oox/inc/drawingml/chart/titleconverter.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_OOX_DRAWINGML_CHART_TITLECONVERTER_HXX
+ #define INCLUDED_OOX_DRAWINGML_CHART_TITLECONVERTER_HXX
+ 
++#include <vector>
+ #include <drawingml/chart/converterbase.hxx>
+ 
+ namespace com::sun::star {
+--- a/engine/svtools/source/config/itemholder2.hxx
++++ b/engine/svtools/source/config/itemholder2.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <unotools/itemholderbase.hxx>
+ #include <cppuhelper/implbase.hxx>
+ #include <com/sun/star/lang/XEventListener.hpp>
+--- a/engine/xmlsecurity/inc/certificatechooser.hxx
++++ b/engine/xmlsecurity/inc/certificatechooser.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <cpo/uno/Sequence.hxx>
+ #include <vcl/weld.hxx>
+ #include <unotools/resmgr.hxx>
+--- a/engine/xmlsecurity/inc/certificateviewer.hxx
++++ b/engine/xmlsecurity/inc/certificateviewer.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <utility>
+ #include <vcl/weld.hxx>
+ 
+--- a/engine/xmlsecurity/inc/xmlsignaturehelper.hxx
++++ b/engine/xmlsecurity/inc/xmlsignaturehelper.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <tools/link.hxx>
+ #include <rtl/ustring.hxx>
+ #include <rtl/ref.hxx>
+--- a/engine/xmlsecurity/inc/macrosecurity.hxx
++++ b/engine/xmlsecurity/inc/macrosecurity.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/weld.hxx>
+ #include <unotools/securityoptions.hxx>
+ 
+--- a/engine/vcl/unx/generic/gdi/X11CairoSalGraphicsImpl.hxx
++++ b/engine/vcl/unx/generic/gdi/X11CairoSalGraphicsImpl.hxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <vector>
+ #include <cairo-xlib.h>
+ #include <unx/salgdi.h>
+ #include <unx/x11/x11gdiimpl.h>
+--- a/engine/vcl/unx/generic/dtrans/X11_clipboard.hxx
++++ b/engine/vcl/unx/generic/dtrans/X11_clipboard.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "X11_selection.hxx"
+ 
+ #include <com/sun/star/datatransfer/clipboard/XSystemClipboard.hpp>
+--- a/engine/vcl/win/gdi/gdiimpl.hxx
++++ b/engine/vcl/win/gdi/gdiimpl.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <salgdiimpl.hxx>
+ #include <tools/long.hxx>
+ #include <win/salgdi.h>
+--- a/engine/vcl/source/control/imivctl.hxx
++++ b/engine/vcl/source/control/imivctl.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <o3tl/safeint.hxx>
+--- a/engine/vcl/source/filter/idxf/dxf2mtf.hxx
++++ b/engine/vcl/source/filter/idxf/dxf2mtf.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <optional>
+--- a/engine/vcl/source/filter/wmf/emfwr.hxx
++++ b/engine/vcl/source/filter/wmf/emfwr.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/gdimtf.hxx>
+ #include <vcl/virdev.hxx>
+ 
+--- a/engine/vcl/inc/FileDefinitionWidgetDraw.hxx
++++ b/engine/vcl/inc/FileDefinitionWidgetDraw.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "widgetdraw/WidgetDefinition.hxx"
+ #include "salgdi.hxx"
+ #include "WidgetDrawInterface.hxx"
+--- a/engine/vcl/inc/salgdiimpl.hxx
++++ b/engine/vcl/inc/salgdiimpl.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/dllapi.h>
+ 
+ #include <basegfx/vector/b2enums.hxx>
+--- a/engine/vcl/inc/DropTarget.hxx
++++ b/engine/vcl/inc/DropTarget.hxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <vector>
+ #include <com/sun/star/datatransfer/dnd/XDropTarget.hpp>
+ #include <cppuhelper/compbase.hxx>
+ #include <osl/mutex.hxx>
+--- a/engine/vcl/inc/printdlg.hxx
++++ b/engine/vcl/inc/printdlg.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/bitmap.hxx>
+ #include <vcl/gdimtf.hxx>
+ #include <vcl/idle.hxx>
+--- a/engine/vcl/inc/verticaltabctrl.hxx
++++ b/engine/vcl/inc/verticaltabctrl.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include <string_view>
+ 
+--- a/engine/vcl/inc/colorpicker.hxx
++++ b/engine/vcl/inc/colorpicker.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/ColorDialog.hxx>
+ #include <vcl/customweld.hxx>
+ #include <vcl/hexcolorcontrol.hxx>
+--- a/engine/vcl/inc/SalGradient.hxx
++++ b/engine/vcl/inc/SalGradient.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <basegfx/point/b2dpoint.hxx>
+ #include <tools/color.hxx>
+ 
+--- a/engine/vcl/inc/scrwnd.hxx
++++ b/engine/vcl/inc/scrwnd.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/toolkit/floatwin.hxx>
+ #include <vcl/bitmap.hxx>
+ #include <vcl/image.hxx>
+--- a/engine/vcl/inc/salvtables.hxx
++++ b/engine/vcl/inc/salvtables.hxx
+@@ -8,6 +8,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/builder.hxx>
+ #include <vcl/weld.hxx>
+ #include <vcl/svapp.hxx>
+--- a/engine/vcl/inc/unx/cpdmgr.hxx
++++ b/engine/vcl/inc/unx/cpdmgr.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <config_dbus.h>
+ #include <config_gio.h>
+ 
+--- a/engine/vcl/inc/unx/salframe.h
++++ b/engine/vcl/inc/unx/salframe.h
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <X11/Xlib.h>
+ 
+ #include <unx/saltype.h>
+--- a/engine/vcl/inc/unx/freetype_glyphcache.hxx
++++ b/engine/vcl/inc/unx/freetype_glyphcache.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <unx/glyphcache.hxx>
+--- a/engine/vcl/inc/unx/saldata.hxx
++++ b/engine/vcl/inc/unx/saldata.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <X11/Xlib.h>
+ 
+ #include <unx/saldisp.hxx>
+--- a/engine/vcl/inc/unx/gtk/gtksys.hxx
++++ b/engine/vcl/inc/unx/gtk/gtksys.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <unx/gensys.h>
+ #include <gtk/gtk.h>
+ #include <unx/saltype.h>
+--- a/engine/vcl/inc/unx/gtk/gtkinst.hxx
++++ b/engine/vcl/inc/unx/gtk/gtkinst.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <stack>
+--- a/engine/vcl/inc/unx/x11/x11sys.hxx
++++ b/engine/vcl/inc/unx/x11/x11sys.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <unx/gensys.h>
+ 
+ class X11SalSystem final : public SalGenericSystem
+--- a/engine/vcl/inc/skia/gdiimpl.hxx
++++ b/engine/vcl/inc/skia/gdiimpl.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/dllapi.h>
+ 
+ #include <salgdiimpl.hxx>
+--- a/engine/vcl/inc/bitmap/Octree.hxx
++++ b/engine/vcl/inc/bitmap/Octree.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/dllapi.h>
+ #include <vcl/BitmapColor.hxx>
+ #include <vcl/BitmapPalette.hxx>
+--- a/engine/vcl/inc/test/outputdevice.hxx
++++ b/engine/vcl/inc/test/outputdevice.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/virdev.hxx>
+ #include <vcl/test/TestResult.hxx>
+ 
+--- a/engine/vcl/inc/headless/CairoCommon.hxx
++++ b/engine/vcl/inc/headless/CairoCommon.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ #include <config_options.h>
+ #include <cairo.h>
+--- a/engine/vcl/inc/headless/svpdummies.hxx
++++ b/engine/vcl/inc/headless/svpdummies.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/sysdata.hxx>
+ #include <unx/gensys.h>
+ #include <salobj.hxx>
+--- a/engine/vcl/inc/headless/SvpGraphicsBackend.hxx
++++ b/engine/vcl/inc/headless/SvpGraphicsBackend.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/dllapi.h>
+ #include <tools/long.hxx>
+ #include <tools/color.hxx>
+--- a/engine/vcl/inc/jsdialog/jsdialogbuilder.hxx
++++ b/engine/vcl/inc/jsdialog/jsdialogbuilder.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <jsdialog/jsdialogregister.hxx>
+ #include <jsdialog/jsdialogmessages.hxx>
+ #include <jsdialog/jsdialogsender.hxx>
+--- a/engine/vcl/inc/jsdialog/enabled.hxx
++++ b/engine/vcl/inc/jsdialog/enabled.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <string_view>
+ #include <o3tl/sorted_vector.hxx>
+ 
+--- a/engine/vcl/inc/accessibility/vclxaccessibleheaderbar.hxx
++++ b/engine/vcl/inc/accessibility/vclxaccessibleheaderbar.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/accessibility/vclxaccessiblecomponent.hxx>
+ #include <vcl/headbar.hxx>
+ #include <unotools/weakref.hxx>
+--- a/engine/vcl/inc/font/PhysicalFontFace.hxx
++++ b/engine/vcl/inc/font/PhysicalFontFace.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <i18nlangtag/languagetag.hxx>
+--- a/engine/vcl/inc/font/FeatureCollector.hxx
++++ b/engine/vcl/inc/font/FeatureCollector.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/font/Feature.hxx>
+ #include <hb.h>
+ #include <i18nlangtag/languagetag.hxx>
+--- a/engine/vcl/inc/font/LogicalFontInstance.hxx
++++ b/engine/vcl/inc/font/LogicalFontInstance.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <basegfx/polygon/b2dpolypolygon.hxx>
+--- a/engine/vcl/inc/font/PhysicalFontFamily.hxx
++++ b/engine/vcl/inc/font/PhysicalFontFamily.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <vcl/dllapi.h>
+--- a/engine/vcl/inc/pdf/EncryptionHashTransporter.hxx
++++ b/engine/vcl/inc/pdf/EncryptionHashTransporter.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/beans/XMaterialHolder.hpp>
+ #include <comphelper/hash.hxx>
+ #include <cppuhelper/implbase.hxx>
+--- a/engine/unotools/source/config/itemholder1.hxx
++++ b/engine/unotools/source/config/itemholder1.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <unotools/itemholderbase.hxx>
+ #include <cppuhelper/implbase.hxx>
+ #include <com/sun/star/lang/XEventListener.hpp>
+--- a/engine/hwpfilter/source/hbox.h
++++ b/engine/hwpfilter/source/hbox.h
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <array>
+--- a/engine/hwpfilter/source/drawing.h
++++ b/engine/hwpfilter/source/drawing.h
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_HWPFILTER_SOURCE_DRAWING_H
+ #define INCLUDED_HWPFILTER_SOURCE_DRAWING_H
+ 
++#include <vector>
+ #include "precompile.h"
+ 
+ #include <math.h>
+--- a/engine/sc/qa/unit/helper/qahelper.hxx
++++ b/engine/sc/qa/unit/helper/qahelper.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <docsh.hxx>
+ #include <address.hxx>
+ 
+--- a/engine/sc/qa/unit/helper/sctestviewcallback.hxx
++++ b/engine/sc/qa/unit/helper/sctestviewcallback.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <map>
+ 
+ #include <boost/property_tree/ptree.hpp>
+--- a/engine/sc/source/ui/attrdlg/scdlgfact.hxx
++++ b/engine/sc/source/ui/attrdlg/scdlgfact.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <scabstdlg.hxx>
+ 
+ //AbstractDialogFactory_Impl implementations
+--- a/engine/sc/source/ui/docshell/docshimp.hxx
++++ b/engine/sc/source/ui/docshell/docshimp.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <svtools/ctrltool.hxx>
+ #include <sfx2/docinsert.hxx>
+ #include <sfx2/request.hxx>
+--- a/engine/sc/source/ui/vba/vbafiledialogitems.hxx
++++ b/engine/sc/source/ui/vba/vbafiledialogitems.hxx
+@@ -8,6 +8,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <ooo/vba/excel/XFileDialogSelectedItems.hpp>
+ #include <vbahelper/vbacollectionimpl.hxx>
+ 
+--- a/engine/sc/source/ui/inc/condformatdlgentry.hxx
++++ b/engine/sc/source/ui/inc/condformatdlgentry.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <conditio.hxx>
+ #include <formula/funcutl.hxx>
+ #include <vcl/weld.hxx>
+--- a/engine/sc/source/ui/inc/checklistmenu.hxx
++++ b/engine/sc/source/ui/inc/checklistmenu.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <tools/UniqueID.hxx>
+ #include <vcl/timer.hxx>
+ #include <vcl/virdev.hxx>
+--- a/engine/sc/source/ui/inc/lbseldlg.hxx
++++ b/engine/sc/source/ui/inc/lbseldlg.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/weld.hxx>
+ 
+ class ScSelEntryDlg : public weld::GenericDialogController
+--- a/engine/sc/source/ui/inc/gototabdlg.hxx
++++ b/engine/sc/source/ui/inc/gototabdlg.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/weld.hxx>
+ 
+ class ScGoToTabDlg : public weld::GenericDialogController
+--- a/engine/sc/source/ui/inc/PivotLayoutTreeList.hxx
++++ b/engine/sc/source/ui/inc/PivotLayoutTreeList.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include "PivotLayoutTreeListBase.hxx"
+ #include <scabstdlg.hxx>
+--- a/engine/sc/source/ui/inc/SparklineRenderer.hxx
++++ b/engine/sc/source/ui/inc/SparklineRenderer.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <document.hxx>
+ 
+ #include <basegfx/polygon/b2dpolygon.hxx>
+--- a/engine/sc/source/ui/inc/viewdata.hxx
++++ b/engine/sc/source/ui/inc/viewdata.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <tools/fract.hxx>
+ #include <sfx2/zoomitem.hxx>
+ #include <global.hxx>
+--- a/engine/sc/source/ui/inc/dwfunctr.hxx
++++ b/engine/sc/source/ui/inc/dwfunctr.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <comphelper/configurationlistener.hxx>
+ #include <sfx2/sidebar/PanelLayout.hxx>
+ #include <unordered_map>
+--- a/engine/sc/source/ui/inc/AccessiblePageHeader.hxx
++++ b/engine/sc/source/ui/inc/AccessiblePageHeader.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "AccessibleContextBase.hxx"
+ #include <editeng/svxenum.hxx>
+ #include <rtl/ref.hxx>
+--- a/engine/sc/source/ui/inc/DocumentModelAccessor.hxx
++++ b/engine/sc/source/ui/inc/DocumentModelAccessor.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sfx2/IDocumentModelAccessor.hxx>
+ #include <document.hxx>
+ 
+--- a/engine/sc/source/ui/inc/csvcontrol.hxx
++++ b/engine/sc/source/ui/inc/csvcontrol.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <scdllapi.h>
+ #include <address.hxx>
+ #include "csvsplits.hxx"
+--- a/engine/sc/source/ui/inc/condformatdlg.hxx
++++ b/engine/sc/source/ui/inc/condformatdlg.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <rangelst.hxx>
+ #include "condformatdlgdata.hxx"
+ #include "condformatdlgentry.hxx"
+--- a/engine/sc/source/ui/inc/retypepassdlg.hxx
++++ b/engine/sc/source/ui/inc/retypepassdlg.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/weld.hxx>
+ #include <tabprotection.hxx>
+ #include <memory>
+--- a/engine/sc/source/ui/inc/datafdlg.hxx
++++ b/engine/sc/source/ui/inc/datafdlg.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/weld.hxx>
+ #include <types.hxx>
+ #include "viewfunc.hxx"
+--- a/engine/sc/source/ui/inc/tbzoomsliderctrl.hxx
++++ b/engine/sc/source/ui/inc/tbzoomsliderctrl.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/customweld.hxx>
+ #include <vcl/image.hxx>
+ #include <vcl/window.hxx>
+--- a/engine/sc/source/ui/inc/asciiopt.hxx
++++ b/engine/sc/source/ui/inc/asciiopt.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <rtl/ustring.hxx>
+ #include <i18nlangtag/lang.h>
+ 
+--- a/engine/sc/source/ui/inc/tabvwsh.hxx
++++ b/engine/sc/source/ui/inc/tabvwsh.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <formula/errorcodes.hxx>
+ #include <formula/opcode.hxx>
+ #include <svx/fmshell.hxx>
+--- a/engine/sc/source/ui/inc/tpsubt.hxx
++++ b/engine/sc/source/ui/inc/tpsubt.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sfx2/tabdlg.hxx>
+ #include <global.hxx>
+ 
+--- a/engine/sc/source/ui/inc/dapitype.hxx
++++ b/engine/sc/source/ui/inc/dapitype.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/weld.hxx>
+ 
+ class ScDataPilotSourceTypeDlg : public weld::GenericDialogController
+--- a/engine/sc/source/ui/inc/docsh.hxx
++++ b/engine/sc/source/ui/inc/docsh.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sfx2/objsh.hxx>
+ #include <unotools/resmgr.hxx>
+ #include <sfx2/docfac.hxx>
+--- a/engine/sc/source/ui/inc/printfun.hxx
++++ b/engine/sc/source/ui/inc/printfun.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include <map>
+ #include <pagepar.hxx>
+--- a/engine/sc/source/ui/inc/csvtablebox.hxx
++++ b/engine/sc/source/ui/inc/csvtablebox.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/weld.hxx>
+ #include <scdllapi.h>
+ #include "csvcontrol.hxx"
+--- a/engine/sc/source/ui/inc/docfuncutil.hxx
++++ b/engine/sc/source/ui/inc/docfuncutil.hxx
+@@ -7,6 +7,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "undobase.hxx"
+ 
+ #include <memory>
+--- a/engine/sc/source/ui/inc/solveroptions.hxx
++++ b/engine/sc/source/ui/inc/solveroptions.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <utility>
+ #include <vcl/weld.hxx>
+ #include <cpo/uno/Sequence.hxx>
+--- a/engine/sc/source/ui/inc/PivotLayoutDialog.hxx
++++ b/engine/sc/source/ui/inc/PivotLayoutDialog.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "anyrefdg.hxx"
+ #include <dpobject.hxx>
+ #include "viewdata.hxx"
+--- a/engine/sc/source/ui/inc/duplicaterecordsdlg.hxx
++++ b/engine/sc/source/ui/inc/duplicaterecordsdlg.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "viewdata.hxx"
+ #include <optional>
+ #include <vcl/weld.hxx>
+--- a/engine/sc/source/ui/inc/tabview.hxx
++++ b/engine/sc/source/ui/inc/tabview.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <array>
+--- a/engine/sc/source/ui/inc/shtabdlg.hxx
++++ b/engine/sc/source/ui/inc/shtabdlg.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/weld.hxx>
+ 
+ class ScShowTabDlg : public weld::GenericDialogController
+--- a/engine/sc/source/ui/inc/undocell.hxx
++++ b/engine/sc/source/ui/inc/undocell.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "undobase.hxx"
+ #include <detdata.hxx>
+ #include <postit.hxx>
+--- a/engine/sc/source/ui/inc/undostyl.hxx
++++ b/engine/sc/source/ui/inc/undostyl.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <optional>
+ #include <svl/style.hxx>
+ #include <svl/itemset.hxx>
+--- a/engine/sc/source/ui/inc/conflictsdlg.hxx
++++ b/engine/sc/source/ui/inc/conflictsdlg.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/idle.hxx>
+ #include <svx/ctredlin.hxx>
+ 
+--- a/engine/sc/source/ui/inc/dataproviderdlg.hxx
++++ b/engine/sc/source/ui/inc/dataproviderdlg.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <datamapper.hxx>
+ 
+ #include <sal/config.h>
+--- a/engine/sc/source/ui/inc/undoblk.hxx
++++ b/engine/sc/source/ui/inc/undoblk.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include "undobase.hxx"
+ #include <markdata.hxx>
+ #include "spellparam.hxx"
+--- a/engine/sc/source/ui/inc/PivotCalcFieldDialog.hxx
++++ b/engine/sc/source/ui/inc/PivotCalcFieldDialog.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/types.h>
+ #include <vcl/weld.hxx>
+ 
+--- a/engine/sc/source/ui/inc/scuiasciiopt.hxx
++++ b/engine/sc/source/ui/inc/scuiasciiopt.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <svx/langbox.hxx>
+ #include <tools/solar.h>
+ #include <tools/stream.hxx>
+--- a/engine/sc/source/ui/inc/undo/UndoUngroupSparklines.hxx
++++ b/engine/sc/source/ui/inc/undo/UndoUngroupSparklines.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <undobase.hxx>
+ #include <memory>
+ #include <utility>
+--- a/engine/sc/source/ui/inc/undo/UndoInsertSparkline.hxx
++++ b/engine/sc/source/ui/inc/undo/UndoInsertSparkline.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <undobase.hxx>
+ #include <address.hxx>
+ #include <memory>
+--- a/engine/sc/source/ui/inc/undo/UndoGroupSparklines.hxx
++++ b/engine/sc/source/ui/inc/undo/UndoGroupSparklines.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <undobase.hxx>
+ #include <memory>
+ #include <utility>
+--- a/engine/sc/source/ui/inc/undo/UndoDeleteSparklineGroup.hxx
++++ b/engine/sc/source/ui/inc/undo/UndoDeleteSparklineGroup.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <undobase.hxx>
+ #include <address.hxx>
+ #include <memory>
+--- a/engine/sc/source/core/inc/addinlis.hxx
++++ b/engine/sc/source/core/inc/addinlis.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include "adiasync.hxx"
+ #include <com/sun/star/sheet/XResultListener.hpp>
+--- a/engine/sc/source/core/inc/bcaslot.hxx
++++ b/engine/sc/source/core/inc/bcaslot.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include <o3tl/deleter.hxx>
+ #include <map>
+--- a/engine/sc/source/solver/SolverComponent.hxx
++++ b/engine/sc/source/solver/SolverComponent.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/sheet/XSolver.hpp>
+ #include <com/sun/star/sheet/XSolverDescription.hpp>
+ #include <com/sun/star/sheet/SensitivityReport.hpp>
+--- a/engine/sc/source/filter/excel/xltoolbar.hxx
++++ b/engine/sc/source/filter/excel/xltoolbar.hxx
+@@ -8,6 +8,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <filter/msfilter/mstoolbar.hxx>
+ 
+ namespace com::sun::star::container { class XIndexContainer; }
+--- a/engine/sc/source/filter/inc/xcl97rec.hxx
++++ b/engine/sc/source/filter/inc/xcl97rec.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include "excrecds.hxx"
+ #include "xlescher.hxx"
+--- a/engine/sc/source/filter/inc/xepivotxml.hxx
++++ b/engine/sc/source/filter/inc/xepivotxml.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "xerecord.hxx"
+ #include "xeroot.hxx"
+ 
+--- a/engine/sc/source/filter/inc/lotrange.hxx
++++ b/engine/sc/source/filter/inc/lotrange.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <refdata.hxx>
+ #include <types.hxx>
+ 
+--- a/engine/sc/source/filter/inc/formulaparser.hxx
++++ b/engine/sc/source/filter/inc/formulaparser.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include "formulabase.hxx"
+ 
+--- a/engine/sc/source/filter/inc/connectionsbuffer.hxx
++++ b/engine/sc/source/filter/inc/connectionsbuffer.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include <oox/helper/refvector.hxx>
+ #include "workbookhelper.hxx"
+--- a/engine/sc/source/filter/inc/xelink.hxx
++++ b/engine/sc/source/filter/inc/xelink.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "xerecord.hxx"
+ #include "xeroot.hxx"
+ #include <externalrefmgr.hxx>
+--- a/engine/sc/source/filter/inc/fapihelper.hxx
++++ b/engine/sc/source/filter/inc/fapihelper.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <cpo/uno/Any.hxx>
+ #include <cpo/uno/Reference.hxx>
+ #include <cpo/uno/Sequence.hxx>
+--- a/engine/sc/source/filter/inc/NamedSheetViewFragment.hxx
++++ b/engine/sc/source/filter/inc/NamedSheetViewFragment.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "excelhandlers.hxx"
+ #include "autofilterbuffer.hxx"
+ 
+--- a/engine/sc/source/filter/inc/xlpivot.hxx
++++ b/engine/sc/source/filter/inc/xlpivot.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/sheet/DataPilotFieldOrientation.hpp>
+ #include <tools/datetime.hxx>
+ #include "ftools.hxx"
+--- a/engine/sc/source/filter/inc/xeextlst.hxx
++++ b/engine/sc/source/filter/inc/xeextlst.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "xerecord.hxx"
+ #include "xeroot.hxx"
+ 
+--- a/engine/sc/source/filter/inc/xeformula.hxx
++++ b/engine/sc/source/filter/inc/xeformula.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "xlformula.hxx"
+ #include "xeroot.hxx"
+ #include <memory>
+--- a/engine/sc/source/filter/inc/pivotcachebuffer.hxx
++++ b/engine/sc/source/filter/inc/pivotcachebuffer.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/util/DateTime.hpp>
+ #include <oox/helper/containerhelper.hxx>
+ #include <oox/helper/refvector.hxx>
+--- a/engine/sc/source/filter/inc/worksheetsettings.hxx
++++ b/engine/sc/source/filter/inc/worksheetsettings.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "richstring.hxx"
+ #include "worksheethelper.hxx"
+ #include <tabprotection.hxx>
+--- a/engine/sc/source/filter/inc/xedbdata.hxx
++++ b/engine/sc/source/filter/inc/xedbdata.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "xeroot.hxx"
+ #include "xerecord.hxx"
+ 
+--- a/engine/sc/source/filter/inc/externallinkbuffer.hxx
++++ b/engine/sc/source/filter/inc/externallinkbuffer.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <ostream>
+ 
+ #include <com/sun/star/sheet/ExternalLinkInfo.hpp>
+--- a/engine/sc/source/filter/inc/pivottablebuffer.hxx
++++ b/engine/sc/source/filter/inc/pivottablebuffer.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "pivotcachebuffer.hxx"
+ #include "PivotTableFormat.hxx"
+ #include "stylesbuffer.hxx"
+--- a/engine/sc/source/filter/inc/excimp8.hxx
++++ b/engine/sc/source/filter/inc/excimp8.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "imp_op.hxx"
+ #include "root.hxx"
+ #include "excscen.hxx"
+--- a/engine/sc/source/filter/inc/xepivot.hxx
++++ b/engine/sc/source/filter/inc/xepivot.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "xerecord.hxx"
+ #include "xlpivot.hxx"
+ #include "xeroot.hxx"
+--- a/engine/sc/source/filter/inc/xerecord.hxx
++++ b/engine/sc/source/filter/inc/xerecord.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "xlconst.hxx"
+ #include "xestream.hxx"
+ #include "xlstream.hxx"
+--- a/engine/sc/source/filter/inc/worksheethelper.hxx
++++ b/engine/sc/source/filter/inc/worksheethelper.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <oox/helper/containerhelper.hxx>
+ #include <oox/helper/progressbar.hxx>
+ #include <oox/ole/olehelper.hxx>
+--- a/engine/sc/source/filter/inc/scenariobuffer.hxx
++++ b/engine/sc/source/filter/inc/scenariobuffer.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <oox/helper/refmap.hxx>
+ #include <oox/helper/refvector.hxx>
+ #include "workbookhelper.hxx"
+--- a/engine/sc/source/filter/inc/formulabase.hxx
++++ b/engine/sc/source/filter/inc/formulabase.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/beans/Pair.hpp>
+ #include <com/sun/star/sheet/FormulaToken.hpp>
+ #include <com/sun/star/table/CellAddress.hpp>
+--- a/engine/sc/source/filter/inc/richstring.hxx
++++ b/engine/sc/source/filter/inc/richstring.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <oox/helper/refvector.hxx>
+ #include <version>
+ #if defined __cpp_lib_memory_resource
+--- a/engine/sc/source/filter/inc/commentsbuffer.hxx
++++ b/engine/sc/source/filter/inc/commentsbuffer.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "richstring.hxx"
+ #include "worksheethelper.hxx"
+ #include "drawingfragment.hxx"
+--- a/engine/sc/source/filter/inc/autofilterbuffer.hxx
++++ b/engine/sc/source/filter/inc/autofilterbuffer.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <oox/helper/helper.hxx>
+ #include <oox/helper/refvector.hxx>
+ #include "workbookhelper.hxx"
+--- a/engine/sc/source/filter/inc/xistream.hxx
++++ b/engine/sc/source/filter/inc/xistream.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <comphelper/docpasswordhelper.hxx>
+ #include <com/sun/star/beans/NamedValue.hpp>
+ #include <filter/msfilter/mscodec.hxx>
+--- a/engine/sc/source/filter/inc/XclExpChangeTrack.hxx
++++ b/engine/sc/source/filter/inc/XclExpChangeTrack.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <algorithm>
+ #include <memory>
+ #include <stack>
+--- a/engine/sc/source/filter/xml/xmlcondformat.hxx
++++ b/engine/sc/source/filter/xml/xmlcondformat.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <array>
+ #include <memory>
+ #include <tools/link.hxx>
+--- a/engine/sc/source/filter/xml/xmldrani.hxx
++++ b/engine/sc/source/filter/xml/xmldrani.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/sheet/DataImportMode.hpp>
+ #include <com/sun/star/sheet/SubTotalColumn.hpp>
+ #include <com/sun/star/beans/PropertyValue.hpp>
+--- a/engine/sc/source/filter/xml/xmldpimp.hxx
++++ b/engine/sc/source/filter/xml/xmldpimp.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include <xmloff/xmltoken.hxx>
+ 
+--- a/engine/sc/source/filter/xml/SparklineGroupsExport.hxx
++++ b/engine/sc/source/filter/xml/SparklineGroupsExport.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include <unordered_map>
+ #include <tools/color.hxx>
+--- a/engine/sc/source/filter/xml/XMLDetectiveContext.hxx
++++ b/engine/sc/source/filter/xml/XMLDetectiveContext.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <detfunc.hxx>
+ #include <detdata.hxx>
+ #include "importcontext.hxx"
+--- a/engine/sc/source/filter/xml/xmlexprt.hxx
++++ b/engine/sc/source/filter/xml/xmlexprt.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <xmloff/xmlexp.hxx>
+ #include <com/sun/star/table/CellRangeAddress.hpp>
+ #include <com/sun/star/io/XInputStream.hpp>
+--- a/engine/sc/source/filter/xml/xmlstyle.hxx
++++ b/engine/sc/source/filter/xml/xmlstyle.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <xmloff/maptype.hxx>
+ #include <xmloff/xmlaustp.hxx>
+ #include <xmloff/xmltypes.hxx>
+--- a/engine/sc/source/filter/xml/SparklineGroupsImportContext.hxx
++++ b/engine/sc/source/filter/xml/SparklineGroupsImportContext.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include "importcontext.hxx"
+ #include "xmlimprt.hxx"
+--- a/engine/sc/source/filter/xml/XMLChangeTrackingImportHelper.hxx
++++ b/engine/sc/source/filter/xml/XMLChangeTrackingImportHelper.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include <chgtrack.hxx>
+ #include <com/sun/star/util/DateTime.hpp>
+--- a/engine/sc/inc/charthelper.hxx
++++ b/engine/sc/inc/charthelper.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "rangelst.hxx"
+ #include "scdllapi.h"
+ 
+--- a/engine/sc/inc/rangecache.hxx
++++ b/engine/sc/inc/rangecache.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "address.hxx"
+ #include "queryentry.hxx"
+ #include <o3tl/hash_combine.hxx>
+--- a/engine/sc/inc/viewuno.hxx
++++ b/engine/sc/inc/viewuno.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <rtl/ref.hxx>
+ #include <sfx2/sfxbasecontroller.hxx>
+ #include <svl/itemprop.hxx>
+--- a/engine/sc/inc/validat.hxx
++++ b/engine/sc/inc/validat.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "conditio.hxx"
+ #include "scdllapi.h"
+ 
+--- a/engine/sc/inc/conditio.hxx
++++ b/engine/sc/inc/conditio.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <tools/solar.h>
+ #include <tools/color.hxx>
+ #include "address.hxx"
+--- a/engine/sc/inc/tabprotection.hxx
++++ b/engine/sc/inc/tabprotection.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/types.h>
+ 
+ #include "global.hxx"
+--- a/engine/sc/inc/SparklineList.hxx
++++ b/engine/sc/inc/SparklineList.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "scdllapi.h"
+ #include <memory>
+ #include <map>
+--- a/engine/sc/inc/subtotalparam.hxx
++++ b/engine/sc/inc/subtotalparam.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "global.hxx"
+ #include "tokenarray.hxx"
+ #include <memory>
+--- a/engine/sc/inc/drwlayer.hxx
++++ b/engine/sc/inc/drwlayer.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <svx/fmmodel.hxx>
+ #include <svx/svdundo.hxx>
+ #include "global.hxx"
+--- a/engine/sc/inc/tokenstringcontext.hxx
++++ b/engine/sc/inc/tokenstringcontext.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "compiler.hxx"
+ 
+ #include <unordered_map>
+--- a/engine/sc/inc/fillinfo.hxx
++++ b/engine/sc/inc/fillinfo.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <memory>
+--- a/engine/sc/inc/attarray.hxx
++++ b/engine/sc/inc/attarray.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "global.hxx"
+ #include "attrib.hxx"
+ #include "document.hxx"
+--- a/engine/sc/inc/SheetView.hxx
++++ b/engine/sc/inc/SheetView.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "scdllapi.h"
+ #include "types.hxx"
+ #include <rtl/string.hxx>
+--- a/engine/sc/inc/SolverSettings.hxx
++++ b/engine/sc/inc/SolverSettings.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <utility>
+ #include <variant>
+ #include <rtl/ustring.hxx>
+--- a/engine/sc/inc/tokenarray.hxx
++++ b/engine/sc/inc/tokenarray.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <formula/token.hxx>
+ #include <rtl/ref.hxx>
+ #include "sheetlimits.hxx"
+--- a/engine/sc/inc/PivotTableDataSequence.hxx
++++ b/engine/sc/inc/PivotTableDataSequence.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/chart2/data/XDataSequence.hpp>
+ #include <com/sun/star/chart2/data/XTextualDataSequence.hpp>
+ #include <com/sun/star/chart2/data/XNumericalDataSequence.hpp>
+--- a/engine/sc/inc/docuno.hxx
++++ b/engine/sc/inc/docuno.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "address.hxx"
+ 
+ #include <sal/types.h>
+--- a/engine/sc/inc/scabstdlg.hxx
++++ b/engine/sc/inc/scabstdlg.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/sheet/DataPilotFieldOrientation.hpp>
+ #include <sfx2/tabdlg.hxx>
+ #include <tools/fldunit.hxx>
+--- a/engine/sc/inc/funcdesc.hxx
++++ b/engine/sc/inc/funcdesc.hxx
+@@ -21,6 +21,7 @@
+ 
+ /* Function descriptions for function wizard / autopilot */
+ 
++#include <vector>
+ #include "scfuncs.hxx"
+ 
+ #include <formula/IFunctionDescription.hxx>
+--- a/engine/sc/inc/tablestyle.hxx
++++ b/engine/sc/inc/tablestyle.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ #include <unordered_map>
+ #include <unordered_set>
+--- a/engine/sc/inc/dispuno.hxx
++++ b/engine/sc/inc/dispuno.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/frame/XDispatchProviderInterceptor.hpp>
+ #include <com/sun/star/view/XSelectionChangeListener.hpp>
+ #include <cppuhelper/implbase.hxx>
+--- a/engine/sc/inc/broadcast.hxx
++++ b/engine/sc/inc/broadcast.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "address.hxx"
+ 
+ #include <map>
+--- a/engine/l10ntools/inc/xrmmerge.hxx
++++ b/engine/l10ntools/inc/xrmmerge.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_L10NTOOLS_INC_XRMMERGE_HXX
+ #define INCLUDED_L10NTOOLS_INC_XRMMERGE_HXX
+ 
++#include <vector>
+ #include <memory>
+ #include <sal/config.h>
+ 
+--- a/engine/cui/source/factory/dlgfact.hxx
++++ b/engine/cui/source/factory/dlgfact.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <svx/svxdlg.hxx>
+ 
+ //AbstractDialogFactory_Impl implementations
+--- a/engine/cui/source/inc/page.hxx
++++ b/engine/cui/source/inc/page.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <sfx2/tabdlg.hxx>
+ #include <svx/pagectrl.hxx>
+ #include <svx/pagenumberlistbox.hxx>
+--- a/engine/cui/source/inc/numfmt.hxx
++++ b/engine/cui/source/inc/numfmt.hxx
+@@ -19,6 +19,7 @@
+ #pragma once
+ 
+ 
++#include <vector>
+ #include <rtl/ustring.hxx>
+ #include <sfx2/tabdlg.hxx>
+ #include <svx/langbox.hxx>
+--- a/engine/cui/source/inc/cuifmsearch.hxx
++++ b/engine/cui/source/inc/cuifmsearch.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/sdbc/XResultSet.hpp>
+ 
+ #include <svx/fmsearch.hxx>
+--- a/engine/cui/source/inc/border.hxx
++++ b/engine/cui/source/inc/border.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <editeng/shaditem.hxx>
+ #include <svtools/ctrlbox.hxx>
+ #include <vcl/weld.hxx>
+--- a/engine/cui/source/inc/cuihyperdlg.hxx
++++ b/engine/cui/source/inc/cuihyperdlg.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <sal/config.h>
+ 
+ #include <memory>
+--- a/engine/cui/source/inc/labdlg.hxx
++++ b/engine/cui/source/inc/labdlg.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <svtools/valueset.hxx>
+ #include <sfx2/tabdlg.hxx>
+ #include <svx/sxctitm.hxx>
+--- a/engine/cui/source/inc/FontFeaturesDialog.hxx
++++ b/engine/cui/source/inc/FontFeaturesDialog.hxx
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <vcl/svapp.hxx>
+ #include <vcl/weld.hxx>
+ #include <vcl/font/Feature.hxx>
+--- a/engine/cui/source/inc/autocdlg.hxx
++++ b/engine/cui/source/inc/autocdlg.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <sfx2/tabdlg.hxx>
+ #include <svx/langbox.hxx>
+ #include <unotools/collatorwrapper.hxx>
+--- a/engine/emfio/inc/wmfreader.hxx
++++ b/engine/emfio/inc/wmfreader.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "mtftools.hxx"
+ #include <tools/stream.hxx>
+ 
+--- a/engine/emfio/inc/mtftools.hxx
++++ b/engine/emfio/inc/mtftools.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <basegfx/utils/b2dclipstate.hxx>
+ #include <tools/poly.hxx>
+ #include <vcl/font.hxx>
+--- a/engine/idl/inc/slot.hxx
++++ b/engine/idl/inc/slot.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "types.hxx"
+ #include <tools/solar.h>
+ 
+--- a/engine/idl/inc/database.hxx
++++ b/engine/idl/inc/database.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "module.hxx"
+ #include "hash.hxx"
+ #include "lex.hxx"
+--- a/engine/toolkit/qa/cppunit/complex/TMutableGridDataModel.hxx
++++ b/engine/toolkit/qa/cppunit/complex/TMutableGridDataModel.hxx
+@@ -8,6 +8,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/awt/grid/GridDataEvent.hpp>
+ #include <com/sun/star/awt/grid/XMutableGridDataModel.hpp>
+ #include <com/sun/star/lang/IllegalArgumentException.hpp>
+--- a/engine/toolkit/source/controls/unocontroltablemodel.hxx
++++ b/engine/toolkit/source/controls/unocontroltablemodel.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <controls/table/tablemodel.hxx>
+ #include <controls/table/tablesort.hxx>
+ #include <tools/color.hxx>
+--- a/engine/toolkit/inc/awt/vclxtabpagecontainer.hxx
++++ b/engine/toolkit/inc/awt/vclxtabpagecontainer.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/container/XContainerListener.hpp>
+ #include <com/sun/star/beans/XPropertiesChangeListener.hpp>
+ #include <com/sun/star/awt/tab/XTabPageContainer.hpp>
+--- a/engine/toolkit/inc/awt/animatedimagespeer.hxx
++++ b/engine/toolkit/inc/awt/animatedimagespeer.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <toolkit/awt/vclxwindow.hxx>
+ #include <com/sun/star/container/XContainerListener.hpp>
+ 
+--- a/engine/toolkit/inc/awt/vclxcontainer.hxx
++++ b/engine/toolkit/inc/awt/vclxcontainer.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/awt/XVclContainer.hpp>
+ #include <com/sun/star/awt/XVclContainerPeer.hpp>
+ #include <cppuhelper/implbase.hxx>
+--- a/engine/toolkit/inc/awt/vclxwindows.hxx
++++ b/engine/toolkit/inc/awt/vclxwindows.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <config_options.h>
+ #include <toolkit/dllapi.h>
+ 
+--- a/engine/toolkit/inc/awt/vclxtopwindow.hxx
++++ b/engine/toolkit/inc/awt/vclxtopwindow.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_TOOLKIT_AWT_VCLXTOPWINDOW_HXX
+ #define INCLUDED_TOOLKIT_AWT_VCLXTOPWINDOW_HXX
+ 
++#include <vector>
+ #include <com/sun/star/awt/XSystemDependentWindowPeer.hpp>
+ #include <com/sun/star/awt/XTopWindow3.hpp>
+ 
+--- a/engine/toolkit/inc/controls/eventcontainer.hxx
++++ b/engine/toolkit/inc/controls/eventcontainer.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/container/XNameContainer.hpp>
+ #include <com/sun/star/container/XContainer.hpp>
+ 
+--- a/engine/toolkit/inc/controls/roadmapcontrol.hxx
++++ b/engine/toolkit/inc/controls/roadmapcontrol.hxx
+@@ -20,6 +20,7 @@
+ #pragma once
+ 
+ 
++#include <vector>
+ #include <toolkit/controls/unocontrols.hxx>
+ #include <toolkit/controls/unocontrolmodel.hxx>
+ #include <com/sun/star/container/XContainer.hpp>
+--- a/engine/toolkit/inc/controls/tabpagecontainer.hxx
++++ b/engine/toolkit/inc/controls/tabpagecontainer.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/awt/tab/XTabPageContainer.hpp>
+ #include <com/sun/star/awt/tab/XTabPageContainerModel.hpp>
+ #include <toolkit/controls/unocontrolbase.hxx>
+--- a/engine/toolkit/inc/controls/animatedimages.hxx
++++ b/engine/toolkit/inc/controls/animatedimages.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <toolkit/controls/unocontrolmodel.hxx>
+ #include <com/sun/star/awt/XAnimatedImages.hpp>
+ #include <cppuhelper/implbase1.hxx>
+--- a/engine/toolkit/inc/controls/table/AccessibleGridControlTable.hxx
++++ b/engine/toolkit/inc/controls/table/AccessibleGridControlTable.hxx
+@@ -20,6 +20,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <controls/table/AccessibleGridControlTableBase.hxx>
+ #include <controls/table/AccessibleGridControlTableCell.hxx>
+ 
+--- a/engine/filter/source/svg/svgfilter.hxx
++++ b/engine/filter/source/svg/svgfilter.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ 
+ #include <com/sun/star/document/XFilter.hpp>
+--- a/engine/filter/source/config/cache/filtercache.hxx
++++ b/engine/filter/source/config/cache/filtercache.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <memory>
+ 
+ #include "cacheitem.hxx"
+--- a/engine/filter/source/config/cache/filterfactory.hxx
++++ b/engine/filter/source/config/cache/filterfactory.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "basecontainer.hxx"
+ #include "querytokenizer.hxx"
+ #include <com/sun/star/lang/XMultiServiceFactory.hpp>
+--- a/engine/filter/source/xsltdialog/xmlfiltersettingsdialog.hxx
++++ b/engine/filter/source/xsltdialog/xmlfiltersettingsdialog.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/container/XNameContainer.hpp>
+ #include <cpo/uno/XComponentContext.hpp>
+ #include <vcl/weld.hxx>
+--- a/engine/filter/source/xsltdialog/typedetectionexport.hxx
++++ b/engine/filter/source/xsltdialog/typedetectionexport.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/xml/sax/XWriter.hpp>
+ #include <com/sun/star/io/XOutputStream.hpp>
+ 
+--- a/engine/filter/source/graphicfilter/icgm/outact.hxx
++++ b/engine/filter/source/graphicfilter/icgm/outact.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/awt/Gradient.hpp>
+ #include <com/sun/star/document/XActionLockable.hpp>
+ #include <com/sun/star/drawing/XDrawPages.hpp>
+--- a/engine/vcl/qa/cppunit/CommonTools.hxx
++++ b/engine/vcl/qa/cppunit/CommonTools.hxx
+@@ -9,6 +9,8 @@
+ 
+ #pragma once
+ 
++#include <vector>
++
+ static std::vector<unsigned char> calculateHash(SvStream& rStream)
+ {
+     rStream.Seek(STREAM_SEEK_TO_BEGIN);
