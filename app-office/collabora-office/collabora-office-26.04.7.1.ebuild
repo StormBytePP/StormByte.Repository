@@ -77,6 +77,7 @@ RDEPEND="
 	dev-lang/python:=
 	dev-libs/boost:=
 	dev-libs/expat
+	dev-libs/glib:2
 	dev-libs/hyphen
 	dev-libs/icu:=
 	dev-libs/librevenge
@@ -137,7 +138,6 @@ BDEPEND="
 	dev-perl/Archive-Zip
 	dev-python/lxml
 	dev-python/polib
-	dev-libs/glib:2
 	dev-qt/qttools:6[linguist]
 	dev-util/cppunit
 	dev-util/gperf
