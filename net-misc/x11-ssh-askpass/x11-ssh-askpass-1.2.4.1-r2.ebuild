@@ -20,23 +20,29 @@ RDEPEND="virtual/ssh
 	x11-libs/libX11
 	x11-libs/libXt"
 DEPEND="${RDEPEND}"
-BDEPEND="app-text/rman
-	>=x11-misc/imake-1.0.8-r1"
 
 src_configure() {
 	econf --libexecdir=/usr/"$(get_libdir)"/misc \
 		--disable-installing-app-defaults
-	CC="$(tc-getBUILD_CC)" LD="$(tc-getLD)" \
-		IMAKECPP="${IMAKECPP:-${CHOST}-gcc -E}" xmkmf || die "xmkmf failed"
 }
 
 src_compile() {
-	emake includes
-	emake CC="$(tc-getCC)" CDEBUGFLAGS="${CFLAGS}"
+	# Same transform the Imakefile used to build the embedded defaults.
+	sed -n '/^[^!]/s/.*/"&",/p' SshAskpass-default.ad > SshAskpass_ad.h || die
+	sed -e 's#@NAME@#x11-ssh-askpass#g' \
+		-e 's#@VERSION@#1.2.4.1#g' \
+		-e 's#@DATE@#September 17, 2001#g' \
+		x11-ssh-askpass.man.in > x11-ssh-askpass.man || die
+	"$(tc-getCC)" ${CFLAGS} ${CPPFLAGS} ${LDFLAGS} \
+		-o x11-ssh-askpass \
+		drawing.c dynlist.c resources.c x11-ssh-askpass.c \
+		-lXt -lX11 -lSM -lICE || die
 }
 
 src_install() {
-	default
+	exeinto /usr/"$(get_libdir)"/misc
+	doexe x11-ssh-askpass
+	dosym x11-ssh-askpass /usr/"$(get_libdir)"/misc/ssh-askpass
 	newman x11-ssh-askpass.man x11-ssh-askpass.1
 	dosym ../"$(get_libdir)"/misc/x11-ssh-askpass /usr/bin/x11-ssh-askpass
 }
