@@ -29,6 +29,7 @@ media-libs/libcanberra-gtk3 gnome
 media-libs/libde265 dec265 enc265 tools
 media-libs/libheif gui tools
 media-libs/libvpx postproc
+media-libs/lunasvg -system-fonts
 media-libs/opus custom-modes
 media-libs/vulkan-loader layers
 # Audacious works better in Qt
