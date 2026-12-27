@@ -23,7 +23,7 @@ ACCEPT_LICENSE="*"
 
 # Environment
 GRUB_PLATFORMS="-* efi-64"
-RUBY_TARGETS="-* ruby34"
+RUBY_TARGETS="-* ruby40"
 VIDEO_CARDS="-*"
 INPUT_DEVICES="-* libinput"
 PORTAGE_WORKDIR_MODE="0770"
