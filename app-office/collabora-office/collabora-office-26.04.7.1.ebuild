@@ -47,10 +47,6 @@ RESTRICT="network-sandbox"
 CHECKREQS_DISK_BUILD="25G"
 CHECKREQS_MEMORY="8G"
 
-# clang/libc++ does not expose std::back_inserter without <iterator>.
-# default in src_prepare applies this with eapply. epatch is gone in EAPI 8.
-PATCHES=( "${FILESDIR}"/${P}-clang-iterator.patch )
-
 # coda-qt and the engine. Dictionaries come in through hunspell's PDEPEND.
 # Versions below are the ones engine/configure.ac checks with pkg-config.
 # Import filters, redland and xmlsec are not behind a USE flag: configure
@@ -187,6 +183,23 @@ src_unpack() {
 }
 
 src_prepare() {
+	# clang/libc++ does not expose std::back_inserter without <iterator>.
+	# eapply is the EAPI 8 replacement for epatch. Not in PATCHES: a
+	# resumed build already has the first one applied, and default would
+	# die trying to apply it again.
+	local p
+	for p in \
+		"${FILESDIR}"/${P}-clang-iterator.patch \
+		"${FILESDIR}"/${P}-clang-iterator-rest-a.patch \
+		"${FILESDIR}"/${P}-clang-iterator-rest-b.patch
+	do
+		if patch -p1 --dry-run -R -s -i "${p}" >/dev/null 2>&1; then
+			einfo "${p##*/} already applied"
+		else
+			eapply "${p}" || die "eapply ${p##*/} failed"
+		fi
+	done
+
 	default
 	# Upstream forces -lstdc++ so a C++17 POCO archive does not pull
 	# server-only objects out of the C++20 archives. With libc++ that
