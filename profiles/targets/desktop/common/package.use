@@ -3,6 +3,7 @@ app-emulation/qemu fuse io_uring nfs passt plugins spice usbredir virgl virtfs
 app-office/libreoffice base custom-cflags -gtk3 gtk4 java pdfimport -qt6
 app-office/libreoffice-l10n offlinehelp
 app-portage/gemato pretty-log
+app-text/tessdata_best L10N: ar be bg bn bs ca cs cy da de el et eu fa fi fil fr ga gl he hi hr hu id is it ja ko lt lv mk ms mt nl no pl pt ro ru sk sl sq sr sv ta te th tr uk vi zh
 app-text/texlive-core xetex
 dev-cpp/simdutf atomic-base64
 dev-db/postgresql llvm uuid
