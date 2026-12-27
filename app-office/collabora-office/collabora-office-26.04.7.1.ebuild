@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit check-reqs git-r3 toolchain-funcs xdg
+inherit check-reqs git-r3 multilib toolchain-funcs xdg
 
 DESCRIPTION="Collabora Office desktop (Qt6) built from the LibreOffice engine"
 HOMEPAGE="https://www.collaboraoffice.com/collabora-office/"
@@ -137,7 +137,8 @@ BDEPEND="
 	dev-perl/Archive-Zip
 	dev-python/lxml
 	dev-python/polib
-	dev-qt/qttools:6
+	dev-libs/glib:2
+	dev-qt/qttools:6[linguist]
 	dev-util/cppunit
 	dev-util/gperf
 	media-libs/glm
@@ -323,7 +324,10 @@ src_configure() {
 src_compile() {
 	emake -C engine
 	# configure of the Qt app wants the engine already built.
+	# Gentoo keeps qtpaths in /usr/$(get_libdir)/qt6/bin. The script
+	# only searches $PATH, /usr/lib/qt6/bin and the FreeBSD location.
 	cd "${S}" || die
+	export PATH="${EPREFIX}/usr/$(get_libdir)/qt6/bin:${PATH}"
 	./autogen.sh || die "autogen failed"
 	econf \
 		--enable-qtapp \
