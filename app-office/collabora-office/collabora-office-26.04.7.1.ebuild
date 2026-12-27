@@ -18,9 +18,8 @@ SLOT="0"
 KEYWORDS="~amd64"
 
 # Same list as engine/distro-configs/Langs.conf, minus en-US. The engine
-# always builds en-US as the fallback strings, so it is not a USE flag:
-# a profile L10N list (L10N="es") turns every other l10n_* off. es and
-# en-GB default on; every other language is a long extra pass over the .po files.
+# always builds en-US as the fallback strings. es and en-GB default on;
+# every other language is a long extra pass over the .po files.
 LANGS=(
 	ar bg ca cs cy da de el en-GB eo es eu fi fr ga gl he hr hu hy
 	id is it ja kk ko lo lt nb nl nn oc pl pt pt-BR ro ru sk sl sq sv tr
@@ -34,6 +33,9 @@ for lang in "${LANGS[@]}"; do
 	esac
 done
 unset lang
+# Dictionary only. The UI strings are compiled either way, so this must
+# not be REQUIRED_USE: a profile L10N list turns every other l10n_* off.
+IUSE+=" +l10n_en-US"
 
 # Makefile.fetch downloads the bundled engine libraries, and the browser
 # bundle runs npm. Upstream does not publish a release tarball of either.
@@ -42,10 +44,57 @@ RESTRICT="network-sandbox"
 CHECKREQS_DISK_BUILD="25G"
 CHECKREQS_MEMORY="8G"
 
-# coda-qt and the engine. Dictionaries themselves are app-dicts/myspell-*.
+# Gentoo name for each l10n_* that has a hunspell dictionary. The myspell
+# packages install spell, hyphen and thesaurus files. Nothing packaged for
+# ar, eu, fi (voikko, not hunspell), hy, ja, ko, lo, oc, vi, zh-CN, zh-TW.
+declare -A COLLABORA_DICTS=(
+	[bg]=myspell-bg
+	[ca]=myspell-ca
+	[cs]=myspell-cs
+	[cy]=myspell-cy
+	[da]=myspell-da
+	[de]=myspell-de
+	[el]=myspell-el
+	[en-GB]="myspell-en[l10n_en-GB]"
+	[en-US]="myspell-en[l10n_en-US]"
+	[eo]=myspell-eo
+	[es]=myspell-es
+	[fr]=myspell-fr
+	[ga]=myspell-ga
+	[gl]=myspell-gl
+	[he]=myspell-he
+	[hr]=myspell-hr
+	[hu]=myspell-hu
+	[id]=myspell-id
+	[is]=myspell-is
+	[it]=myspell-it
+	[kk]=myspell-kk
+	[lt]=myspell-lt
+	[nb]=myspell-nb
+	[nl]=myspell-nl
+	[nn]=myspell-nn
+	[pl]=myspell-pl
+	[pt]=myspell-pt
+	[pt-BR]=myspell-pt-br
+	[ro]=myspell-ro
+	[ru]=myspell-ru
+	[sk]=myspell-sk
+	[sl]=myspell-sl
+	[sq]=myspell-sq
+	[sv]=myspell-sv
+	[tr]=myspell-tr
+	[uk]=myspell-uk
+)
+DICT_RDEPEND=""
+for lang in "${!COLLABORA_DICTS[@]}"; do
+	DICT_RDEPEND+=" l10n_${lang}? ( app-dicts/${COLLABORA_DICTS[${lang}]} )"
+done
+unset lang
+
+# coda-qt and the engine. Dictionaries come from app-dicts/myspell-*.
 RDEPEND="
 	app-arch/zstd
-	app-text/hunspell
+	app-text/hunspell:=
 	app-text/mythes
 	dev-libs/hyphen
 	dev-libs/nspr
@@ -64,6 +113,7 @@ RDEPEND="
 	sys-libs/pam
 	virtual/zlib
 	x11-themes/hicolor-icon-theme
+	${DICT_RDEPEND}
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
@@ -93,7 +143,8 @@ BDEPEND="
 "
 
 collabora_langs() {
-	# en-US is the untranslated source. It is not optional.
+	# en-US is the untranslated source. It is not optional, and it does
+	# not follow l10n_en-US: that flag only selects the dictionary.
 	local lang selected=(en-US)
 	for lang in "${LANGS[@]}"; do
 		use "l10n_${lang}" && selected+=("${lang}")
@@ -133,7 +184,7 @@ src_configure() {
 	tc-export CC CXX
 	# CPLinux-LOKit is the Linux desktop engine config (LOKit, no GTK
 	# UI). Flags after --with-distro override the file, including the
-	# language list it includes.
+	# language list and the bundled dictionaries.
 	cd "${S}/engine" || die
 	./autogen.sh \
 		--with-distro=CPLinux-LOKit \
@@ -142,6 +193,11 @@ src_configure() {
 		--with-system-nss \
 		--without-java \
 		--disable-ccache \
+		--with-system-dicts \
+		--without-myspell-dicts \
+		--with-external-dict-dir="${EPREFIX}/usr/share/hunspell" \
+		--with-external-hyph-dir="${EPREFIX}/usr/share/hyphen" \
+		--with-external-thes-dir="${EPREFIX}/usr/share/mythes" \
 		--with-lang="$(collabora_langs)" \
 		--prefix="${EPREFIX}/usr" \
 		|| die "engine autogen failed"
