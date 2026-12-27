@@ -34,6 +34,10 @@ BDEPEND="
 	virtual/pkgconfig
 "
 
+PATCHES=(
+	"${FILESDIR}"/${P}-ctime.patch
+)
+
 src_prepare() {
 	my_rm_loc() {
 		sed -i -e "/^POEDIT_LINGUAS = /s: ${1}::" locales/Makefile.in || die
