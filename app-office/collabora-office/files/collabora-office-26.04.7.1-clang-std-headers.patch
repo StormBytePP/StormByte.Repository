@@ -1,0 +1,143 @@
+--- a/engine/package/inc/ZipFile.hxx
++++ b/engine/package/inc/ZipFile.hxx
+@@ -32,7 +32,10 @@
+ 
+ #include <optional>
+ #include <span>
++#include <string_view>
++#include <tuple>
+ #include <unordered_set>
++#include <vector>
+ 
+ class MemoryByteGrabber;
+ namespace cpo::uno { class XComponentContext; }
+--- a/engine/sw/source/core/text/porrst.hxx
++++ b/engine/sw/source/core/text/porrst.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <tuple>
+ #include <tools/gen.hxx>
+ 
+ #include <TextFrameIndex.hxx>
+--- a/engine/sw/source/core/inc/scriptinfo.hxx
++++ b/engine/sw/source/core/inc/scriptinfo.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_SW_SOURCE_CORE_INC_SCRIPTINFO_HXX
+ #define INCLUDED_SW_SOURCE_CORE_INC_SCRIPTINFO_HXX
+ 
++#include <tuple>
+ #include <vector>
+ #include <deque>
+ #include <unordered_set>
+--- a/engine/sw/source/writerfilter/inc/dmapper/DomainMapperFactory.hxx
++++ b/engine/sw/source/writerfilter/inc/dmapper/DomainMapperFactory.hxx
+@@ -8,6 +8,7 @@
+ 
+ #pragma once
+ 
++#include <tuple>
+ #include <vector>
+ 
+ #include <dmapper/resourcemodel.hxx>
+--- a/engine/sw/source/uibase/inc/fldmgr.hxx
++++ b/engine/sw/source/uibase/inc/fldmgr.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_SW_SOURCE_UIBASE_INC_FLDMGR_HXX
+ #define INCLUDED_SW_SOURCE_UIBASE_INC_FLDMGR_HXX
+ 
++#include <tuple>
+ #include <fldbas.hxx>
+ #include <pam.hxx>
+ #include <swdllapi.h>
+--- a/engine/include/oox/helper/graphichelper.hxx
++++ b/engine/include/oox/helper/graphichelper.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_OOX_HELPER_GRAPHICHELPER_HXX
+ #define INCLUDED_OOX_HELPER_GRAPHICHELPER_HXX
+ 
++#include <tuple>
+ #include <map>
+ 
+ #include <com/sun/star/awt/DeviceInfo.hpp>
+--- a/engine/include/vcl/weld.hxx
++++ b/engine/include/vcl/weld.hxx
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <tuple>
+ #include <basegfx/range/b2irange.hxx>
+ #include <rtl/ustring.hxx>
+ #include <tools/color.hxx>
+--- a/engine/include/vcl/toolkit/treelistbox.hxx
++++ b/engine/include/vcl/toolkit/treelistbox.hxx
+@@ -23,6 +23,7 @@
+ #error "don't use this in new code"
+ #endif
+ 
++#include <tuple>
+ #include <config_options.h>
+ #include <vcl/dllapi.h>
+ 
+--- a/engine/package/inc/ZipPackageStream.hxx
++++ b/engine/package/inc/ZipPackageStream.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_PACKAGE_INC_ZIPPACKAGESTREAM_HXX
+ #define INCLUDED_PACKAGE_INC_ZIPPACKAGESTREAM_HXX
+ 
++#include <tuple>
+ #include <com/sun/star/io/XActiveDataSink.hpp>
+ #include <com/sun/star/beans/NamedValue.hpp>
+ #include <com/sun/star/packages/XDataSinkEncrSupport.hpp>
+--- a/engine/package/inc/ZipPackageFolder.hxx
++++ b/engine/package/inc/ZipPackageFolder.hxx
+@@ -19,6 +19,7 @@
+ #ifndef INCLUDED_PACKAGE_INC_ZIPPACKAGEFOLDER_HXX
+ #define INCLUDED_PACKAGE_INC_ZIPPACKAGEFOLDER_HXX
+ 
++#include <tuple>
+ #include <com/sun/star/container/XNameContainer.hpp>
+ #include <com/sun/star/container/XEnumerationAccess.hpp>
+ #include <com/sun/star/beans/StringPair.hpp>
+--- a/engine/vcl/inc/iconview.hxx
++++ b/engine/vcl/inc/iconview.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <tuple>
+ #include <tools/json_writer.hxx>
+ #include <vcl/toolkit/treelistbox.hxx>
+ #include <vcl/image.hxx>
+--- a/engine/vcl/inc/textlayout.hxx
++++ b/engine/vcl/inc/textlayout.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <tuple>
+ #include <tools/long.hxx>
+ #include <vcl/outdev.hxx>
+ 
+--- a/engine/vcl/inc/win/salgdi.h
++++ b/engine/vcl/inc/win/salgdi.h
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <tuple>
+ #include <sal/config.h>
+ 
+ #include <sallayout.hxx>
+--- a/engine/sc/source/filter/inc/excrecds.hxx
++++ b/engine/sc/source/filter/inc/excrecds.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <tuple>
+ #include <rtl/string.hxx>
+ #include <rtl/ustring.hxx>
+ #include <tools/color.hxx>
