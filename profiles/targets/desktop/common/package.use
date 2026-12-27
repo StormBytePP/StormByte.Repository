@@ -31,6 +31,7 @@ media-libs/libheif gui tools
 media-libs/libvpx postproc
 media-libs/lunasvg -system-fonts
 media-libs/opus custom-modes
+media-libs/plutovg -font-face-cache
 media-libs/vulkan-loader layers
 # Audacious works better in Qt
 media-sound/audacious gtk
