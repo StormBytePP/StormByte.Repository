@@ -10,10 +10,12 @@ dev-lang/rust rustfmt # Needed for firefox
 dev-libs/appstream-glib fonts
 dev-libs/crypto++ asm -openmp
 dev-python/pillow jpeg2k
-dev-qt/qtbase mysql postgres
+dev-qt/qtbase accessibility mysql postgres
+dev-qt/qtdeclarative accessibility
 dev-qt/qtscript scripttools
 dev-qt/qttools designer
 dev-qt/qtwayland compositor gnome
+dev-qt/qtwebengine accessibility
 gnome-base/gdm plymouth
 gnome-base/gnome-keyring ssh-agent
 gnome-base/gvfs fuse mtp google nfs
