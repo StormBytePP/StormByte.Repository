@@ -1,0 +1,20 @@
+--- a/src/configuration.h
++++ b/src/configuration.h
+@@ -26,6 +26,7 @@
+ #ifndef Poedit_configuration_h
+ #define Poedit_configuration_h
+ 
++#include <ctime>
+ #include <string>
+ 
+ // What to do during msgmerge
+--- a/src/tm/transmem.h
++++ b/src/tm/transmem.h
+@@ -26,6 +26,7 @@
+ #ifndef _TRANSMEM_H_
+ #define _TRANSMEM_H_
+ 
++#include <ctime>
+ #include <exception>
+ #include <functional>
+ #include <string>
