@@ -195,7 +195,8 @@ src_prepare() {
 		"${FILESDIR}"/${P}-clang-iterator-rest-b.patch \
 		"${FILESDIR}"/${P}-clang-std-headers.patch \
 		"${FILESDIR}"/${P}-clang-vector.patch \
-		"${FILESDIR}"/${P}-openssl-x509-const.patch
+		"${FILESDIR}"/${P}-openssl-x509-const.patch \
+		"${FILESDIR}"/${P}-quarantine-trylock.patch
 	do
 		if patch -p1 --dry-run -R -s -i "${p}" >/dev/null 2>&1; then
 			einfo "${p##*/} already applied"
