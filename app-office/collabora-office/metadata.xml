@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>stormbyte@gmail.com</email>
+		<name>David C. Manuelda</name>
+	</maintainer>
+	<longdescription lang="en">
+	Collabora Office for the desktop, compiled from the co-26.04 monorepo.
+	The Qt6 shell is coda-qt. It is not the browser suite and not the old
+	Classic VCL build. UI languages are compiled into the engine from the
+	translations repository; there is no installable langpack.
+	</longdescription>
+	<use>
+		<flag name="l10n_es">Build the Spanish UI (and the other l10n_* flags likewise)</flag>
+	</use>
+</pkgmetadata>
