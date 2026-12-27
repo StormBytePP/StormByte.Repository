@@ -162,3 +162,14 @@
  
  #include <com/sun/star/ucb/XCommandEnvironment.hpp>
  #include <salhelper/thread.hxx>
+--- a/engine/xmloff/source/chart/SchXMLParagraphContext.hxx
++++ b/engine/xmloff/source/chart/SchXMLParagraphContext.hxx
+@@ -21,6 +21,8 @@
+ #include <xmloff/xmlictxt.hxx>
+ #include <rtl/ustring.hxx>
+ #include <rtl/ustrbuf.hxx>
++#include <utility>
++#include <vector>
+ 
+ class SchXMLParagraphContext : public SvXMLImportContext
+ {
