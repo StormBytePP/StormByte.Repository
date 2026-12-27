@@ -17,23 +17,23 @@ LICENSE="MPL-2.0"
 SLOT="0"
 KEYWORDS="~amd64"
 
-# Same list as engine/distro-configs/Langs.conf. en-US is the fallback
-# the engine always needs. es and en-GB are on so a default build is usable
-# here; every other language is a long extra pass over the .po files.
+# Same list as engine/distro-configs/Langs.conf, minus en-US. The engine
+# always builds en-US as the fallback strings, so it is not a USE flag:
+# a profile L10N list (L10N="es") turns every other l10n_* off. es and
+# en-GB default on; every other language is a long extra pass over the .po files.
 LANGS=(
-	ar bg ca cs cy da de el en-GB en-US eo es eu fi fr ga gl he hr hu hy
+	ar bg ca cs cy da de el en-GB eo es eu fi fr ga gl he hr hu hy
 	id is it ja kk ko lo lt nb nl nn oc pl pt pt-BR ro ru sk sl sq sv tr
 	uk vi zh-CN zh-TW
 )
 IUSE=""
 for lang in "${LANGS[@]}"; do
 	case ${lang} in
-		en-US|en-GB|es) IUSE+=" +l10n_${lang}" ;;
+		en-GB|es) IUSE+=" +l10n_${lang}" ;;
 		*) IUSE+=" l10n_${lang}" ;;
 	esac
 done
 unset lang
-REQUIRED_USE="l10n_en-US"
 
 # Makefile.fetch downloads the bundled engine libraries, and the browser
 # bundle runs npm. Upstream does not publish a release tarball of either.
@@ -91,7 +91,8 @@ BDEPEND="
 "
 
 collabora_langs() {
-	local lang selected=()
+	# en-US is the untranslated source. It is not optional.
+	local lang selected=(en-US)
 	for lang in "${LANGS[@]}"; do
 		use "l10n_${lang}" && selected+=("${lang}")
 	done
