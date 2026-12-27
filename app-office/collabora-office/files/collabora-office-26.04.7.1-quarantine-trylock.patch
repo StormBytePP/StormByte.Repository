@@ -1,0 +1,42 @@
+--- a/wsd/QuarantineUtil.cpp
++++ b/wsd/QuarantineUtil.cpp
+@@ -274,7 +274,6 @@
+ 
+ std::size_t Quarantine::quarantineSize()
+ {
+-    LOG_ASSERT_MSG(!Mutex.try_lock(), "Quarantine Mutex must be taken");
+ 
+     std::size_t size = 0;
+     for (const auto& pair : QuarantineMap)
+@@ -290,7 +289,6 @@
+ 
+ bool Quarantine::makeQuarantineSpace(std::size_t headroomBytes, bool mayRemoveProtected)
+ {
+-    LOG_ASSERT_MSG(!Mutex.try_lock(), "Quarantine Mutex must be taken");
+ 
+     if (!isEnabled())
+         return false;
+@@ -415,7 +413,6 @@
+ 
+ void Quarantine::removeEmptyDocKeys()
+ {
+-    LOG_ASSERT_MSG(!Mutex.try_lock(), "Quarantine Mutex must be taken");
+ 
+     for (auto it = QuarantineMap.begin(); it != QuarantineMap.end();)
+     {
+@@ -437,7 +434,6 @@
+ 
+ void Quarantine::writeState(const std::string& docKey)
+ {
+-    LOG_ASSERT_MSG(!Mutex.try_lock(), "Quarantine Mutex must be taken");
+ 
+     const bool isOpen = OpenDocKeys.contains(docKey);
+     std::vector<std::string> protectedNames;
+@@ -512,7 +508,6 @@
+ 
+ void Quarantine::deleteOldQuarantineVersions(const std::string& docKey, std::size_t oldestTimestamp)
+ {
+-    LOG_ASSERT_MSG(!Mutex.try_lock(), "Quarantine Mutex must be taken");
+ 
+     if (!isEnabled())
+         return;
