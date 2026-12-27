@@ -1,5 +1,5 @@
 app-emulation/libvirt fuse nfs parted pcap virtiofsd -virtualbox
-app-emulation/qemu fuse io_uring nfs passt plugins spice usbredir virgl virtfs
+app-emulation/qemu fuse io_uring nfs passt static-user -plugins qemu_user_targets_aarch64 spice usbredir virgl virtfs
 app-office/libreoffice base custom-cflags -gtk3 gtk4 java pdfimport -qt6
 app-office/libreoffice-l10n offlinehelp
 app-portage/gemato pretty-log
@@ -10,6 +10,9 @@ dev-db/postgresql llvm uuid
 dev-lang/rust rustfmt # Needed for firefox
 dev-libs/appstream-glib fonts
 dev-libs/crypto++ asm -openmp
+dev-libs/glib static-libs
+dev-libs/libpcre2 static-libs
+dev-libs/uriparser -qt6
 dev-python/pillow jpeg2k
 dev-qt/qtbase accessibility mysql postgres
 dev-qt/qtdeclarative accessibility
@@ -17,6 +20,7 @@ dev-qt/qtscript scripttools
 dev-qt/qttools designer
 dev-qt/qtwayland compositor gnome
 dev-qt/qtwebengine accessibility
+games-emulation/rpcs3 faudio
 gnome-base/gdm plymouth
 gnome-base/gnome-keyring ssh-agent
 gnome-base/gvfs fuse mtp google nfs
@@ -38,6 +42,7 @@ media-libs/vulkan-loader layers
 media-sound/audacious gtk
 media-sound/fluid-soundfont timidity
 media-sound/audacity id3tag
+media-sound/musescore -jack pipewire
 media-plugins/audacious-plugins fluidsynth gme gtk http scrobbler sid qtmedia
 media-plugins/gst-plugins-meta libass taglib
 media-video/ffmpeg kvazaar lame libaom libass libdrm libilbc libplacebo libsoxr libv4l libxml2 rubberband shaderc vidstab zeromq zimg
@@ -53,7 +58,9 @@ net-misc/spice-gtk usbredir
 net-p2p/amule remote stats
 net-p2p/transmission-remote-gtk geoip
 net-print/hplip hpijs scanner
+net-vpn/strongswan caps constraints -curl -debug -dhcp -eap -farp -gcrypt gmp -ldap -mysql networkmanager -non-root openssl pam pkcs11 -sqlite -systemd -strongswan_plugins_acert -strongswan_plugins_addrblock -strongswan_plugins_agent strongswan_plugins_aes strongswan_plugins_aesni strongswan_plugins_af-alg -strongswan_plugins_blowfish -strongswan_plugins_botan -strongswan_plugins_bypass-lan -strongswan_plugins_ccm -strongswan_plugins_chapoly strongswan_plugins_cmac -strongswan_plugins_connmark -strongswan_plugins_ctr -strongswan_plugins_curve25519 -strongswan_plugins_des -strongswan_plugins_dnskey strongswan_plugins_drbg -strongswan_plugins_eap-radius -strongswan_plugins_error-notify -strongswan_plugins_files -strongswan_plugins_forecast strongswan_plugins_gcm -strongswan_plugins_ha strongswan_plugins_hmac -strongswan_plugins_ipseckey -strongswan_plugins_led -strongswan_plugins_lookip -strongswan_plugins_md4 -strongswan_plugins_md5 -strongswan_plugins_mgf1 strongswan_plugins_nonce -strongswan_plugins_openxpki strongswan_plugins_pem -strongswan_plugins_pgp strongswan_plugins_pkcs1 strongswan_plugins_pkcs12 strongswan_plugins_pkcs7 strongswan_plugins_pkcs8 strongswan_plugins_pubkey strongswan_plugins_random strongswan_plugins_rdrand strongswan_plugins_revocation -strongswan_plugins_rc2 -strongswan_plugins_sha1 strongswan_plugins_sha2 -strongswan_plugins_sha3 -strongswan_plugins_soup -strongswan_plugins_sshkey -strongswan_plugins_stroke -strongswan_plugins_test-vectors -strongswan_plugins_unbound -strongswan_plugins_unity strongswan_plugins_vici -strongswan_plugins_whitelist strongswan_plugins_x509 -strongswan_plugins_xauth-noauth -strongswan_plugins_xcbc
 sys-auth/elogind cgroup-hybrid
+sys-apps/attr static-libs
 sys-apps/coolercontrold liquidctl
 sys-apps/lm-sensors sensord
 sys-apps/StormByte-meta utils videoconvert
@@ -66,11 +73,13 @@ sys-fs/udisks smart
 sys-libs/libblockdev smart
 sys-libs/minizip-ng compat
 sys-libs/zlib minizip
+sys-libs/zlib-ng static-libs
 sys-power/nut monitor
 sys-process/htop delayacct hwloc
 sys-process/procps modern-top
 virtual/notification-daemon gnome
 virtual/linux-sources firmware
+virtual/zlib static-libs
 x11-base/xorg-server xvfb
 x11-base/xwayland libei
 x11-drivers/nvidia-drivers persistenced tools
