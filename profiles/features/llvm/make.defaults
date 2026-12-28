@@ -37,6 +37,11 @@ STRINGS="llvm-strings"
 STRIP="llvm-strip"
 LLVM_CONFIG="llvm-config"
 
+# CUDA
+NVCCFLAGS="--ccbin=/usr/lib/llvm/22/bin"
+NVCC_CCBIN=/usr/lib/llvm/22/bin
+
+
 # Flags
 CFLAGS="${FLAGS_BASE} ${FLAGS_CPU} ${FLAGS_CLANG} ${FLAGS_SECURITY}"
 CXXFLAGS="${CFLAGS}"
